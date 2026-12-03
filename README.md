@@ -28,7 +28,14 @@ skips with a notice.
    `gh secret set CLOUDFLARE_API_TOKEN --org docanchor --repos docanchor-docs` (the command prompts
    for the value).
 
-To deploy by hand, run from the repository root after `npx wrangler@4.159.0 login`:
+Create the Cloudflare Pages project once, after `npx wrangler@4.159.0 login`; the workflow does
+not create it:
+
+```text
+npx wrangler@4.159.0 pages project create docanchor --production-branch main
+```
+
+To deploy by hand, run from the repository root:
 
 ```text
 npx wrangler@4.159.0 pages deploy site --project-name docanchor --branch main
@@ -62,18 +69,23 @@ A custom domain can be added later in **Workers & Pages → docanchor → Custom
   curl "https://api.indexnow.org/indexnow?url=https://docanchor.pages.dev/&key=af83e24b5969ec49b7603348dc2605b2"  # gitleaks:allow (public IndexNow key, served as a file)
   ```
 
-- **Google** does not support IndexNow. The site is verified in Google Search Console as a
+- **Google** does not support IndexNow. Verify the site in Google Search Console as a
   **URL prefix** property for `https://docanchor.pages.dev/`, with the HTML file
-  `site/google4dcafa1fef06d189.html`. `site/_redirects` serves it at its exact URL, because
-  Cloudflare Pages otherwise redirects `.html` URLs. Keep the file byte-exact and deployed;
+  `site/google4dcafa1fef06d189.html` (it verified the old address the same way).
+  `site/_redirects` serves it at its exact URL, because Cloudflare Pages otherwise redirects `.html` URLs. Keep the file byte-exact and deployed;
   removing it un-verifies the property. The sitemap to submit is `https://docanchor.pages.dev/sitemap.xml`.
 - **Bing Webmaster Tools** can import the verified site from Search Console.
 
 ## The name
 
 The project was called Archlens until December 2026. Other, unrelated projects use that name, so
-the site, the repository, and the plugin moved to Docanchor. The old site address,
-`https://archlens-docs.pages.dev/`, redirects to the new one.
+the site, the repository, and the plugin moved to Docanchor. The old Cloudflare Pages project,
+`archlens-docs`, gets one last deployment of the `redirect/` folder, which sends every path to the
+new address with a 301:
+
+```text
+npx wrangler@4.159.0 pages deploy redirect --project-name archlens-docs --branch main
+```
 
 ## Checks before publishing
 

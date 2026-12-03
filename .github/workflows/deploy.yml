@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - name: Skip without Cloudflare credentials
         if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
-        run: echo "::notice::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to deploy (see docs/website.md)."
+        run: echo "::notice::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to deploy (see README.md)."
       - name: Deploy site/ to docanchor.pages.dev
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         run: npx --yes wrangler@4.159.0 pages deploy site --project-name docanchor --branch main --commit-dirty=true
