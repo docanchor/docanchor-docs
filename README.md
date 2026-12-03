@@ -1,26 +1,32 @@
-# Project website
+# Docanchor website
+
+The website for [Docanchor](https://github.com/docanchor/docanchor), served at
+**https://docanchor.pages.dev/**. Docanchor itself, its docs, and its issues live in the
+[main repository](https://github.com/docanchor/docanchor).
 
 The website is the static `site/` folder: HTML, CSS, and dependency-free JavaScript.
 `index.html` is the landing page and `docs/index.html` is the guide. `main.js` holds the shared
 behavior, and `lab.js` holds the interactive examples and the in-view illustrations.
-The examples replay recorded output of `docanchor.py`. When output changes, record it again:
-the verdicts in `lab.js` come from `status` on the order example, and the query results come
-from `query` on this repository.
-It is served at **https://docanchor.pages.dev/** from Cloudflare Pages (project `docanchor`).
-It is the only address; GitHub Pages is turned off for this repository.
+There is no build step, and nothing is read from the main repository. The examples replay
+recorded output of `docanchor.py`. When its output changes, record it again from a clone of the
+main repository: the verdicts in `lab.js` come from `status` on `examples/order-service`, and the
+query results come from `query` on the main repository. Keep facts in step with its `README.md`.
+The site is served from Cloudflare Pages (project `docanchor`). GitHub Pages is not used.
 
 ## How it deploys
 
-The [Cloudflare Pages workflow](../.github/workflows/cloudflare-pages.yml) runs on every push to `main`
+The [deploy workflow](.github/workflows/deploy.yml) runs on every push to `main`
 that changes `site/`, and on demand. It uploads `site/` with a pinned Wrangler version.
 
-It needs two repository secrets. Without them it skips with a notice.
+It needs two secrets, set on the `docanchor` organization or on this repository. Without them it
+skips with a notice.
 
 1. `CLOUDFLARE_ACCOUNT_ID`: the account ID that `npx wrangler@4.159.0 whoami` prints.
 2. `CLOUDFLARE_API_TOKEN`: in the Cloudflare dashboard, open **My Profile → API Tokens →
    Create Token → Create Custom Token**, give it the account permission **Pages Write** (older
    dashboards call it **Cloudflare Pages → Edit**), and create it. Store it without echoing it:
-   `gh secret set CLOUDFLARE_API_TOKEN` (the command prompts for the value).
+   `gh secret set CLOUDFLARE_API_TOKEN --org docanchor --repos docanchor-docs` (the command prompts
+   for the value).
 
 To deploy by hand, run from the repository root after `npx wrangler@4.159.0 login`:
 
@@ -39,7 +45,8 @@ of them if the site moves, for example to a custom domain:
   and the `url` in the `SoftwareApplication` JSON-LD.
 - `site/docs/index.html`: the lines marked `site-url`.
 - `site/sitemap.xml` (`<loc>`) and `site/robots.txt` (`Sitemap:`).
-- `README.md` (Website link) and the repository's website field (`gh repo edit --homepage <url>`).
+- The main repository's `README.md` (Website link), and the website field of both repositories
+  (`gh repo edit --homepage <url>`).
 
 A custom domain can be added later in **Workers & Pages → docanchor → Custom domains**.
 

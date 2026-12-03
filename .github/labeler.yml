@@ -1,0 +1,25 @@
+# Pull request labels for actions/labeler (.github/workflows/labeler.yml).
+# Area labels follow changed paths. Type labels follow the head branch prefix.
+
+"area: site":
+  - changed-files:
+      - any-glob-to-any-file:
+          - site/**
+
+"area: ci":
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/workflows/**
+          - .github/dependabot.yml
+
+enhancement:
+  - head-branch: ["^feat/"]
+
+bug:
+  - head-branch: ["^fix/"]
+
+documentation:
+  - head-branch: ["^docs/"]
+
+dependencies:
+  - head-branch: ["^dependabot/", "^deps/"]
