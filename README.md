@@ -32,8 +32,11 @@ Create the Cloudflare Pages project once, after `npx wrangler@4.159.0 login`; th
 not create it:
 
 ```text
-npx wrangler@4.159.0 pages project create docanchor --production-branch main
+npx wrangler@4.159.0 pages project create docanchor --production-branch main --force
 ```
+
+Wrangler now sends new Pages projects to Workers. `--force` keeps the project on Pages, with the
+`pages.dev` address; later commands need no flag. The `docanchor` project already exists.
 
 To deploy by hand, run from the repository root:
 
