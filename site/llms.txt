@@ -1,19 +1,19 @@
 # Docanchor
 
-> Docanchor is a Claude Code plugin and portable Agent Skill that keeps architecture documentation in sync with code. A local script detects documentation drift on the exact functions and line ranges each page cites, with no model tokens; an isolated agent task updates only the stale pages, by default in the same commit as the code. It gives coding agents (Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode) a page map of the project in a few hundred tokens, through a session hook or AGENTS.md, and teaches developers the codebase with /docanchor:learn.
+> Docanchor is a Claude Code plugin and portable Agent Skill that keeps architecture documentation in sync with code. A local script detects documentation drift on the exact functions and line ranges each page cites, with no model tokens; a background Sonnet task starts from `brief` and updates only the stale pages, by default in the same commit as the code. It gives coding agents (Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode) a page map of the project in a few hundred tokens, through a session hook or AGENTS.md, and teaches developers the codebase with /docanchor:learn.
 
-This Docanchor is the open-source, MIT-licensed project at https://github.com/docanchor/docanchor. It was named Archlens until December 2026. The latest release is 0.5.0 (11 November 2026).
+This Docanchor is the open-source, MIT-licensed project at https://github.com/docanchor/docanchor. It was named Archlens until December 2026 (0.5.0 and earlier shipped as Archlens; the old hook IDs still work). The latest release is 0.6.0.
 
 ## Install
 
-- [Guide](https://docanchor.pages.dev/docs/): install, first run, commands, page states, query, hooks, the commit gate, CI, CLI, and configuration on one page
+- [Guide](https://docanchor.pages.dev/docs/): install, first run, commands, page states, change rules, query, hooks, brief-first updates, the commit gate, CI, CLI, and configuration on one page
 - [Installation guide](https://github.com/docanchor/docanchor/blob/main/docs/installation.md): Claude Code plugin, portable Agent Skill through skills.sh, adapters and caveats
 - [README and quick start](https://github.com/docanchor/docanchor/blob/main/README.md): what Docanchor does, measured results, and quick start
 
 ## Docs
 
-- [Automation](https://github.com/docanchor/docanchor/blob/main/docs/automation.md): autoUpdate modes (off, remind, commit, auto), AGENTS.md for other agents, pre-commit hooks, and a CI check
-- [CLI reference](https://github.com/docanchor/docanchor/blob/main/docs/cli.md): docanchor.py commands config, check, impact, status, sync, context, fix-anchors, cite, query, and precommit
+- [Automation](https://github.com/docanchor/docanchor/blob/main/docs/automation.md): autoUpdate modes (off, remind, commit, auto), brief-first background updates, AGENTS.md for other agents, pre-commit hooks, and a CI check
+- [CLI reference](https://github.com/docanchor/docanchor/blob/main/docs/cli.md): docanchor.py commands config, check, impact, status, brief, sync, context, fix-anchors, cite, query, precommit, and hook
 - [Configuration](https://github.com/docanchor/docanchor/blob/main/docs/configuration.md): preference files, keys, and mapping existing documents in place
 - [Benchmarks](https://github.com/docanchor/docanchor/blob/main/docs/benchmarks.md): 72-session answer-quality benchmark, speed on synthetic repositories, and a survey of similar tools
 - [Changelog](https://github.com/docanchor/docanchor/blob/main/CHANGELOG.md): release notes for every version
