@@ -1,7 +1,7 @@
 DOCANCHOR: LIVING ARCHITECTURE DOCS FOR CLAUDE CODE AND AI CODING AGENTS
 
-Source: https://github.com/docanchor/docanchor (MIT license). Latest release: 0.5.0 (2026-11-11).
-Formerly named Archlens.
+Source: https://github.com/docanchor/docanchor (MIT license). Latest release: 0.6.0.
+0.5.0 and earlier shipped as Archlens; the old hook IDs, config names, and state files still work.
 
 
 WHAT IT DOES
@@ -10,8 +10,8 @@ WHAT IT DOES
   already has where they live.
 - Every claim links to source, tests, or decisions. Unknowns stay unknown.
 - Detects documentation drift with a local Python script. It uses no model tokens.
-- Updates only the stale pages in an isolated agent task. By default this happens once per
-  commit, and the docs land in the same commit as the code.
+- Updates only the stale pages in a background Sonnet task starting from brief. By default
+  this happens once per commit, and the docs land in the same commit as the code.
 - Gives the coding agent a page map of the project at session start (Claude Code) or in
   AGENTS.md (other agents). Default budget: 3,000 bytes.
 - Teaches the developer the codebase: /docanchor:learn answers questions, gives a tour,
@@ -32,7 +32,7 @@ From a terminal, the install equivalent is:
 
 Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Roo, Devin (portable Agent Skill;
 Node.js 22.20+ and Git, in the project directory):
-  npx skills@1.7.6 add docanchor/docanchor --skill docanchor --agent codex --copy --yes
+  npx skills@1.9.1 add docanchor/docanchor --skill docanchor --agent codex --copy --yes
 Replace codex with cursor, github-copilot, gemini-cli, opencode, roo, or devin, or add
 --global. Then ask the agent: "Use the Docanchor skill to set up architecture documentation
 for this project." The skills CLI has its own telemetry; set DISABLE_TELEMETRY=1 to opt out.
@@ -43,7 +43,7 @@ Page map in AGENTS.md: set { "contextFile": "AGENTS.md" } in .docanchor.json, th
 Git hooks (any editor or agent), in .pre-commit-config.yaml:
   repos:
     - repo: https://github.com/docanchor/docanchor
-      rev: v0.5.0
+      rev: v0.6.0
       hooks:
         - id: docanchor   # one gate: fix moved links, check structure, stop when cited code changed
   pre-commit install --hook-type pre-commit --hook-type pre-push
@@ -56,8 +56,9 @@ CI check on pull requests (copy docanchor.py into the repository first):
 COMMANDS
 
 /docanchor:setup    Adopts existing docs in place (adopt, the default when docs exist)
-                   or writes a small handbook (new), then records the freshness baseline.
-/docanchor:update   Fixes stale pages first, confirms review pages, then syncs them.
+                    or writes a small handbook (new), then records the freshness baseline.
+/docanchor:update   Runs brief, refreshes stale pages in a background Sonnet task,
+                    confirms review pages, then runs sync --expect.
 /docanchor:check    Audits evidence, links, anchors, diagrams, stale references, and freshness.
 /docanchor:explain  Traces one flow with a diagram and a source-linked step table.
 /docanchor:decide   Drafts a decision record with options, tradeoffs, and a review trigger.
@@ -66,7 +67,7 @@ COMMANDS
 Five commands run in an isolated task; learn runs inline so you can ask follow-ups.
 
 docanchor.py (Python 3.9+, read the CLI reference for flags):
-  config, check, impact, status, sync, context, fix-anchors, cite
+  config, check, impact, status, brief, sync, context, fix-anchors, cite, query, precommit, hook
   Example: docanchor.py cite --root . src/orders.py submit_order --from docs/architecture/runtime/submit.md
   prints [submit_order](../../../src/orders.py#L20-L38)
 
@@ -88,11 +89,14 @@ autoUpdate modes (default: commit):
   off     Nothing.
   remind  One message per new set of stale pages. No model tokens.
   commit  One message after a turn. Before Claude runs git commit, a PreToolUse hook holds
-          the commit once while it would leave pages stale; the isolated update runs, then
-          code and docs commit together. One update per commit that leaves pages stale.
-  auto    The isolated update runs at the end of every turn that leaves pages stale.
-Commits made by hand in a terminal are not held; the turn-end message and the
-docanchor-stale pre-push hook catch them. No CLAUDE.md instructions are needed.
+          the commit once while it would leave pages stale; the background update starts from
+          brief, writes the 15-minute docanchor-update.json lock, edits stale pages, and runs
+          sync --expect, then code and docs commit together.
+  auto    Starts the background update at the end of every turn that leaves pages stale;
+          commit-gate waits while an update lock is active.
+If the only doc change is rewritten line links and the moved code is staged, commit-gate
+stages the pages and state file automatically. Commits made by hand in a terminal are not held;
+the turn-end message and the docanchor-stale pre-push hook catch them.
 
 
 HOW DRIFT DETECTION WORKS
@@ -106,9 +110,10 @@ HOW DRIFT DETECTION WORKS
   were already committed.
 - stale: evidence the page cites changed. review: only other covered files changed.
 - A range inside a larger function tracks only its own lines.
-- A whole-file link to code goes stale only when the file's declared names change; body
-  edits mark it review. Editing a linked Markdown document marks review; deleting a
-  linked file marks stale. Comment-only edits never make a page stale.
+- A whole-file link to code goes stale only when a declared name is removed or renamed; body
+  edits or added names mark it review. Editing a linked Markdown document, configuration/CI
+  file (.yml/.yaml/.toml/.ini/.cfg), or README marks review; deleting a linked file marks stale.
+  Comment-only edits never make a page stale.
 - Code that only moved, and files Git reports as renamed, get their links rewritten
   with no model. When a cited function disappears, status suggests a likely rename.
 - A stale flag means "check this page". It does not prove the prose is wrong.
@@ -119,15 +124,17 @@ MEASURED
 - 72 Claude Code sessions (Sonnet; eight architecture questions about the Docanchor
   repository, three times each, three conditions; blind model grading): key-fact recall
   89% with Docanchor, 86% with no handbook, 84% with a handbook alone. Docanchor used 31%
-  fewer input tokens, 26% fewer turns, 32% lower cost, and 27% less time per answer.
+  fewer input tokens (17,253 vs 24,952), 26% fewer turns (3.1 vs 4.2), 32% lower cost
+  ($0.015 vs $0.022), and 27% less time per answer (7.0 s vs 9.6 s).
   The intervals overlap; differences below about 8 points are noise.
-- Drift check speed: status on 50,000 files and 300 pages in 0.20 s (synthetic repository).
-- Page map for the Docanchor repository: 1,618 bytes, about 405 tokens.
-- One real-project trial (a 50,000-line FastAPI + React/TypeScript monorepo with about
-  6,000 lines of existing docs; Claude Code headless on Opus): change one rule, run tests,
-  and commit with docs in 4.6 minutes and $1.25; adopt-mode setup in 5.8 minutes and $1.53
-  (16 docs mapped, 3 real errors fixed); an update after two code changes in 93 seconds
-  and $0.40. One trial on one repository, not a general benchmark.
+- Drift check speed: status on 50,000 synthetic files and 300 pages in 0.2 s (194 ms).
+- Drift accuracy on the 22-page, 81-citation trial monorepo handbook:
+  0.5.0 flagged 0 of 420 harmless edits and caught 226 of 226 real changes;
+  0.4.0 flagged 52 of 420 harmless edits and caught 213 of 217 real changes.
+- Hook latency on that 22-page handbook: 14 ms on a non-commit Bash call (down from 36 ms),
+  34 ms on Read/Edit (down from 55 ms), 100 ms on Session start (down from 213 ms),
+  103 ms on Turn end and Commit gate (down from 218-219 ms).
+- Page map for the Docanchor repository: 1,618 bytes, about 405 tokens (measured in benchmarks.md).
 
 
 LIMITS

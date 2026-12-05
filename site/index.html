@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0B1C33" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <!-- SITE URL: the only absolute URLs in this file. Change all four lines marked "site-url"
-     when a custom domain is added (see docs/website.md). Crawlers need an absolute og:image. -->
+     when a custom domain is added (see README.md). Crawlers need an absolute og:image. -->
 <link rel="canonical" href="https://docanchor.pages.dev/"><!-- site-url -->
 <meta property="og:url" content="https://docanchor.pages.dev/"><!-- site-url -->
 <meta property="og:image" content="https://docanchor.pages.dev/og.png"><!-- site-url -->
@@ -19,131 +19,39 @@
 <meta property="og:site_name" content="Docanchor">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Docanchor: living architecture docs for Claude Code and AI coding agents">
-<meta property="og:description" content="A page map of the whole project in a few hundred tokens. Stale pages flagged by a local script, refreshed by an isolated update in the same commit as the code. Claude Code plugin and portable Agent Skill.">
+<meta property="og:description" content="A page map of the whole project in a few hundred tokens. Stale pages flagged by a local script, refreshed by a background update in the same commit as the code. Claude Code plugin and portable Agent Skill.">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Docanchor drawing sheet with a SYNCED stamp and three measured results.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Docanchor: living architecture docs for Claude Code and AI coding agents">
-<meta name="twitter:description" content="A page map of the whole project in a few hundred tokens. Stale pages flagged by a local script, refreshed by an isolated update in the same commit as the code.">
+<meta name="twitter:description" content="A page map of the whole project in a few hundred tokens. Stale pages flagged by a local script, refreshed by a background update in the same commit as the code.">
 <meta name="twitter:image:alt" content="Docanchor drawing sheet with a SYNCED stamp and three measured results.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="styles.css" fetchpriority="high">
+<script>try{var t=localStorage.getItem("docanchor-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js")</script>
+<script src="main.js" defer fetchpriority="low"></script>
+<script src="lab.js" defer fetchpriority="low"></script>
 <link rel="manifest" href="site.webmanifest">
 <link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
 <script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": [
-  "SoftwareApplication",
-  "SoftwareSourceCode"
- ],
- "name": "Docanchor",
- "url": "https://docanchor.pages.dev/",
- "description": "Living architecture docs for Claude Code and AI coding agents. A Claude Code plugin and portable Agent Skill that keeps architecture documentation in sync with code: local documentation drift detection on cited functions and line ranges, updates in the same commit as the code, and a compact page map for agents through a session hook or AGENTS.md.",
- "applicationCategory": "DeveloperApplication",
- "operatingSystem": "macOS, Linux, Windows",
- "softwareVersion": "0.5.0",
- "license": "https://opensource.org/licenses/MIT",
- "isAccessibleForFree": true,
- "offers": {
-  "@type": "Offer",
-  "price": "0",
-  "priceCurrency": "USD"
- },
- "codeRepository": "https://github.com/docanchor/docanchor",
- "programmingLanguage": "Python",
- "sameAs": [
-  "https://github.com/docanchor/docanchor"
- ],
- "keywords": "Claude Code plugin, Agent Skill, architecture documentation, living documentation, documentation drift detection, AGENTS.md, Codex, Cursor, GitHub Copilot, Gemini CLI",
- "author": {
-  "@type": "Person",
-  "name": "Tushar Sharma",
-  "url": "https://github.com/tushar-mahalya"
- }
-}
+{"@context":"https://schema.org","@type":["SoftwareApplication","SoftwareSourceCode"],"name":"Docanchor","url":"https://docanchor.pages.dev/","description":"Living architecture docs for Claude Code and AI coding agents. A Claude Code plugin and portable Agent Skill that keeps architecture documentation in sync with code: local documentation drift detection on cited functions and line ranges, updates in the same commit as the code, and a compact page map for agents through a session hook or AGENTS.md.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.6.0","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/docanchor/docanchor","programmingLanguage":"Python","sameAs":["https://github.com/docanchor/docanchor"],"keywords":"Claude Code plugin, Agent Skill, architecture documentation, living documentation, documentation drift detection, AGENTS.md, Codex, Cursor, GitHub Copilot, Gemini CLI","author":{"@type":"Person","name":"Tushar Sharma","url":"https://github.com/tushar-mahalya"}}
 </script>
 <script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "What is Docanchor?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Docanchor is a Claude Code plugin and a portable Agent Skill that keeps architecture docs in sync with your code. It writes a small, source-linked handbook or adopts the docs you already have. A local script flags pages whose cited code changed, and an isolated task updates them, by default in the same commit as the code. It also gives your coding agent a page map of the project in a few hundred tokens."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How is Docanchor different from DeepWiki or OpenWiki?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "DeepWiki regenerates a hosted wiki and serves it through the web and MCP. OpenWiki ties claims to line-range evidence and updates through a manual run or a scheduled CI pull request. Docanchor keeps the docs in your repository, detects drift on the exact functions and line ranges each page cites with a local script and no model, and updates only the stale pages. Its always-loaded map has a byte budget that CI enforces. The field survey compares more tools; vendor claims there are as published."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Which coding agents does it support?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Claude Code gets the native plugin with hooks. Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Roo, Devin, and other agents get the portable Agent Skill through skills.sh, and any agent that reads AGENTS.md can get the page map. The pre-commit hooks and the CI check work with any editor or agent."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does it need a server, an API key, or send telemetry?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Docanchor has no server, no telemetry, and makes no network calls. The Claude Code plugin needs no API key or Node installation; Python 3.9+ enables the hooks and checks. Your agent’s normal subscription or API usage and provider policy still apply. The skills CLI that installs the portable skill has its own telemetry; set DISABLE_TELEMETRY=1 to opt out."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What does keeping docs current cost?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Detecting drift costs no model tokens, because it is a local script. By default, prose is rewritten once per commit that leaves pages stale. In the real-project trial, an update after two real code changes took 93 seconds and $0.40 on Opus, and a whole change, test, and commit task with its docs took 4.6 minutes and $1.25. That is one trial on one repository."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does it work with the docs I already have?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. In a project with architecture docs, /docanchor:setup adopt, the default then, maps them where they live, fixes statements the code contradicts with minimal edits, adds pages only for real gaps, and uses your decision-record folder and numbering. Mapped docs get the same checks and freshness tracking as new pages."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How do I install it?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "In Claude Code, run /plugin marketplace add docanchor/docanchor, then /plugin install docanchor@docanchor, then /docanchor:setup. For other agents, run npx skills@1.7.6 add docanchor/docanchor --skill docanchor --agent codex --copy --yes in the project, and replace codex with your agent."
-   }
-  }
- ]
-}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Docanchor?","acceptedAnswer":{"@type":"Answer","text":"Docanchor is a Claude Code plugin and a portable Agent Skill that keeps architecture docs in sync with your code. It writes a small, source-linked handbook or adopts the docs you already have. A local script flags pages whose cited code changed, and a background Sonnet task updates only the stale pages from brief, by default in the same commit as the code. It also gives your coding agent a page map of the project in a few hundred tokens."}},{"@type":"Question","name":"How is Docanchor different from DeepWiki or OpenWiki?","acceptedAnswer":{"@type":"Answer","text":"DeepWiki regenerates a hosted wiki and serves it through the web and MCP. OpenWiki ties claims to line-range evidence and updates through a manual run or a scheduled CI pull request. Docanchor keeps the docs in your repository, detects drift on the exact functions and line ranges each page cites with a local script and no model, and updates only the stale pages. Its always-loaded map has a byte budget that CI enforces. The field survey compares more tools; vendor claims there are as published."}},{"@type":"Question","name":"Which coding agents does it support?","acceptedAnswer":{"@type":"Answer","text":"Claude Code gets the native plugin with hooks. Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Roo, Devin, and other agents get the portable Agent Skill through skills.sh, and any agent that reads AGENTS.md can get the page map. The pre-commit hooks and the CI check work with any editor or agent."}},{"@type":"Question","name":"Does it need a server, an API key, or send telemetry?","acceptedAnswer":{"@type":"Answer","text":"No. Docanchor has no server, no telemetry, and makes no network calls. The Claude Code plugin needs no API key or Node installation; Python 3.9+ enables the hooks and checks. Your agent's normal subscription or API usage and provider policy still apply. The skills CLI that installs the portable skill has its own telemetry; set DISABLE_TELEMETRY=1 to opt out."}},{"@type":"Question","name":"What does keeping docs current cost?","acceptedAnswer":{"@type":"Answer","text":"Detecting drift costs no model tokens, because it is a local script (14 ms on a non-commit Bash call, 103 ms at turn end on the 22-page trial handbook). By default, prose is rewritten once per commit that leaves pages stale in a background Sonnet task starting from brief. In our 72-session benchmark, Docanchor used 31% fewer input tokens (17,253 vs 24,952) and reduced cost per answer by 32% ($0.015 vs $0.022)."}},{"@type":"Question","name":"Does it work with the docs I already have?","acceptedAnswer":{"@type":"Answer","text":"Yes. In a project with architecture docs, /docanchor:setup adopt, the default then, maps them where they live, fixes statements the code contradicts with minimal edits, adds pages only for real gaps, and uses your decision-record folder and numbering. Mapped docs get the same checks and freshness tracking as new pages."}},{"@type":"Question","name":"How do I install it?","acceptedAnswer":{"@type":"Answer","text":"In Claude Code, run /plugin marketplace add docanchor/docanchor, then /plugin install docanchor@docanchor, then /docanchor:setup. For other agents, run npx skills@1.9.1 add docanchor/docanchor --skill docanchor --agent codex --copy --yes in the project, and replace codex with your agent."}}]}
 </script>
-<script>try{var t=localStorage.getItem("docanchor-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js")</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
-<link rel="stylesheet" href="styles.css">
-<script src="main.js" defer></script>
-<script src="lab.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
-  <a class="brand" href="#a-000" aria-label="Docanchor, cover sheet">
+  <a class="brand" href="#a-000">
     <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="16" r="10"/><path d="M4 16h20"/><path class="brand-arrow" d="M24 9l7 7-7 7z"/></svg>
     <span class="brand-word">Docanchor</span>
-    <span class="brand-rev">Rev 0.5.0</span>
+    <span class="brand-rev">Rev 0.6.0</span>
+    <span class="vh">, cover sheet</span>
   </a>
   <nav class="sheet-nav" aria-label="Sheet index">
     <ol>
@@ -157,28 +65,43 @@
       <li><a href="#q-701"><span class="no">Q-701</span><span class="nm">FAQ</span></a></li>
     </ol>
   </nav>
+  <button class="sheets-btn" type="button" id="sheets-toggle" aria-expanded="false" aria-controls="sheet-drawer">Sheets</button>
   <div class="topbar-tools">
     <button class="theme-toggle" type="button" id="theme-toggle" hidden>
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z"/></svg>
       <span class="theme-label">Blueprint</span>
     </button>
-    <a class="gh" href="docs/">Guide</a>
-    <a class="gh" href="https://github.com/docanchor/docanchor"><span class="vh">Docanchor source on </span>GitHub</a>
+    <a class="gh gh-guide" href="docs/">Guide</a>
+    <a class="gh gh-repo" href="https://github.com/docanchor/docanchor"><span class="vh">Docanchor source on </span>GitHub</a>
   </div>
 </header>
+<div class="sheet-drawer" id="sheet-drawer" hidden>
+  <ol>
+    <li><a href="#a-000">A-000 <span>Cover</span></a></li>
+    <li><a href="#a-101">A-101 <span>Why</span></a></li>
+    <li><a href="#a-201">A-201 <span>How</span></a></li>
+    <li><a href="#a-301">A-301 <span>Try</span></a></li>
+    <li><a href="#a-401">A-401 <span>Proof</span></a></li>
+    <li><a href="#i-501">I-501 <span>Install</span></a></li>
+    <li><a href="#d-601">D-601 <span>Docs</span></a></li>
+    <li><a href="#q-701">Q-701 <span>FAQ</span></a></li>
+  </ol>
+  <div class="sheet-drawer-foot">
+    <a href="docs/">Full guide</a>
+    <a href="https://github.com/docanchor/docanchor">GitHub repository</a>
+  </div>
+</div>
 
 <main id="main">
 
 <!-- ============ A-000 COVER ============ -->
 <section class="sheet" id="a-000" aria-labelledby="h-a-000">
 <div class="frame">
-  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-
   <div class="cover">
     <p class="kicker"><span class="kicker-no">A-000</span> Living architecture docs for Claude Code and AI coding agents</p>
-    <h1 id="h-a-000" class="cover-title">Architecture docs that stay <span class="cloud-word" data-cloud>in sync</span> with your code.</h1>
+    <h1 id="h-a-000" class="cover-title">Architecture docs that stay <span class="accent-synced">in sync</span> with your code.</h1>
     <div class="cover-body">
-      <p class="lede">A local script flags the page when the code it cites changes. Your agent updates that page in the same commit. No server, no extra tokens to detect drift.</p>
+      <p class="lede">A local script flags the page when the code it cites changes. By default, your agent updates it on commit so docs and code ship together. No server, no extra tokens to detect drift.</p>
       <div class="cta">
         <a class="btn btn-ink" href="#i-501">Install <span class="btn-ref">3 lines</span></a>
         <a class="btn" href="#a-301">Try it here</a>
@@ -188,7 +111,7 @@
         <li>Claude Code</li><li>Codex</li><li>Cursor</li><li>Copilot</li><li>Gemini CLI</li><li>OpenCode</li>
       </ul>
     </div>
-    <aside class="cover-side glance" aria-label="At a glance">
+    <aside class="cover-side" aria-label="At a glance">
       <h2 class="label">At a glance</h2>
       <ul class="glance-list">
         <li>
@@ -208,10 +131,10 @@
     </aside>
   </div>
 
-<figure class="detail coupling" id="coupling" aria-labelledby="coupling-title" data-state="synced">
+  <figure class="detail coupling" id="coupling" aria-labelledby="coupling-title" data-state="synced">
     <figcaption class="detail-head">
       <span class="bubble" aria-hidden="true"><span>1</span><span>A-000</span></span>
-      <span class="detail-title" id="coupling-title">Try it: change the code, watch the page</span>
+      <span class="detail-title" id="coupling-title">Fig. A-000.1 · Try it: change the code, watch the page</span>
       <span class="detail-note">Real files from <a href="https://github.com/docanchor/docanchor/tree/main/examples/order-service">examples/order-service</a></span>
     </figcaption>
 
@@ -246,9 +169,15 @@
       </div>
 
       <div class="panel panel-doc">
-        <p class="panel-head"><span class="panel-kind">Page</span><span class="panel-path">docs/architecture/runtime/submit-order.md</span><span class="panel-meta">FLOW-001</span></p>
+        <p class="panel-head"><span class="panel-kind">Page</span><span class="panel-path">docs/architecture/runtime/submit-order.md</span><span class="doc-flag" id="doc-flag">SYNCED</span><span class="panel-meta">FLOW-001</span></p>
         <div class="doc">
-          <p class="doc-title">What happens when the caller submits an order?</p>
+          <div class="doc-head">
+            <p class="doc-title">What happens when the caller submits an order?</p>
+            <div class="stamp" id="stamp" data-state="synced" aria-hidden="true">
+              <span class="stamp-word">Synced</span>
+              <span class="stamp-sub">FLOW-001 · baseline recorded</span>
+            </div>
+          </div>
           <p>The library validates the input before it starts a write. It creates an order or finds the order with the same request key. It rejects a repeated key whose SKU or quantity differs.</p>
           <div class="table-scroll">
             <table class="doc-table">
@@ -263,29 +192,32 @@
             </table>
           </div>
         </div>
-        <div class="stamp" id="stamp" data-state="synced" aria-hidden="true">
-          <span class="stamp-word">Synced</span>
-          <span class="stamp-sub">FLOW-001 · baseline recorded</span>
-        </div>
       </div>
 
       <details class="panel panel-map" id="map-panel">
-        <summary class="panel-head"><span class="panel-kind">Page map</span><span class="panel-path">what the agent sees at session start</span><span class="panel-meta"><span id="map-bytes">1,131</span> bytes</span></summary>
+        <summary class="panel-head"><span class="panel-kind">Page map</span><span class="panel-path">what the agent sees at session start</span><span class="panel-meta"><span id="map-bytes">1,106</span> bytes</span></summary>
 <pre class="map" id="map-text"><span class="map-h">## Architecture handbook (Docanchor)</span>
 Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>). Use them to find the right code fast and to learn why it is built this way. Pages summarize; source is authoritative: confirm names, limits, and behavior in the linked source before you answer or change code. STALE means evidence the page cites changed after the last doc sync. After an architectural change, update the affected pages.
 
-- `README.md` Understand the order example: The library stores an order and returns its ID. [covers order_service.py]<span class="map-flag" data-flag=" STALE: 1 cited change"></span>
+- `README.md` Understand the order example: The library stores an order and returns its ID.<span class="map-flag" data-flag=" STALE: 1 cited change"></span>
 - `context.md` What are the main parts?: The caller runs in the same process as the order library. [covers order_service.py]<span class="map-flag" data-flag=" STALE: 2 cited changes"></span>
 - <span class="map-focus">`runtime/submit-order.md` What happens when the caller submits an order?: The library validates the input before it starts a write. [covers order_service.py]</span><span class="map-flag" data-flag=" STALE: 1 cited change"></span>
 - `data.md` Where does order data go?: The caller supplies the input. [covers order_service.py]<span class="map-flag" data-flag=" STALE: 1 cited change"></span>
 - `glossary.md` Glossary: These are local project definitions, not an official STE vocabulary.
-- `decisions/ADR-001.md` ADR-001: Identify repeated submissions with a request key [covers order_service.py]</pre>
-        <div class="dimline" id="map-dim" style="--used:1131;--max:3000">
+- `decisions/ADR-001.md` ADR-001: Identify repeated submissions with a request key [covers order_service.py]<span class="map-flag" data-flag=" STALE: 1 cited change"></span></pre>
+        <div class="dimline" id="map-dim" style="--used:1106;--max:3000">
           <div class="dim dim-budget"><span class="dim-text">≤ 3,000 bytes · default <code>contextBudget</code></span></div>
-          <div class="dim dim-used"><span class="dim-text"><span id="map-bytes-dim">1,131</span> B</span></div>
+          <div class="dim dim-used"><span class="dim-used-fill"></span><span class="dim-text"><span id="map-bytes-dim">1,106</span> B</span></div>
         </div>
       </details>
     </div>
+
+    <ol class="rail" id="coupling-rail" aria-label="Freshness workflow progress">
+      <li data-rail="edit"><span class="rail-n">1</span><span>Edit code</span></li>
+      <li data-rail="held"><span class="rail-n">2</span><span>Commit held once</span></li>
+      <li data-rail="update"><span class="rail-n">3</span><span>Update stale pages</span></li>
+      <li data-rail="synced"><span class="rail-n">4</span><span>Synced</span></li>
+    </ol>
 
     <div class="coupling-controls" id="coupling-controls" hidden>
       <div class="controls-row">
@@ -295,85 +227,102 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
       </div>
       <p class="log" id="coupling-log" role="status" aria-live="polite"><span class="log-k">status</span> 6 pages, 0 stale. Click <em>Edit the code</em> or the marked lines 25–26.</p>
     </div>
-    <p class="fineprint">Real files and real checker output from the order example. The quantity limit is a hypothetical edit, simulated in your browser.</p>
+    <p class="fineprint">Real files and real Docanchor 0.6.0 checker output from the order example. The quantity limit is a hypothetical edit, simulated in your browser. The example&rsquo;s baseline predates the outlines that 0.6.0 records, so ADR-001, a whole-file link, goes stale; after <code>sync --all</code> it would need only a review.</p>
   </figure>
-
-  <div class="title-block" aria-hidden="true">
-    <div><b>Project</b>Docanchor</div><div><b>Title</b>Cover</div><div><b>Sheet</b><i>A-000</i></div><div><b>Rev</b>0.5.0</div>
-    <div><b>Drawn</b>agent</div><div><b>Checked</b>you</div><div class="tb-wide"><b>Scale</b>1 page = 1 question</div>
-  </div>
 </div>
 </section>
 
 <!-- ============ A-101 WHY ============ -->
 <section class="sheet" id="a-101" aria-labelledby="h-a-101">
 <div class="frame">
-  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
   <header class="sheet-head">
     <p class="sheet-id"><span class="sheet-no">A-101</span><span class="sheet-name">Why</span></p>
     <div class="sheet-heading">
-      <h2 id="h-a-101">Docs rot in a week. Agents start cold every session.</h2>
+      <h2 id="h-a-101">Docs drift as code changes. Agents start cold every session.</h2>
       <p class="lede">Docanchor ties each page to the code it cites, so a script can tell which page drifted and your agent knows where to look.</p>
     </div>
   </header>
 
   <ul class="cards" data-stagger>
-    <li class="card viz">
-      <svg class="viz-svg viz-drift" viewBox="0 0 240 132" role="img" aria-label="A code line changes and the page that cites it gets a stale flag.">
-        <rect class="v-box" x="8" y="14" width="96" height="104"/>
-        <path class="v-ln" d="M20 32h60M20 46h72M20 74h66M20 88h50M20 102h62"/>
-        <path class="v-ln v-hotline" d="M20 60h54"/>
-        <path class="v-ln v-newline" d="M20 60h76"/>
-        <path class="v-link" d="M104 60h32"/>
-        <circle class="v-dot" cx="104" cy="60" r="3"/><circle class="v-dot" cx="136" cy="60" r="3"/>
-        <rect class="v-box v-page" x="136" y="14" width="96" height="104"/>
-        <path class="v-ln thin" d="M148 34h44M148 50h70M148 64h62M148 78h70M148 92h40"/>
-        <g class="v-flag"><rect x="166" y="96" width="62" height="18"/><text x="197" y="109" text-anchor="middle">STALE</text></g>
-      </svg>
+    <li class="card viz" data-viz="card">
+      <figure class="viz-fig">
+        <svg class="viz-svg viz-drift" viewBox="0 0 240 132" role="img" aria-labelledby="vc1-t vc1-d">
+          <title id="vc1-t">Stale page detection diagram</title>
+          <desc id="vc1-d">A cited line of source code turns stale red, a dashed link connects to the page, and a STALE flag appears.</desc>
+          <rect class="v-box" x="8" y="14" width="96" height="104"/>
+          <path class="v-ln" d="M20 32h60M20 46h72M20 74h66M20 88h50M20 102h62"/>
+          <path class="v-ln v-hotline" d="M20 60h54"/>
+          <path class="v-ln v-newline" d="M20 60h76"/>
+          <path class="v-link" d="M104 60h32"/>
+          <circle class="v-dot" cx="104" cy="60" r="3"/><circle class="v-dot" cx="136" cy="60" r="3"/>
+          <rect class="v-box" x="136" y="14" width="96" height="104"/>
+          <path class="v-ln thin" d="M148 34h44M148 50h70M148 64h62M148 78h70M148 92h40"/>
+          <g class="v-flag"><rect x="166" y="94" width="60" height="18"/><text x="196" y="107" text-anchor="middle">STALE</text></g>
+        </svg>
+        <figcaption><span>Fig. A-101.1</span><button type="button" class="viz-replay" aria-label="Replay: The page knows when its code changed">Replay</button></figcaption>
+      </figure>
       <h3>The page knows when its code changed</h3>
       <p>Each page cites functions and line ranges. A changed rule flags that page, even after the commit.</p>
       <p class="card-metric"><b>226 of 226</b> real changes caught</p>
     </li>
-    <li class="card viz">
-      <svg class="viz-svg viz-move" viewBox="0 0 240 132" role="img" aria-label="Cited code moves down and the line link is rewritten to follow it.">
-        <rect class="v-box" x="8" y="14" width="110" height="104"/>
-        <path class="v-ln thin" d="M20 30h70M20 42h52"/>
-        <g class="v-block"><rect class="v-sel" x="16" y="50" width="94" height="30"/><path class="v-ln" d="M22 58h62M22 66h78M22 74h48"/></g>
-        <path class="v-ln thin v-ins" d="M20 54h40M20 64h66"/>
-        <g class="v-linkbox"><rect class="v-box" x="132" y="44" width="100" height="44"/>
-          <text class="v-mono v-old" x="182" y="71" text-anchor="middle">#L20-L38</text>
-          <text class="v-mono v-new" x="182" y="71" text-anchor="middle">#L23-L41</text></g>
-        <path class="v-link v-follow" d="M110 65h22"/>
-      </svg>
+
+    <li class="card viz" data-viz="card">
+      <figure class="viz-fig">
+        <svg class="viz-svg viz-move" viewBox="0 0 240 132" role="img" aria-labelledby="vc2-t vc2-d">
+          <title id="vc2-t">Moved code link rewriting diagram</title>
+          <desc id="vc2-d">Cited code shifts down three lines after an insertion above it, and the citation tag updates from #L20-L38 to #L23-L41.</desc>
+          <rect class="v-box" x="8" y="14" width="110" height="104"/>
+          <path class="v-ln thin" d="M20 30h70M20 42h52"/>
+          <path class="v-ln thin v-ins" d="M20 54h40M20 64h66"/>
+          <g class="v-block"><rect class="v-sel" x="16" y="50" width="94" height="30"/><path class="v-ln" d="M22 58h62M22 66h78M22 74h48"/></g>
+          <g class="v-linkbox"><rect class="v-box" x="132" y="44" width="100" height="44"/>
+            <text class="v-mono v-old" x="182" y="70" text-anchor="middle">#L20-L38</text>
+            <text class="v-mono v-new" x="182" y="70" text-anchor="middle">#L23-L41</text></g>
+          <path class="v-link v-follow" d="M110 65h22"/>
+        </svg>
+        <figcaption><span>Fig. A-101.2</span><button type="button" class="viz-replay" aria-label="Replay: Links follow moved code">Replay</button></figcaption>
+      </figure>
       <h3>Links follow moved code</h3>
       <p>Code that only moved, or a renamed file, gets its links rewritten. No model, no tokens.</p>
-      <p class="card-metric"><b>81 of 81</b> moves followed exactly</p>
+      <p class="card-metric"><b>0 tokens</b> rewritten on turn end</p>
     </li>
-    <li class="card viz">
-      <svg class="viz-svg viz-map" viewBox="0 0 240 132" role="img" aria-label="Without a map an agent wanders through files. With the page map it goes straight to the right one.">
-        <g class="v-files"><rect x="18" y="18" width="18" height="22"/><rect x="62" y="18" width="18" height="22"/><rect x="106" y="18" width="18" height="22"/><rect x="150" y="18" width="18" height="22"/><rect x="18" y="56" width="18" height="22"/><rect x="62" y="56" width="18" height="22"/><rect x="106" y="56" width="18" height="22"/><rect x="18" y="94" width="18" height="22"/><rect x="62" y="94" width="18" height="22"/><rect x="106" y="94" width="18" height="22"/><rect x="150" y="94" width="18" height="22"/></g>
-        <rect class="v-target" x="150" y="56" width="18" height="22"/>
-        <path class="v-wander" d="M27 29H71V67H27V105H71H115V29H159V105H115V67H150"/>
-        <path class="v-direct" d="M206 67H172"/>
-        <g class="v-mapcard"><rect class="v-box" x="194" y="40" width="38" height="54"/><path class="v-ln thin" d="M201 52h24M201 62h18M201 72h24M201 82h14"/></g>
-      </svg>
+
+    <li class="card viz" data-viz="card">
+      <figure class="viz-fig">
+        <svg class="viz-svg viz-map" viewBox="0 0 240 132" role="img" aria-labelledby="vc3-t vc3-d">
+          <title id="vc3-t">Page map routing diagram</title>
+          <desc id="vc3-d">One line in the page map lights up and sends a direct arrow to the target source file instead of wandering through all files.</desc>
+          <g class="v-files"><rect x="18" y="18" width="18" height="22"/><rect x="62" y="18" width="18" height="22"/><rect x="106" y="18" width="18" height="22"/><rect x="150" y="18" width="18" height="22"/><rect x="18" y="56" width="18" height="22"/><rect x="62" y="56" width="18" height="22"/><rect x="106" y="56" width="18" height="22"/><rect x="18" y="94" width="18" height="22"/><rect x="62" y="94" width="18" height="22"/><rect x="106" y="94" width="18" height="22"/><rect x="150" y="94" width="18" height="22"/></g>
+          <rect class="v-target" x="150" y="56" width="18" height="22"/>
+          <path class="v-wander" d="M27 29H71V67H27V105H71H115V29H159V105H115V67H150"/>
+          <path class="v-direct" d="M194 67H170"/>
+          <g class="v-mapcard"><rect class="v-box" x="194" y="40" width="38" height="54"/><path class="v-ln thin" d="M201 52h24M201 72h24M201 82h14"/><path class="v-ln v-mapline" d="M201 62h22"/></g>
+        </svg>
+        <figcaption><span>Fig. A-101.3</span><button type="button" class="viz-replay" aria-label="Replay: Your agent starts with a map">Replay</button></figcaption>
+      </figure>
       <h3>Your agent starts with a map</h3>
       <p>One line per page loads at session start. The agent opens the right file first.</p>
-      <p class="card-metric"><b>405 tokens</b> for this whole repository</p>
+      <p class="card-metric"><b>405 tokens</b> the map of Docanchor's own repo</p>
     </li>
-    <li class="card viz">
-      <svg class="viz-svg viz-evidence" viewBox="0 0 240 132" role="img" aria-label="Each claim on a page is tied to a line of source.">
-        <rect class="v-box" x="8" y="14" width="104" height="104"/>
-        <path class="v-ln thin" d="M20 34h58M20 62h70M20 90h46"/>
-        <path class="v-claim" d="M20 40h58"/><path class="v-claim c2" d="M20 68h70"/><path class="v-claim c3" d="M20 96h46"/>
-        <rect class="v-box" x="140" y="14" width="92" height="104"/>
-        <path class="v-ln thin" d="M152 30h60M152 44h46M152 58h66M152 72h40M152 86h58M152 100h50"/>
-        <path class="v-leader" d="M78 40C110 40 116 44 152 44"/><path class="v-leader c2" d="M90 68C116 68 124 72 152 72"/><path class="v-leader c3" d="M66 96C104 96 120 100 152 100"/>
-        <circle class="v-dot d1" cx="152" cy="44" r="3"/><circle class="v-dot d2" cx="152" cy="72" r="3"/><circle class="v-dot d3" cx="152" cy="100" r="3"/>
-      </svg>
+
+    <li class="card viz" data-viz="card">
+      <figure class="viz-fig">
+        <svg class="viz-svg viz-evidence" viewBox="0 0 240 132" role="img" aria-labelledby="vc4-t vc4-d">
+          <title id="vc4-t">Evidence linkage diagram</title>
+          <desc id="vc4-d">Three highlighted claims on a handbook page connect via leader lines to exact lines in source code.</desc>
+          <rect class="v-box" x="8" y="14" width="104" height="104"/>
+          <path class="v-ln thin" d="M20 34h58M20 62h70M20 90h46"/>
+          <path class="v-claim" d="M20 40h58"/><path class="v-claim c2" d="M20 68h70"/><path class="v-claim c3" d="M20 96h46"/>
+          <rect class="v-box" x="140" y="14" width="92" height="104"/>
+          <path class="v-ln thin" d="M152 30h60M152 44h46M152 58h66M152 72h40M152 86h58M152 100h50"/>
+          <path class="v-leader" d="M78 40C110 40 116 44 152 44"/><path class="v-leader c2" d="M90 68C116 68 124 72 152 72"/><path class="v-leader c3" d="M66 96C104 96 120 100 152 100"/>
+          <circle class="v-dot d1" cx="152" cy="44" r="3"/><circle class="v-dot d2" cx="152" cy="72" r="3"/><circle class="v-dot d3" cx="152" cy="100" r="3"/>
+        </svg>
+        <figcaption><span>Fig. A-101.4</span><button type="button" class="viz-replay" aria-label="Replay: Claims point at source">Replay</button></figcaption>
+      </figure>
       <h3>Claims point at source</h3>
       <p>Pages link every important claim to code, tests, or a decision. Unknowns stay unknown.</p>
-      <p class="card-metric"><b>0.04</b> wrong claims per answer</p>
+      <p class="card-metric"><b>0.04</b> wrong claims per answer (vs 0.12 without a handbook)</p>
     </li>
   </ul>
 
@@ -381,172 +330,172 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
     <div class="adopt-copy">
       <h3 class="label">Already have docs?</h3>
       <p class="adopt-big">It adopts them where they live.</p>
-      <p>Setup maps your existing <code>ARCHITECTURE.md</code> and decision records, fixes what the code contradicts, and adds pages only for real gaps. Nothing moves.</p>
+      <p>Setup maps your existing <code>ARCHITECTURE.md</code> and decision records with <code>../</code> paths, fixes what the code contradicts, and adds pages only for real gaps. Nothing moves.</p>
     </div>
-    <ul class="strip" aria-label="Trial on a real 50,000-line monorepo">
-      <li><b data-count>16</b><span>existing docs adopted</span></li>
-      <li><b data-count>3</b><span>real errors fixed in them</span></li>
-      <li><b>4.6<small>min</small></b><span>to change, test, and commit a rule with its docs</span></li>
+    <ul class="strip" aria-label="Measured on a 22-page adopted monorepo handbook">
+      <li><b>../</b><span>existing docs mapped in place without moving them</span></li>
+      <li><b data-count>22</b><span>pages and 81 citations checked on the trial monorepo</span></li>
+      <li><b data-count>103<small>ms</small></b><span>median turn-end check across that handbook (0.5.0)</span></li>
     </ul>
-  </div>
-
-
-  <div class="title-block" aria-hidden="true">
-    <div><b>Project</b>Docanchor</div><div><b>Title</b>Why</div><div><b>Sheet</b><i>A-101</i></div><div><b>Rev</b>0.5.0</div>
-    <div><b>Drawn</b>agent</div><div><b>Checked</b>you</div><div class="tb-wide"><b>Scale</b>1 page = 1 question</div>
   </div>
 </div>
 </section>
+
 <!-- ============ A-201 HOW ============ -->
 <section class="sheet" id="a-201" aria-labelledby="h-a-201">
 <div class="frame">
-  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
   <header class="sheet-head">
     <p class="sheet-id"><span class="sheet-no">A-201</span><span class="sheet-name">How</span></p>
     <div class="sheet-heading">
       <h2 id="h-a-201">A script finds the drift. Your agent fixes only that.</h2>
-      <p class="lede">Detecting drift costs no tokens. Prose is rewritten once per commit, and the docs land in the same commit as the code.</p>
+      <p class="lede">Detecting drift costs no tokens. Prose is rewritten once per commit in a background task starting from <code>brief</code>, and the docs land in the same commit as the code.</p>
     </div>
   </header>
 
-  <div class="loop" id="loop">
-<figure class="loop-figure" aria-labelledby="loop-title">
+  <div class="loop" id="loop" data-viz="loop">
+    <figure class="loop-figure" aria-labelledby="loop-title">
       <figcaption class="detail-head">
         <span class="bubble" aria-hidden="true"><span>2</span><span>A-201</span></span>
-        <span class="detail-title" id="loop-title">The freshness loop</span>
-        <span class="detail-note">Hover or focus a callout</span>
+        <span class="detail-title" id="loop-title">Fig. A-201.1 · The freshness loop</span>
       </figcaption>
-      <svg class="loop-svg loop-wide" viewBox="0 0 960 470" role="img" aria-labelledby="loop-wide-t loop-wide-d">
+      <div class="loop-controls">
+        <div class="loop-chips" role="group" aria-label="Loop steps">
+          <button class="loop-chip" type="button" data-step="1" aria-pressed="false">1</button>
+          <button class="loop-chip" type="button" data-step="2" aria-pressed="false">2</button>
+          <button class="loop-chip" type="button" data-step="3" aria-pressed="false">3</button>
+          <button class="loop-chip" type="button" data-step="4" aria-pressed="false">4</button>
+          <button class="loop-chip" type="button" data-step="5" aria-pressed="false">5</button>
+        </div>
+        <button class="loop-play" type="button" id="loop-play">Play</button>
+      </div>
+
+      <svg class="loop-svg loop-wide" viewBox="0 0 960 480" role="img" aria-labelledby="loop-wide-t loop-wide-d">
         <title id="loop-wide-t">The Docanchor freshness loop</title>
-        <desc id="loop-wide-d">Session start loads the page map with stale flags. The agent works and edits covered code. The Stop hook flags stale pages when a turn ends, and the commit gate holds a commit that would leave pages stale. Update reviews them in an isolated task. Sync records the new baseline, code and docs commit together, and the next session starts from there.</desc>
+        <desc id="loop-wide-d">Step 1 Session start (0 tokens): hook prints the page map at most 3,000 bytes with stale flags. Step 2 Agent works (uses tokens): opened files name their page and citing sections once. Step 3 Hooks and commit gate (0 tokens): at turn end the Stop hook lists stale pages and rewrites moved links; at git commit the PreToolUse commit-gate holds the commit once. Step 4 Update (uses tokens): background Sonnet task uses brief to edit only cited stale sections. Step 5 Sync (0 tokens): sync --expect records the new baseline and clears the lock; code and docs commit together.</desc>
         <g class="dimg">
-          <path class="ln thin" pathLength="1" d="M24 52V22M244 52V22M24 30H244"/>
-          <path class="ln" pathLength="1" d="M19 35l10-10M239 35l10-10"/>
-          <text class="t-dim" x="134" y="20" text-anchor="middle">≤ 3,000 B</text>
+          <path class="ln thin" d="M24 52V22M264 52V22M24 30H264"/>
+          <path class="ln" d="M19 35l10-10M259 35l10-10"/>
+          <text class="t-dim" x="144" y="20" text-anchor="middle">≤ 3,000 B</text>
         </g>
         <g class="node script" data-step="1">
-          <path class="ln box" pathLength="1" d="M24 56h220v104H24z"/><path class="ln thin" pathLength="1" d="M30 62h208v92H30z"/>
-          <text class="t-title" x="46" y="98">Session start</text>
-          <text class="t-mono" x="46" y="122">Hook prints the page map</text>
-          <text class="t-mono" x="46" y="140">with stale flags</text>
+          <path class="ln box" d="M24 56h240v114H24z"/><path class="ln thin" d="M30 62h228v102H30z"/>
+          <text class="t-tag" x="44" y="82">0 tokens</text>
+          <text class="t-title" x="44" y="110">Session start</text>
+          <text class="t-mono" x="44" y="132">Hook prints the page map</text>
+          <text class="t-mono" x="44" y="150">with stale flags</text>
         </g>
         <g class="node" data-step="2">
-          <path class="ln box" pathLength="1" d="M716 56h220v104H716z"/>
-          <text class="t-title" x="738" y="98">Agent works</text>
-          <text class="t-mono" x="738" y="122">Opened files name</text>
-          <text class="t-mono" x="738" y="140">their page once</text>
+          <path class="ln box" d="M696 56h240v114H696z"/>
+          <text class="t-tag" x="716" y="82">uses tokens</text>
+          <text class="t-title" x="716" y="110">Agent works</text>
+          <text class="t-mono" x="716" y="132">Opened files name page</text>
+          <text class="t-mono" x="716" y="150">and citing sections once</text>
         </g>
         <g class="node script" data-step="3">
-          <path class="ln box" pathLength="1" d="M716 336h220v104H716z"/><path class="ln thin" pathLength="1" d="M722 342h208v92H722z"/>
-          <text class="t-title" x="738" y="378">Commit gate</text>
-          <text class="t-mono" x="738" y="402">Stop hook flags pages;</text>
-          <text class="t-mono" x="738" y="420">a commit waits once</text>
+          <path class="ln box" d="M676 340h260v118H676z"/><path class="ln thin" d="M682 346h248v106H682z"/>
+          <text class="t-tag" x="696" y="366">0 tokens</text>
+          <text class="t-title" x="696" y="394">Hooks &amp; gate</text>
+          <text class="t-mono" x="696" y="416">Turn end: notes / auto starts</text>
+          <text class="t-mono" x="696" y="434">git commit: gate holds if stale</text>
         </g>
         <g class="node" data-step="4">
-          <path class="ln box" pathLength="1" d="M370 336h220v104H370z"/>
-          <text class="t-title" x="392" y="378">Update</text>
-          <text class="t-mono" x="392" y="402">Isolated task reviews</text>
-          <text class="t-mono" x="392" y="420">only the stale pages</text>
+          <path class="ln box" d="M360 340h240v118H360z"/>
+          <text class="t-tag" x="380" y="366">uses tokens</text>
+          <text class="t-title" x="380" y="394">Update</text>
+          <text class="t-mono" x="380" y="416">Background Sonnet, from brief</text>
+          <text class="t-mono" x="380" y="434">edits only cited sections</text>
         </g>
         <g class="node script" data-step="5">
-          <path class="ln box" pathLength="1" d="M24 336h220v104H24z"/><path class="ln thin" pathLength="1" d="M30 342h208v92H30z"/>
-          <text class="t-title" x="46" y="378">Sync</text>
-          <text class="t-mono" x="46" y="402">Records each reviewed</text>
-          <text class="t-mono" x="46" y="420">page’s new baseline</text>
+          <path class="ln box" d="M24 340h240v118H24z"/><path class="ln thin" d="M30 346h228v106H30z"/>
+          <text class="t-tag" x="44" y="366">0 tokens</text>
+          <text class="t-title" x="44" y="394">Sync</text>
+          <text class="t-mono" x="44" y="416">sync --expect checks hash</text>
+          <text class="t-mono" x="44" y="434">new baseline, clears lock</text>
         </g>
         <g class="edges">
-          <path class="ln" pathLength="1" d="M244 108H704"/><path class="head" d="M716 108l-14-4.5v9z"/>
-          <path class="ln" pathLength="1" d="M826 160V324"/><path class="head" d="M826 336l-4.5-14h9z"/>
-          <path class="ln" pathLength="1" d="M716 388H602"/><path class="head" d="M590 388l14-4.5v9z"/>
-          <path class="ln" pathLength="1" d="M370 388H256"/><path class="head" d="M244 388l14-4.5v9z"/>
-          <path class="ln" pathLength="1" d="M134 336V172"/><path class="head" d="M134 160l-4.5 14h9z"/>
-          <text class="t-edge" x="480" y="98" text-anchor="middle">page map + stale flags</text>
-          <text class="t-edge" x="814" y="252" text-anchor="end">turn end · git commit</text>
-          <text class="t-edge" x="653" y="376" text-anchor="middle">commit | auto</text>
-          <text class="t-edge" x="307" y="376" text-anchor="middle">verified pages</text>
-          <text class="t-edge" x="146" y="244">code + docs commit</text>
-          <text class="t-edge" x="146" y="262">next session</text>
+          <path class="ln" data-edge="1" d="M264 113H684"/><path class="head" d="M696 113l-14-4.5v9z"/>
+          <path class="ln" data-edge="2" d="M816 170V328"/><path class="head" d="M816 340l-4.5-14h9z"/>
+          <path class="ln" data-edge="3" d="M676 399H612"/><path class="head" d="M600 399l14-4.5v9z"/>
+          <path class="ln" data-edge="4" d="M360 399H276"/><path class="head" d="M264 399l14-4.5v9z"/>
+          <path class="ln" data-edge="5" d="M144 340V182"/><path class="head" d="M144 170l-4.5 14h9z"/>
+          <text class="t-edge" x="480" y="101" text-anchor="middle">page map + stale flags</text>
+          <text class="t-edge" x="802" y="246" text-anchor="end">turn end (Stop)</text>
+          <text class="t-edge" x="802" y="264" text-anchor="end">git commit (PreToolUse)</text>
+          <text class="t-edge" x="638" y="316" text-anchor="middle">commit: at git commit</text>
+          <text class="t-edge" x="638" y="331" text-anchor="middle">auto: at turn end</text>
+          <text class="t-edge" x="312" y="384" text-anchor="middle">verified</text>
+          <text class="t-edge" x="156" y="248">code + docs commit</text>
+          <text class="t-edge" x="156" y="266">next session</text>
         </g>
         <g class="legend">
-          <path class="ln" pathLength="1" d="M330 206h40v26h-40z"/><path class="ln thin" pathLength="1" d="M334 210h32v18h-32z"/>
-          <text class="t-mono" x="384" y="224">local script · no model tokens</text>
-          <path class="ln" pathLength="1" d="M330 254h40v26h-40z"/>
-          <text class="t-mono" x="384" y="272">agent work · uses tokens</text>
+          <path class="ln" d="M330 202h40v26h-40z"/><path class="ln thin" d="M334 206h32v18h-32z"/>
+          <text class="t-mono" x="384" y="220">local script · 0 tokens</text>
+          <path class="ln" d="M330 248h40v26h-40z"/>
+          <text class="t-mono" x="384" y="266">agent work · uses tokens</text>
         </g>
-        <g class="bubbles">
-          <g class="bubble-svg" data-step="1" tabindex="0" role="button" aria-label="Callout 1, session start" aria-describedby="note-1"><circle cx="24" cy="56" r="16"/><text x="24" y="61" text-anchor="middle">1</text></g>
-          <g class="bubble-svg" data-step="2" tabindex="0" role="button" aria-label="Callout 2, agent works" aria-describedby="note-2"><circle cx="716" cy="56" r="16"/><text x="716" y="61" text-anchor="middle">2</text></g>
-          <g class="bubble-svg" data-step="3" tabindex="0" role="button" aria-label="Callout 3, commit gate" aria-describedby="note-3"><circle cx="936" cy="336" r="16"/><text x="936" y="341" text-anchor="middle">3</text></g>
-          <g class="bubble-svg" data-step="4" tabindex="0" role="button" aria-label="Callout 4, update" aria-describedby="note-4"><circle cx="590" cy="336" r="16"/><text x="590" y="341" text-anchor="middle">4</text></g>
-          <g class="bubble-svg" data-step="5" tabindex="0" role="button" aria-label="Callout 5, sync" aria-describedby="note-5"><circle cx="244" cy="336" r="16"/><text x="244" y="341" text-anchor="middle">5</text></g>
-        </g>
+        <circle class="loop-token" cx="0" cy="0" r="3"/>
       </svg>
 
-      <svg class="loop-svg loop-tall" viewBox="0 0 340 830" role="img" aria-labelledby="loop-tall-t">
-        <title id="loop-tall-t">The Docanchor freshness loop, vertical layout: session start, agent works, commit gate, update, sync, then code and docs commit together and the loop returns to session start.</title>
+      <svg class="loop-svg loop-tall" viewBox="0 0 364 870" role="img" aria-labelledby="loop-tall-t">
+        <title id="loop-tall-t">The Docanchor freshness loop, vertical layout: session start, agent works, hooks and commit gate, background brief-first update, sync, then code and docs commit together.</title>
         <g class="dimg">
-          <path class="ln thin" pathLength="1" d="M60 56V26M300 56V26M60 34H300"/>
-          <path class="ln" pathLength="1" d="M55 39l10-10M295 39l10-10"/>
-          <text class="t-dim" x="180" y="24" text-anchor="middle">≤ 3,000 B</text>
+          <path class="ln thin" d="M66 56V26M332 56V26M66 34H332"/>
+          <path class="ln" d="M61 39l10-10M327 39l10-10"/>
+          <text class="t-dim" x="199" y="24" text-anchor="middle">≤ 3,000 B</text>
         </g>
-        <g class="node script" data-step="1"><path class="ln box" pathLength="1" d="M60 60h240v100H60z"/><path class="ln thin" pathLength="1" d="M66 66h228v88H66z"/><text class="t-title" x="84" y="100">Session start</text><text class="t-mono" x="84" y="124">Hook prints the page map</text><text class="t-mono" x="84" y="142">with stale flags</text></g>
-        <g class="node" data-step="2"><path class="ln box" pathLength="1" d="M60 210h240v100H60z"/><text class="t-title" x="84" y="250">Agent works</text><text class="t-mono" x="84" y="274">Opened files name</text><text class="t-mono" x="84" y="292">their page once</text></g>
-        <g class="node script" data-step="3"><path class="ln box" pathLength="1" d="M60 360h240v100H60z"/><path class="ln thin" pathLength="1" d="M66 366h228v88H66z"/><text class="t-title" x="84" y="400">Commit gate</text><text class="t-mono" x="84" y="424">Stop hook flags pages;</text><text class="t-mono" x="84" y="442">a commit waits once</text></g>
-        <g class="node" data-step="4"><path class="ln box" pathLength="1" d="M60 510h240v100H60z"/><text class="t-title" x="84" y="550">Update</text><text class="t-mono" x="84" y="574">Isolated task reviews</text><text class="t-mono" x="84" y="592">only the stale pages</text></g>
-        <g class="node script" data-step="5"><path class="ln box" pathLength="1" d="M60 660h240v100H60z"/><path class="ln thin" pathLength="1" d="M66 666h228v88H66z"/><text class="t-title" x="84" y="700">Sync</text><text class="t-mono" x="84" y="724">Records each reviewed</text><text class="t-mono" x="84" y="742">page’s new baseline</text></g>
+        <g class="node script" data-step="1"><path class="ln box" d="M66 60h266v108H66z"/><path class="ln thin" d="M72 66h254v96H72z"/><text class="t-tag" x="86" y="84">0 tokens</text><text class="t-title" x="86" y="110">Session start</text><text class="t-mono" x="86" y="132">Hook prints the page map</text><text class="t-mono" x="86" y="148">with stale flags</text></g>
+        <g class="node" data-step="2"><path class="ln box" d="M66 218h266v108H66z"/><text class="t-tag" x="86" y="242">uses tokens</text><text class="t-title" x="86" y="268">Agent works</text><text class="t-mono" x="86" y="290">Opened files name page</text><text class="t-mono" x="86" y="306">and citing sections once</text></g>
+        <g class="node script" data-step="3"><path class="ln box" d="M66 376h266v108H66z"/><path class="ln thin" d="M72 382h254v96H72z"/><text class="t-tag" x="86" y="400">0 tokens</text><text class="t-title" x="86" y="426">Hooks &amp; gate</text><text class="t-mono" x="86" y="448">Stop lists stale (auto updates)</text><text class="t-mono" x="86" y="464">git commit: gate (commit/auto)</text></g>
+        <g class="node" data-step="4"><path class="ln box" d="M66 544h266v108H66z"/><text class="t-tag" x="86" y="568">uses tokens</text><text class="t-title" x="86" y="594">Update</text><text class="t-mono" x="86" y="616">Background Sonnet uses brief</text><text class="t-mono" x="86" y="632">edits only cited sections</text></g>
+        <g class="node script" data-step="5"><path class="ln box" d="M66 702h266v108H66z"/><path class="ln thin" d="M72 708h254v96H72z"/><text class="t-tag" x="86" y="726">0 tokens</text><text class="t-title" x="86" y="752">Sync</text><text class="t-mono" x="86" y="774">sync --expect checks hash</text><text class="t-mono" x="86" y="790">records baseline, clears lock</text></g>
         <g class="edges">
-          <path class="ln" pathLength="1" d="M180 160V198"/><path class="head" d="M180 210l-4.5-14h9z"/>
-          <path class="ln" pathLength="1" d="M180 310V348"/><path class="head" d="M180 360l-4.5-14h9z"/>
-          <path class="ln" pathLength="1" d="M180 460V498"/><path class="head" d="M180 510l-4.5-14h9z"/>
-          <path class="ln" pathLength="1" d="M180 610V648"/><path class="head" d="M180 660l-4.5-14h9z"/>
-          <path class="ln" pathLength="1" d="M60 710H26V110H48"/><path class="head" d="M60 110l-14-4.5v9z"/>
-          <text class="t-edge" x="192" y="190">map + stale flags</text>
-          <text class="t-edge" x="192" y="340">turn end · commit</text>
-          <text class="t-edge" x="192" y="490">commit | auto</text>
-          <text class="t-edge" x="192" y="640">verified pages</text>
-          <text class="t-edge" x="18" y="410" text-anchor="middle" transform="rotate(-90 18 410)">code + docs commit · next session</text>
+          <path class="ln" data-edge="1" d="M199 168V206"/><path class="head" d="M199 218l-4.5-14h9z"/>
+          <path class="ln" data-edge="2" d="M199 326V364"/><path class="head" d="M199 376l-4.5-14h9z"/>
+          <path class="ln" data-edge="3" d="M199 484V532"/><path class="head" d="M199 544l-4.5-14h9z"/>
+          <path class="ln" data-edge="4" d="M199 652V690"/><path class="head" d="M199 702l-4.5-14h9z"/>
+          <path class="ln" data-edge="5" d="M66 756H34V114H54"/><path class="head" d="M66 114l-14-4.5v9z"/>
+          <text class="t-edge" x="211" y="196">map + stale flags</text>
+          <text class="t-edge" x="211" y="354">turn end · git commit</text>
+          <text class="t-edge" x="211" y="510">commit (default) · auto</text>
+          <text class="t-edge" x="211" y="680">verified pages</text>
+          <text class="t-edge" x="18" y="435" text-anchor="middle" transform="rotate(-90 18 435)">code + docs commit · next session</text>
         </g>
         <g class="legend">
-          <path class="ln" pathLength="1" d="M60 784h36v22h-36z"/><path class="ln thin" pathLength="1" d="M64 788h28v14h-28z"/><text class="t-mono" x="106" y="800">local script · no tokens</text>
-          <path class="ln" pathLength="1" d="M60 814h36v14h-36z"/><text class="t-mono" x="106" y="826">agent work · uses tokens</text>
+          <path class="ln" d="M66 828h36v20H66z"/><path class="ln thin" d="M70 832h28v12H70z"/><text class="t-mono" x="112" y="843">local script · 0 tokens</text>
+          <path class="ln" d="M66 854h36v14H66z"/><text class="t-mono" x="112" y="865">agent work · uses tokens</text>
         </g>
-        <g class="bubbles">
-          <g class="bubble-svg" data-step="1" tabindex="0" role="button" aria-label="Callout 1, session start" aria-describedby="note-1"><circle cx="300" cy="60" r="16"/><text x="300" y="65" text-anchor="middle">1</text></g>
-          <g class="bubble-svg" data-step="2" tabindex="0" role="button" aria-label="Callout 2, agent works" aria-describedby="note-2"><circle cx="300" cy="210" r="16"/><text x="300" y="215" text-anchor="middle">2</text></g>
-          <g class="bubble-svg" data-step="3" tabindex="0" role="button" aria-label="Callout 3, commit gate" aria-describedby="note-3"><circle cx="300" cy="360" r="16"/><text x="300" y="365" text-anchor="middle">3</text></g>
-          <g class="bubble-svg" data-step="4" tabindex="0" role="button" aria-label="Callout 4, update" aria-describedby="note-4"><circle cx="300" cy="510" r="16"/><text x="300" y="515" text-anchor="middle">4</text></g>
-          <g class="bubble-svg" data-step="5" tabindex="0" role="button" aria-label="Callout 5, sync" aria-describedby="note-5"><circle cx="300" cy="660" r="16"/><text x="300" y="665" text-anchor="middle">5</text></g>
-        </g>
+        <circle class="loop-token" cx="0" cy="0" r="3"/>
       </svg>
     </figure>
 
     <div class="keyed-notes">
       <h3 class="label">Five steps</h3>
       <ol data-stagger>
-        <li id="note-1" data-step="1"><b>Session start.</b> A hook prints the page map, with stale flags.</li>
-        <li id="note-2" data-step="2"><b>Agent works.</b> Open a documented file and the hook names its page and section.</li>
-        <li id="note-3" data-step="3"><b>Commit gate.</b> A script compares cited code with its baseline. Moved links are rewritten. A commit that would leave pages stale waits once.</li>
-        <li id="note-4" data-step="4"><b>Update.</b> An isolated task reviews only the stale pages.</li>
-        <li id="note-5" data-step="5"><b>Sync.</b> The reviewed pages get a new baseline. Code and docs commit together.</li>
+        <li id="note-1" data-step="1"><b>Session start.</b> A hook prints the page map (≤ 3,000 B), with stale flags.</li>
+        <li id="note-2" data-step="2"><b>Agent works.</b> Open a documented file and the hook names its page and citing sections once.</li>
+        <li id="note-3" data-step="3"><b>Hooks &amp; gate.</b> At turn end, Stop is silent in <code>off</code>; otherwise it rewrites moved links and notes new stale pages once (<code>auto</code> blocks turn end to start background <code>/docanchor:update</code>, skipping pages under a running update). At <code>git commit</code>, <code>commit-gate</code> applies in <code>commit</code> and <code>auto</code>: it holds once per stale set (or while an update lock holds those pages), and auto-stages moved-link fixes when moved code is staged. <code>remind</code> and <code>off</code> never hold commits.</li>
+        <li id="note-4" data-step="4"><b>Update.</b> A background Sonnet task starts from <code>brief</code> (only citing sections and cited diff hunks) and edits only stale pages.</li>
+        <li id="note-5" data-step="5"><b>Sync.</b> <code>sync --expect</code> verifies no file changed since the brief, updates the baseline, and clears the update lock. Code and docs commit together.</li>
       </ol>
-      <p class="small">Double-lined boxes are local scripts: no model tokens.</p>
+      <p class="small">Double-lined boxes are local scripts: 0 model tokens.</p>
     </div>
   </div>
 
   <div class="split modes">
-<figure class="tl" aria-labelledby="tl-title">
+    <figure class="tl" id="tl-fig" data-viz="timeline" aria-labelledby="tl-title">
       <figcaption>
-        <h3 class="label" id="tl-title">No churn while code is still changing</h3>
+        <h3 class="label" id="tl-title">Fig. A-201.2 · No churn while code is still changing</h3>
         <p class="small">Three turns that each change cited code, then one commit.</p>
+        <button type="button" class="viz-replay" id="tl-replay" aria-label="Replay: Timeline auto vs commit">Replay</button>
       </figcaption>
-      <div class="tl-row"><p class="tl-k"><code>auto</code></p><ol class="tl-track" data-stagger aria-label="auto: three updates"><li>turn</li><li class="tl-up">update</li><li>turn</li><li class="tl-up">update</li><li>turn</li><li class="tl-up">update</li><li class="tl-commit">commit</li></ol></div>
-      <div class="tl-row tl-key"><p class="tl-k"><code>commit</code></p><ol class="tl-track" data-stagger aria-label="commit: one update"><li>turn</li><li>turn</li><li>turn</li><li class="tl-hold">held once</li><li class="tl-up">update</li><li class="tl-commit">commit</li></ol></div>
+      <div class="tl-row"><p class="tl-k"><code>auto</code></p><ol class="tl-track" aria-label="auto: three updates"><li>turn</li><li class="tl-up">update</li><li>turn</li><li class="tl-up">update</li><li>turn</li><li class="tl-up">update</li><li class="tl-commit">commit</li></ol></div>
+      <div class="tl-row tl-key"><p class="tl-k"><code>commit</code></p><ol class="tl-track" aria-label="commit: one update"><li>turn</li><li>turn</li><li>turn</li><li class="tl-hold">held once</li><li class="tl-up">update</li><li class="tl-commit">commit</li></ol></div>
     </figure>
     <div>
       <h3 class="label">Six commands</h3>
       <ul class="cmds">
         <li><code>/docanchor:setup</code><span>Write a handbook, or adopt your docs</span></li>
-        <li><code>/docanchor:update</code><span>Refresh stale pages</span></li>
+        <li><code>/docanchor:update</code><span>Refresh stale pages in background</span></li>
         <li><code>/docanchor:check</code><span>Audit links, evidence, diagrams</span></li>
         <li><code>/docanchor:explain</code><span>Trace one flow with a diagram</span></li>
         <li><code>/docanchor:decide</code><span>Draft a decision record</span></li>
@@ -555,18 +504,12 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
       <p class="small">Five run in an isolated task, so exploration never fills your conversation. <a href="docs/#commands">Command guide</a></p>
     </div>
   </div>
-
-
-  <div class="title-block" aria-hidden="true">
-    <div><b>Project</b>Docanchor</div><div><b>Title</b>How</div><div><b>Sheet</b><i>A-201</i></div><div><b>Rev</b>0.5.0</div>
-    <div><b>Drawn</b>agent</div><div><b>Checked</b>you</div><div class="tb-wide"><b>Scale</b>1 page = 1 question</div>
-  </div>
 </div>
 </section>
+
 <!-- ============ A-301 TRY ============ -->
 <section class="sheet" id="a-301" aria-labelledby="h-a-301">
 <div class="frame">
-  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
   <header class="sheet-head">
     <p class="sheet-id"><span class="sheet-no">A-301</span><span class="sheet-name">Try</span></p>
     <div class="sheet-heading">
@@ -613,7 +556,7 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
           </div>
         </div>
       </div>
-      <p class="fineprint">Verdicts are the real output of Docanchor 0.5.0 for each edit on the order example. Lines 23–24 are left out of the excerpt.</p>
+      <p class="fineprint">Verdicts are the real output of Docanchor 0.6.0 for each edit on the order example. Lines 23–24 are left out of the excerpt.</p>
     </div>
 
     <div class="tabpanel lab-panel" id="lab-query" role="tabpanel" aria-labelledby="lab-tab-query" tabindex="0">
@@ -636,38 +579,38 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
           <p class="small" id="query-note"></p>
         </div>
       </div>
-      <p class="fineprint">Real output of <code>docanchor.py query</code> on the Docanchor repository at 0.5.0. Word match only: no model and no embeddings.</p>
+      <p class="fineprint">Real output of <code>docanchor.py query</code> on the Docanchor repository at 0.6.0. Word match only: no model and no embeddings.</p>
     </div>
 
     <div class="tabpanel lab-panel" id="lab-learn" role="tabpanel" aria-labelledby="lab-tab-learn" tabindex="0">
       <p class="lab-ask"><code>/docanchor:learn</code> tutors you from the handbook: ask a question, take a tour, or quiz yourself.</p>
       <div class="split learn">
-<figure class="quiz" id="quiz" aria-labelledby="quiz-title">
-      <figcaption class="detail-head">
-        <span class="bubble" aria-hidden="true"><span>3</span><span>A-301</span></span>
-        <span class="detail-title" id="quiz-title">A quiz on the order example</span>
-      </figcaption>
-      <p class="illustration-flag">Illustration · scripted in this page, not a live model</p>
-      <div class="transcript">
-        <p class="turn turn-you"><span class="who">you</span><code>/docanchor:learn quiz data flow</code></p>
-        <div class="turn turn-tutor" id="quiz-turn">
-          <span class="who">docanchor</span>
-          <div class="quiz-body" id="quiz-body">
-            <p class="q-count">Question 1 of 3</p>
-            <p class="q">A caller submits request key <code>request-1</code> twice, both times with SKU <code>BOOK</code> and quantity 2. What does the second call return?</p>
-            <ol class="choices-static" type="A">
-              <li>A new order ID</li>
-              <li>The same order ID as the first call</li>
-              <li>It raises <code>RequestConflict</code></li>
-              <li>It raises <code>ValueError</code></li>
-            </ol>
-            <details class="static-answer"><summary>Show the graded answer</summary>
-              <p><b>B.</b> The insert uses <code>ON CONFLICT(request_key) DO NOTHING</code>, then reads the row for that key. The data matches, so the function returns the existing ID. See <a href="https://github.com/docanchor/docanchor/blob/main/examples/order-service/docs/architecture/runtime/submit-order.md">runtime/submit-order.md</a>, rule 5.</p>
-            </details>
+        <figure class="quiz" id="quiz" aria-labelledby="quiz-title">
+          <figcaption class="detail-head">
+            <span class="bubble" aria-hidden="true"><span>3</span><span>A-301</span></span>
+            <span class="detail-title" id="quiz-title">A quiz on the order example</span>
+          </figcaption>
+          <p class="illustration-flag">Illustration · scripted in this page, not a live model</p>
+          <div class="transcript">
+            <p class="turn turn-you"><span class="who">you</span><code>/docanchor:learn quiz data flow</code></p>
+            <div class="turn turn-tutor" id="quiz-turn">
+              <span class="who">docanchor</span>
+              <div class="quiz-body" id="quiz-body">
+                <p class="q-count">Question 1 of 3</p>
+                <p class="q">A caller submits request key <code>request-1</code> twice, both times with SKU <code>BOOK</code> and quantity 2. What does the second call return?</p>
+                <ol class="choices-static" type="A">
+                  <li>A new order ID</li>
+                  <li>The same order ID as the first call</li>
+                  <li>It raises <code>RequestConflict</code></li>
+                  <li>It raises <code>ValueError</code></li>
+                </ol>
+                <details class="static-answer"><summary>Show the graded answer</summary>
+                  <p><b>B.</b> The insert uses <code>ON CONFLICT(request_key) DO NOTHING</code>, then reads the row for that key. The data matches, so the function returns the existing ID. See <a href="https://github.com/docanchor/docanchor/blob/main/examples/order-service/docs/architecture/runtime/submit-order.md">runtime/submit-order.md</a>, rule 5.</p>
+                </details>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </figure>
+        </figure>
         <ul class="cmds">
           <li><code>learn &lt;question&gt;</code><span>A direct answer with source links</span></li>
           <li><code>learn tour</code><span>One stop per turn, diagram first</span></li>
@@ -677,57 +620,103 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
       </div>
     </div>
   </div>
-
-
-  <div class="title-block" aria-hidden="true">
-    <div><b>Project</b>Docanchor</div><div><b>Title</b>Try</div><div><b>Sheet</b><i>A-301</i></div><div><b>Rev</b>0.5.0</div>
-    <div><b>Drawn</b>agent</div><div><b>Checked</b>you</div><div class="tb-wide"><b>Scale</b>1 page = 1 question</div>
-  </div>
 </div>
 </section>
+
 <!-- ============ A-401 PROOF ============ -->
 <section class="sheet" id="a-401" aria-labelledby="h-a-401">
 <div class="frame">
-  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
   <header class="sheet-head">
     <p class="sheet-id"><span class="sheet-no">A-401</span><span class="sheet-name">Proof</span></p>
     <div class="sheet-heading">
       <h2 id="h-a-401">Measured, with the failures left in.</h2>
-      <p class="lede">Three benchmarks need no model and rerun from the repository. One uses 72 real Claude Code sessions.</p>
+      <p class="lede">Three benchmarks need no model; their scripts ship in the repository (the trial monorepo itself is private). One uses 72 real Claude Code sessions.</p>
     </div>
   </header>
 
   <div class="proof-grid">
-    <figure class="proof drift-proof" id="drift-proof" data-version="new" aria-labelledby="dp-title">
+    <figure class="proof drift-proof" id="drift-proof" data-version="new" data-viz="drift-grid" aria-labelledby="dp-title">
       <figcaption>
-        <h3 class="label" id="dp-title">Drift accuracy: 420 harmless edits, 226 real ones</h3>
-        <div class="seg" role="group" aria-label="Version">
-          <button type="button" data-v="old" aria-pressed="false">0.4.0</button>
-          <button type="button" data-v="new" aria-pressed="true">0.5.0</button>
+        <h3 class="label" id="dp-title">Fig. A-401.1 · Drift accuracy: 420 harmless edits, 226 real ones</h3>
+        <div class="proof-actions">
+          <div class="seg" role="group" aria-label="Version">
+            <button type="button" data-v="old" aria-pressed="false">0.4.0</button>
+            <button type="button" data-v="new" aria-pressed="true">0.5.0</button>
+          </div>
+          <button type="button" class="viz-replay" id="dp-replay" aria-label="Replay: Drift accuracy grid">Replay</button>
         </div>
       </figcaption>
-      <div class="dots" id="dots" aria-hidden="true"></div>
+      <svg class="drift-svg" id="drift-svg" viewBox="0 0 680 318" role="img" aria-label="Drift accuracy comparison: Docanchor 0.5.0 flagged 0 of 420 harmless edits and caught 226 of 226 real changes; 0.4.0 flagged 52 of 420 harmless edits and caught 213 of 217 real changes.">
+        <title>Drift accuracy: 420 harmless edits and 226 real changes (0.4.0 vs 0.5.0)</title>
+        <desc>Two dot-matrix grids comparing harmless edit false alarms and real change detection between Docanchor 0.4.0 and 0.5.0 on a real 22-page, 81-citation handbook.</desc>
+        <defs>
+          <pattern id="dp-pat-harmless" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/>
+          </pattern>
+          <pattern id="dp-pat-caught" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect x="0.5" y="0.5" width="9" height="9" fill="var(--synced)"/>
+          </pattern>
+        </defs>
+        <text class="dg-title" x="18" y="26">Harmless edits · 420 (21 × 20)</text>
+        <text class="dg-sub" x="18" y="42" id="dg-sub-harmless">0.5.0: 0 false alarms</text>
+        <g id="drift-grid-harmless" transform="translate(18, 52)">
+          <rect width="252" height="240" fill="url(#dp-pat-harmless)"/>
+        </g>
+
+        <text class="dg-title" x="316" y="26">Real changes · 226 (0.4.0: 217)</text>
+        <text class="dg-sub" x="316" y="42" id="dg-sub-real">0.5.0: 226 caught, 0 missed</text>
+        <g id="drift-grid-real" transform="translate(316, 52)">
+          <rect width="192" height="168" fill="url(#dp-pat-caught)"/>
+          <rect x="0" y="168" width="24" height="12" fill="url(#dp-pat-caught)"/>
+        </g>
+
+        <g class="dg-legend" transform="translate(316, 250)">
+          <rect class="dg-harmless" x="0" y="0" width="10" height="10"/>
+          <text class="dg-leg" x="16" y="9">Harmless (not flagged)</text>
+          <rect class="dg-alarm" x="186" y="0" width="10" height="10"/>
+          <path class="dg-alarm-slash" d="M188 8l6-6"/>
+          <text class="dg-leg" x="202" y="9">False alarm</text>
+          <rect class="dg-caught" x="0" y="22" width="10" height="10"/>
+          <text class="dg-leg" x="16" y="31">Real change caught</text>
+          <rect class="dg-missed-box" x="186" y="22" width="10" height="10"/>
+          <path class="dg-missed-x" d="M188 24l6 6M194 24l-6 6"/>
+          <text class="dg-leg" x="202" y="31">Missed (×)</text>
+        </g>
+      </svg>
+      <div class="vh">
+        <table>
+          <caption>Drift accuracy on the 81-citation monorepo handbook</caption>
+          <thead><tr><th scope="col">Version</th><th scope="col">Harmless edits flagged</th><th scope="col">Real changes caught</th><th scope="col">Real changes missed</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0.4.0</th><td>52 of 420</td><td>213 of 217</td><td>4 of 217</td></tr>
+            <tr><th scope="row">0.5.0</th><td>0 of 420</td><td>226 of 226</td><td>0 of 226</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="proof-nums">
         <p><b id="dp-alarms">0</b><span>harmless edits flagged</span></p>
-        <p><b id="dp-caught">226 / 226</b><span>real changes caught</span></p>
+        <p><b id="dp-caught">226 of 226</b><span>real changes caught</span></p>
       </div>
-      <p class="small">One dot is one harmless edit to cited code: a new comment, a moved function, added blank lines. Red dots were flagged as changes. Measured on a real handbook with 81 citations.</p>
+      <p class="small">Measured on a 22-page handbook with 81 citations. 0.4.0 had fewer real edits because it found no enclosing symbol for some ranges.</p>
     </figure>
 
-    <figure class="proof speed-proof" aria-labelledby="sp-title">
-      <figcaption><h3 class="label" id="sp-title">Hook time per call</h3></figcaption>
-      <div class="lat" data-stagger>
-        <div class="lat-row"><p class="lat-k">Bash call</p><div class="lat-bars"><span class="lat-bar lat-old" style="--w:36"><i>36 ms</i></span><span class="lat-bar lat-new" style="--w:14"><i>14 ms</i></span></div></div>
-        <div class="lat-row"><p class="lat-k">Read or Edit</p><div class="lat-bars"><span class="lat-bar lat-old" style="--w:55"><i>55 ms</i></span><span class="lat-bar lat-new" style="--w:34"><i>34 ms</i></span></div></div>
-        <div class="lat-row"><p class="lat-k">Turn end</p><div class="lat-bars"><span class="lat-bar lat-old" style="--w:218"><i>218 ms</i></span><span class="lat-bar lat-new" style="--w:103"><i>103 ms</i></span></div></div>
+    <figure class="proof speed-proof" id="speed-proof" data-viz="bars" aria-labelledby="sp-title">
+      <figcaption>
+        <h3 class="label" id="sp-title">Fig. A-401.2 · Hook time per call</h3>
+        <button type="button" class="viz-replay" id="sp-replay" aria-label="Replay: Hook time per call">Replay</button>
+      </figcaption>
+      <div class="lat" id="lat-bars">
+        <div class="lat-row"><p class="lat-k">Bash call</p><div class="lat-bars"><span class="lat-bar lat-old" style="--w:36"><span class="lat-fill"></span><i>36 ms</i></span><span class="lat-bar lat-new" style="--w:14"><span class="lat-fill"></span><i>14 ms</i></span></div></div>
+        <div class="lat-row"><p class="lat-k">Read or Edit</p><div class="lat-bars"><span class="lat-bar lat-old" style="--w:55"><span class="lat-fill"></span><i>55 ms</i></span><span class="lat-bar lat-new" style="--w:34"><span class="lat-fill"></span><i>34 ms</i></span></div></div>
+        <div class="lat-row"><p class="lat-k">Turn end</p><div class="lat-bars"><span class="lat-bar lat-old" style="--w:218"><span class="lat-fill"></span><i>218 ms</i></span><span class="lat-bar lat-new" style="--w:103"><span class="lat-fill"></span><i>103 ms</i></span></div></div>
       </div>
       <p class="lat-legend"><span class="lat-swatch lat-old"></span>0.4.0 <span class="lat-swatch lat-new"></span>0.5.0</p>
-      <p class="small">Median of nine real processes on a 22-page handbook. Python alone takes 10 ms to start.</p>
+      <p class="small">Median of nine real processes on a 22-page handbook (measured on 0.5.0). Python alone takes 10 ms to start. At scale, <code>status</code> checks 50,000 synthetic files in 0.2 s (194 ms).</p>
     </figure>
   </div>
 
   <h3 class="label">With an agent: 72 Claude Code sessions, graded blind</h3>
-<div class="stats" data-stagger>
+  <div class="stats" data-stagger>
     <div class="stat">
       <p class="stat-n" data-count>31<span>%</span></p>
       <p class="stat-l">fewer input tokens</p>
@@ -763,7 +752,7 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
   </div>
 
   <div class="split">
-<figure class="ci" aria-labelledby="ci-title">
+    <figure class="ci" aria-labelledby="ci-title">
       <figcaption>
         <h3 class="label" id="ci-title">Key-fact recall, with 95% confidence intervals</h3>
         <p class="small">The intervals overlap. With 24 answers per condition, differences below about 8 points are noise.</p>
@@ -785,14 +774,14 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
   <details class="fold">
     <summary>How it compares with other tools</summary>
     <div class="table-scroll">
-      <table class="schedule schedule-compact compare">
+      <table class="schedule schedule-compact schedule-cards compare">
         <thead><tr><th scope="col"></th><th scope="col">Docanchor</th><th scope="col">OpenWiki</th><th scope="col">deepwiki-skill</th><th scope="col">DeepWiki</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Drift detection</th><td>Cited symbols and line ranges, no model</td><td>Claim evidence, skips the model when clean</td><td>Model-driven update</td><td>Hosted regeneration</td></tr>
-          <tr><th scope="row">Moved code</th><td>Links rewritten automatically</td><td>Not stated</td><td>Not stated</td><td>Not applicable</td></tr>
-          <tr><th scope="row">Always-loaded cost</th><td>180 B, plus a map of at most 3 KB</td><td><code>AGENTS.md</code> block, size not stated</td><td>About 526 B, plus up to 70 KB per task</td><td>MCP tools</td></tr>
-          <tr><th scope="row">Published benchmark</th><td>Yes, with a failed run</td><td>Claim-accuracy replay</td><td>None</td><td>None</td></tr>
-          <tr><th scope="row">Runs</th><td>Locally, MIT, no telemetry</td><td>Locally, MIT</td><td>Locally, MIT</td><td>Hosted</td></tr>
+          <tr><th scope="row">Drift detection</th><td data-label="Docanchor">Cited symbols and line ranges, no model</td><td data-label="OpenWiki">Claim evidence, skips the model when clean</td><td data-label="deepwiki-skill">Model-driven update</td><td data-label="DeepWiki">Hosted regeneration</td></tr>
+          <tr><th scope="row">Moved code</th><td data-label="Docanchor">Links rewritten automatically</td><td data-label="OpenWiki">Not stated</td><td data-label="deepwiki-skill">Not stated</td><td data-label="DeepWiki">Not applicable</td></tr>
+          <tr><th scope="row">Always-loaded cost</th><td data-label="Docanchor">180 B, plus a map of at most 3 KB</td><td data-label="OpenWiki"><code>AGENTS.md</code> block, size not stated</td><td data-label="deepwiki-skill">About 526 B, plus up to 70 KB per task</td><td data-label="DeepWiki">MCP tools</td></tr>
+          <tr><th scope="row">Published benchmark</th><td data-label="Docanchor">Yes, with a failed run</td><td data-label="OpenWiki">Claim-accuracy replay</td><td data-label="deepwiki-skill">None</td><td data-label="DeepWiki">None</td></tr>
+          <tr><th scope="row">Runs</th><td data-label="Docanchor">Locally, MIT, no telemetry</td><td data-label="OpenWiki">Locally, MIT</td><td data-label="deepwiki-skill">Locally, MIT</td><td data-label="DeepWiki">Hosted</td></tr>
         </tbody>
       </table>
     </div>
@@ -809,18 +798,12 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
     </ul>
     <p class="small"><a href="https://github.com/docanchor/docanchor/blob/main/docs/benchmarks.md">Method, raw data, and how to rerun every number</a></p>
   </details>
-
-
-  <div class="title-block" aria-hidden="true">
-    <div><b>Project</b>Docanchor</div><div><b>Title</b>Proof</div><div><b>Sheet</b><i>A-401</i></div><div><b>Rev</b>0.5.0</div>
-    <div><b>Drawn</b>agent</div><div><b>Checked</b>you</div><div class="tb-wide"><b>Scale</b>1 page = 1 question</div>
-  </div>
 </div>
 </section>
+
 <!-- ============ I-501 INSTALL ============ -->
 <section class="sheet" id="i-501" aria-labelledby="h-i-501">
 <div class="frame">
-  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
   <header class="sheet-head">
     <p class="sheet-id"><span class="sheet-no">I-501</span><span class="sheet-name">Install</span></p>
     <div class="sheet-heading">
@@ -835,7 +818,7 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
     <li><span class="step-n">3</span><b>Keep working</b><span>Stale pages update when your agent commits.</span></li>
   </ol>
 
-<div class="tabs" id="install-tabs">
+  <div class="tabs" id="install-tabs" data-tabs>
     <div class="tablist" role="tablist" aria-label="Install targets" hidden>
       <button role="tab" type="button" id="tab-claude" aria-controls="panel-claude" aria-selected="true"><span class="tab-no">01</span>Claude Code</button>
       <button role="tab" type="button" id="tab-skills" aria-controls="panel-skills" aria-selected="false" tabindex="-1"><span class="tab-no">02</span>Other agents</button>
@@ -855,7 +838,7 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
     <div class="tabpanel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0">
       <h3 class="tabpanel-title">Codex, Cursor, Copilot, Gemini CLI, and others</h3>
       <p>The portable Agent Skill installs with skills.sh. In the project directory, with Node.js 22.20+ and Git:</p>
-      <div class="code-block"><pre><code>npx skills@1.7.6 add docanchor/docanchor --skill docanchor --agent codex --copy --yes</code></pre></div>
+      <div class="code-block"><pre><code>npx skills@1.9.1 add docanchor/docanchor --skill docanchor --agent codex --copy --yes</code></pre></div>
       <p>Replace <code>codex</code> with <code>cursor</code>, <code>github-copilot</code>, <code>gemini-cli</code>, <code>opencode</code>, <code>roo</code>, or <code>devin</code>, or add <code>--global</code> for a user-level installation. Then ask your agent:</p>
       <blockquote class="prompt">Use the Docanchor skill to set up architecture documentation for this project.</blockquote>
       <p>Setup offers to write the page map into <code>AGENTS.md</code>, which these agents read every session. To write it yourself, set <code>{ "contextFile": "AGENTS.md" }</code> in <code>.docanchor.json</code> and run:</p>
@@ -867,11 +850,11 @@ Pages live in `docs/architecture/` (6 pages, <span id="map-count">0 stale</span>
       <p>Works with any editor or agent. Add Docanchor to <code>.pre-commit-config.yaml</code>:</p>
       <div class="code-block"><pre><code>repos:
   - repo: https://github.com/docanchor/docanchor
-    rev: v0.5.0
+    rev: v0.6.0
     hooks:
       - id: docanchor   # one gate: fix moved links, check structure, stop when cited code changed</code></pre></div>
       <div class="code-block"><pre><code>pre-commit install</code></pre></div>
-      <p class="small">The <code>docanchor</code> hook runs on every commit. It rewrites links to code that only moved, fails on structural errors, and fails when a staged file changes code that a page cites. Pages that were already stale do not block the commit. <code>rev: v0.5.0</code> pins the latest release.</p>
+      <p class="small">The <code>docanchor</code> hook runs on every commit. It rewrites links to code that only moved, fails on structural errors, and fails when a staged file changes code that a page cites. Pages that were already stale do not block the commit. Also available: <code>docanchor-check</code> (structure only) and <code>docanchor-stale</code> (<code>pre-push</code> stage). <code>rev: v0.6.0</code> pins the latest release.</p>
     </div>
 
     <div class="tabpanel" id="panel-ci" role="tabpanel" aria-labelledby="tab-ci" tabindex="0">
@@ -900,18 +883,13 @@ jobs:
     <li><b>MIT</b><span>Dependency-free Python</span></li>
     <li><b>Upgrading?</b><span>Run <code>sync --fresh</code> once</span></li>
   </ul>
-
-
-  <div class="title-block" aria-hidden="true">
-    <div><b>Project</b>Docanchor</div><div><b>Title</b>Install</div><div><b>Sheet</b><i>I-501</i></div><div><b>Rev</b>0.5.0</div>
-    <div><b>Drawn</b>agent</div><div><b>Checked</b>you</div><div class="tb-wide"><b>Scale</b>1 page = 1 question</div>
-  </div>
+  <p class="archlens-note">0.5.0 and earlier shipped as Archlens; the old hook IDs still work.</p>
 </div>
 </section>
+
 <!-- ============ D-601 DOCS ============ -->
 <section class="sheet" id="d-601" aria-labelledby="h-d-601">
 <div class="frame">
-  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
   <header class="sheet-head">
     <p class="sheet-id"><span class="sheet-no">D-601</span><span class="sheet-name">Docs</span></p>
     <div class="sheet-heading">
@@ -933,6 +911,7 @@ jobs:
       <h3 class="hub-h" id="hub-use"><span>02</span>Use</h3>
       <ul>
         <li><a href="docs/#commands"><b>Commands</b><span>Six commands, when to use each</span></a></li>
+        <li><a href="docs/#states"><b>Page states</b><span>When edits trigger stale vs review</span></a></li>
         <li><a href="docs/#query"><b>Query</b><span>Read one section, not a page</span></a></li>
         <li><a href="docs/#learn"><b>Learn</b><span>Tour, quiz, ask, changes</span></a></li>
       </ul>
@@ -940,7 +919,7 @@ jobs:
     <section class="hub-col" aria-labelledby="hub-auto">
       <h3 class="hub-h" id="hub-auto"><span>03</span>Automate</h3>
       <ul>
-        <li><a href="docs/#hooks"><b>Hooks</b><span>When docs update, and what it costs</span></a></li>
+        <li><a href="docs/#hooks"><b>Hooks</b><span>When docs update, brief-first flow</span></a></li>
         <li><a href="docs/#commit-gate"><b>Commit gate</b><span>One pre-commit hook for any editor</span></a></li>
         <li><a href="docs/#ci"><b>CI</b><span>Fail a pull request that leaves pages stale</span></a></li>
       </ul>
@@ -951,22 +930,16 @@ jobs:
         <li><a href="docs/#cli"><b>CLI</b><span>Every checker command</span></a></li>
         <li><a href="docs/#config"><b>Configuration</b><span>Ten settings, with defaults</span></a></li>
         <li><a href="https://github.com/docanchor/docanchor/blob/main/docs/benchmarks.md"><b>Benchmarks</b><span>Method, raw data, limits</span></a></li>
-        <li><a href="https://github.com/docanchor/docanchor/blob/main/CHANGELOG.md"><b>Changelog</b><span>What changed in 0.5.0</span></a></li>
+        <li><a href="https://github.com/docanchor/docanchor/blob/main/CHANGELOG.md"><b>Changelog</b><span>What changed in 0.6.0</span></a></li>
       </ul>
     </section>
   </div>
-
-
-  <div class="title-block" aria-hidden="true">
-    <div><b>Project</b>Docanchor</div><div><b>Title</b>Docs</div><div><b>Sheet</b><i>D-601</i></div><div><b>Rev</b>0.5.0</div>
-    <div><b>Drawn</b>agent</div><div><b>Checked</b>you</div><div class="tb-wide"><b>Scale</b>1 page = 1 question</div>
-  </div>
 </div>
 </section>
+
 <!-- ============ Q-701 QUESTIONS ============ -->
 <section class="sheet" id="q-701" aria-labelledby="h-q-701">
 <div class="frame">
-  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
   <header class="sheet-head">
     <p class="sheet-id"><span class="sheet-no">Q-701</span><span class="sheet-name">Questions</span></p>
     <div class="sheet-heading">
@@ -976,13 +949,13 @@ jobs:
   </header>
 
   <div class="qa-list">
-    <details class="qa" open><summary><h3>What is Docanchor?</h3></summary><p>Docanchor is a Claude Code plugin and a portable Agent Skill that keeps architecture docs in sync with your code. It writes a small, source-linked handbook or adopts the docs you already have. A local script flags pages whose cited code changed, and an isolated task updates them, by default in the same commit as the code. It also gives your coding agent a page map of the project in a few hundred tokens.</p></details>
+    <details class="qa" open><summary><h3>What is Docanchor?</h3></summary><p>Docanchor is a Claude Code plugin and a portable Agent Skill that keeps architecture docs in sync with your code. It writes a small, source-linked handbook or adopts the docs you already have. A local script flags pages whose cited code changed, and a background Sonnet task updates only the stale pages from <code>brief</code>, by default in the same commit as the code. It also gives your coding agent a page map of the project in a few hundred tokens.</p></details>
     <details class="qa"><summary><h3>How is Docanchor different from DeepWiki or OpenWiki?</h3></summary><p>DeepWiki regenerates a hosted wiki and serves it through the web and MCP. OpenWiki ties claims to line-range evidence and updates through a manual run or a scheduled CI pull request. Docanchor keeps the docs in your repository, detects drift on the exact functions and line ranges each page cites with a local script and no model, and updates only the stale pages. Its always-loaded map has a byte budget that CI enforces. <a href="#a-401">The comparison on A-401</a> compares more tools; vendor claims there are as published.</p></details>
     <details class="qa"><summary><h3>Which coding agents does it support?</h3></summary><p>Claude Code gets the native plugin with hooks. Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Roo, Devin, and other agents get the portable Agent Skill through skills.sh, and any agent that reads <code>AGENTS.md</code> can get the page map. The pre-commit hooks and the CI check work with any editor or agent.</p></details>
     <details class="qa"><summary><h3>Does it need a server, an API key, or send telemetry?</h3></summary><p>No. Docanchor has no server, no telemetry, and makes no network calls. The Claude Code plugin needs no API key or Node installation; Python 3.9+ enables the hooks and checks. Your agent’s normal subscription or API usage and provider policy still apply. The skills CLI that installs the portable skill has its own telemetry; set <code>DISABLE_TELEMETRY=1</code> to opt out.</p></details>
-    <details class="qa"><summary><h3>What does keeping docs current cost?</h3></summary><p>Detecting drift costs no model tokens, because it is a local script. By default, prose is rewritten once per commit that leaves pages stale. In the real-project trial, an update after two real code changes took 93 seconds and $0.40 on Opus, and a whole change, test, and commit task with its docs took 4.6 minutes and $1.25. That is one trial on one repository.</p></details>
+    <details class="qa"><summary><h3>What does keeping docs current cost?</h3></summary><p>Detecting drift costs no model tokens, because it is a local script (<code>14 ms</code> on a non-commit Bash call, <code>103 ms</code> at turn end on the 22-page trial handbook). By default, prose is rewritten once per commit that leaves pages stale in a background Sonnet task starting from <code>brief</code> (only citing sections and cited diff hunks). In our 72-session benchmark, Docanchor used 31% fewer input tokens (17,253 vs 24,952) and reduced cost per answer by 32% ($0.015 vs $0.022).</p></details>
     <details class="qa"><summary><h3>Does it work with the docs I already have?</h3></summary><p>Yes. In a project with architecture docs, <code>/docanchor:setup adopt</code>, the default then, maps them where they live, fixes statements the code contradicts with minimal edits, adds pages only for real gaps, and uses your decision-record folder and numbering. Mapped docs get the same checks and freshness tracking as new pages.</p></details>
-    <details class="qa"><summary><h3>How do I install it?</h3></summary><p>In Claude Code, run <code>/plugin marketplace add docanchor/docanchor</code>, then <code>/plugin install docanchor@docanchor</code>, then <code>/docanchor:setup</code>. For other agents, run <code>npx skills@1.7.6 add docanchor/docanchor --skill docanchor --agent codex --copy --yes</code> in the project, and replace <code>codex</code> with your agent.</p></details>
+    <details class="qa"><summary><h3>How do I install it?</h3></summary><p>In Claude Code, run <code>/plugin marketplace add docanchor/docanchor</code>, then <code>/plugin install docanchor@docanchor</code>, then <code>/docanchor:setup</code>. For other agents, run <code>npx skills@1.9.1 add docanchor/docanchor --skill docanchor --agent codex --copy --yes</code> in the project, and replace <code>codex</code> with your agent.</p></details>
   </div>
 
   <div class="star">
@@ -992,11 +965,6 @@ jobs:
       <a class="btn btn-ink" href="https://github.com/docanchor/docanchor">Star Docanchor on GitHub</a>
       <a class="btn" href="https://github.com/docanchor/docanchor/issues">Report a Docanchor bug or idea</a>
     </div>
-  </div>
-
-  <div class="title-block" aria-hidden="true">
-    <div><b>Project</b>Docanchor</div><div><b>Title</b>Questions</div><div><b>Sheet</b><i>Q-701</i></div><div><b>Rev</b>0.5.0</div>
-    <div><b>Drawn</b>agent</div><div><b>Checked</b>you</div><div class="tb-wide"><b>Scale</b>1 page = 1 question</div>
   </div>
 </div>
 </section>
@@ -1010,12 +978,9 @@ jobs:
       <p id="foot-title" class="fb-word">Docanchor</p>
       <p>Architecture docs that stay in sync with your code.</p>
     </div>
-    <div class="fb-cell"><b>Drawing set</b><p>Public site, 8 sheets and a guide</p></div>
-    <div class="fb-cell"><b>Revision</b><p>0.5.0 (2026-11-11)</p></div>
-    <div class="fb-cell"><b>Drawn</b><p>agent</p></div>
-    <div class="fb-cell"><b>Checked</b><p>you</p></div>
-    <div class="fb-cell"><b>Scale</b><p>1 page = 1 question</p></div>
+    <div class="fb-cell"><b>Revision</b><p>0.6.0</p></div>
     <div class="fb-cell"><b>License</b><p><a href="https://github.com/docanchor/docanchor/blob/main/LICENSE">MIT</a></p></div>
+    <div class="fb-cell"><b>Source</b><p><a href="https://github.com/docanchor/docanchor">docanchor/docanchor</a></p></div>
     <nav class="fb-cell fb-links" aria-label="Project links">
       <b>Reference</b>
       <ul>
@@ -1032,7 +997,7 @@ jobs:
         <li><a href="https://github.com/docanchor/docanchor/blob/main/SECURITY.md">Security policy</a></li>
       </ul>
     </nav>
-    <div class="fb-cell fb-legal"><b>Notes</b><p>Independent project; not affiliated with Anthropic or ASD. No analytics on this site.</p></div>
+    <div class="fb-cell fb-legal"><b>Notes</b><p>0.5.0 and earlier shipped as Archlens; the old hook IDs still work. Independent project; not affiliated with Anthropic or ASD. No analytics on this site.</p></div>
   </div>
 </footer>
 </body>

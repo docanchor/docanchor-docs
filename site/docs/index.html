@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docanchor guide: install, commands, hooks, CLI, and configuration</title>
-<meta name="description" content="The Docanchor guide: install the Claude Code plugin or Agent Skill, run setup, use the six commands, automate updates with hooks, a pre-commit gate, and CI, and look up the CLI and settings.">
+<meta name="description" content="The Docanchor guide: install the Claude Code plugin or Agent Skill, run setup, use the six commands, automate brief-first updates with hooks, a pre-commit gate, and CI, and look up the CLI and settings.">
 <meta name="theme-color" content="#F2EEE4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1C33" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -14,13 +14,11 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Docanchor">
 <meta property="og:title" content="Docanchor guide">
-<meta property="og:description" content="Install, first run, commands, hooks, the commit gate, CI, CLI, and configuration.">
+<meta property="og:description" content="Install, first run, commands, change rules, brief-first hooks, the commit gate, CI, CLI, and configuration.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem("docanchor-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js")</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
 <link rel="stylesheet" href="../styles.css">
 <script src="../main.js" defer></script>
 <script src="../lab.js" defer></script>
@@ -29,10 +27,11 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
-  <a class="brand" href="../" aria-label="Docanchor, home">
+  <a class="brand" href="../">
     <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="16" r="10"/><path d="M4 16h20"/><path class="brand-arrow" d="M24 9l7 7-7 7z"/></svg>
     <span class="brand-word">Docanchor</span>
-    <span class="brand-rev">Guide 0.5.0</span>
+    <span class="brand-rev">Guide 0.6.0</span>
+    <span class="vh">, home</span>
   </a>
   <nav class="sheet-nav" aria-label="Guide parts">
     <ol>
@@ -42,15 +41,28 @@
       <li><a href="#reference"><span class="no">G-400</span><span class="nm">Reference</span></a></li>
     </ol>
   </nav>
+  <button class="sheets-btn" type="button" id="sheets-toggle" aria-expanded="false" aria-controls="sheet-drawer">Sheets</button>
   <div class="topbar-tools">
     <button class="theme-toggle" type="button" id="theme-toggle" hidden>
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z"/></svg>
       <span class="theme-label">Blueprint</span>
     </button>
-    <a class="gh" href="../">Home</a>
-    <a class="gh" href="https://github.com/docanchor/docanchor"><span class="vh">Docanchor source on </span>GitHub</a>
+    <a class="gh gh-guide" href="../">Home</a>
+    <a class="gh gh-repo" href="https://github.com/docanchor/docanchor"><span class="vh">Docanchor source on </span>GitHub</a>
   </div>
 </header>
+<div class="sheet-drawer" id="sheet-drawer" hidden>
+  <ol>
+    <li><a href="#start">G-100 <span>Start</span></a></li>
+    <li><a href="#use">G-200 <span>Use</span></a></li>
+    <li><a href="#automate">G-300 <span>Automate</span></a></li>
+    <li><a href="#reference">G-400 <span>Reference</span></a></li>
+  </ol>
+  <div class="sheet-drawer-foot">
+    <a href="../">Cover sheet</a>
+    <a href="https://github.com/docanchor/docanchor">GitHub repository</a>
+  </div>
+</div>
 
 <main id="main" class="guide">
   <nav class="guide-nav" aria-label="On this page">
@@ -59,9 +71,9 @@
       <li><a href="#start">Start</a>
         <ol><li><a href="#install">Install</a></li><li><a href="#first-run">First run</a></li><li><a href="#upgrade">Upgrade</a></li></ol></li>
       <li><a href="#use">Use</a>
-        <ol><li><a href="#commands">Commands</a></li><li><a href="#states">Page states</a></li><li><a href="#query">Query</a></li><li><a href="#learn">Learn</a></li></ol></li>
+        <ol><li><a href="#commands">Commands</a></li><li><a href="#states">Page states</a></li><li><a href="#change-rules">Change rules</a></li><li><a href="#query">Query</a></li><li><a href="#learn">Learn</a></li></ol></li>
       <li><a href="#automate">Automate</a>
-        <ol><li><a href="#hooks">Hooks</a></li><li><a href="#commit-gate">Commit gate</a></li><li><a href="#ci">CI</a></li></ol></li>
+        <ol><li><a href="#hooks">Hooks</a></li><li><a href="#brief-update">Brief-first update</a></li><li><a href="#commit-gate">Commit gate</a></li><li><a href="#ci">CI</a></li></ol></li>
       <li><a href="#reference">Reference</a>
         <ol><li><a href="#cli">CLI</a></li><li><a href="#config">Configuration</a></li><li><a href="#files">Files</a></li><li><a href="#limits">Limits</a></li></ol></li>
     </ol>
@@ -87,37 +99,58 @@
 /docanchor:setup</code></pre></div>
     <h3>Codex, Cursor, Copilot, Gemini CLI, OpenCode, and others</h3>
     <p>Install the portable Agent Skill in the project folder. Replace <code>codex</code> with your agent.</p>
-    <div class="code-block"><pre><code>npx skills@1.7.6 add docanchor/docanchor --skill docanchor --agent codex --copy --yes</code></pre></div>
+    <div class="code-block"><pre><code>npx skills@1.9.1 add docanchor/docanchor --skill docanchor --agent codex --copy --yes</code></pre></div>
     <p>Then ask your agent:</p>
     <blockquote class="prompt">Use the Docanchor skill to set up architecture documentation for this project.</blockquote>
-    <p class="g-note"><b>Needs</b> Python 3.9+ on <code>PATH</code> for the hooks and checks. The macOS system Python works. No API key, server, or Node for the plugin.</p>
+    <p class="g-note"><b>Needs</b> Python 3.9+ on <code>PATH</code> as <code>python3</code> for the hooks and checks. The macOS system Python works. No API key, server, or Node for the plugin.</p>
   </article>
 
   <article class="g" id="first-run">
     <h2>First run</h2>
     <p>Setup starts small: the system boundary, the main units, and one important journey. It grows by risk, not by file count.</p>
-    <div class="g-two">
-      <div>
-        <h3>No docs yet: <code>setup new</code></h3>
-<pre class="tree"><b>docs/architecture/</b>
-  README.md            <span>Reading path and known gaps</span>
-  context.md           <span>Users and external systems</span>
-  runtime/             <span>Flows, failures, recovery</span>
-  data.md              <span>Ownership and lifecycle</span>
-  decisions/ADR-*.md   <span>Why, with alternatives</span>
-  glossary.md          <span>One term per concept</span>
-  map.json             <span>Which code each page covers</span></pre>
-      </div>
-      <div>
-        <h3>Docs exist: <code>setup adopt</code> (default)</h3>
-<pre class="tree"><b>docs/architecture/map.json</b>
-  ../ARCHITECTURE.md   <span>Mapped where it lives</span>
-  ../adr/*.md          <span>Your decision folder</span>
-  runtime/*.md         <span>New pages for real gaps</span></pre>
-        <p>Setup fixes statements the code contradicts with small edits. It does not move or restyle your documents.</p>
-      </div>
-    </div>
-    <p>Setup ends with <code>sync</code>. That records a baseline for every page in <code>.docanchor-state.json</code>. Commit the handbook and that file.</p>
+
+    <figure class="g-fig" id="vg1-fig" data-viz="tree">
+      <svg class="g-svg" viewBox="0 0 820 350" role="img" aria-labelledby="vg1-t vg1-d">
+        <title id="vg1-t">Setup new vs setup adopt file trees</title>
+        <desc id="vg1-d">Side-by-side layout: setup new creates seven handbook files inside docs/architecture/. setup adopt writes only docs/architecture/map.json pointing to existing docs such as ../ARCHITECTURE.md and ../adr/*.md, plus runtime/*.md for gaps. Both end with sync writing .docanchor-state.json.</desc>
+        <defs><marker id="vg1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2l7 3-7 3z" fill="var(--ink)"/></marker></defs>
+
+        <rect class="g-box" x="20" y="18" width="370" height="248"/>
+        <text class="g-head" x="34" y="42">No docs yet: setup new</text>
+        <line class="g-ln thin" x1="34" y1="50" x2="376" y2="50"/>
+        <g class="g-tree-row" data-row="0"><text x="34" y="72">docs/architecture/</text></g>
+        <g class="g-tree-row" data-row="1"><text x="48" y="96">README.md</text><text class="g-muted" x="190" y="96">Reading path and known gaps</text></g>
+        <g class="g-tree-row" data-row="2"><text x="48" y="118">context.md</text><text class="g-muted" x="190" y="118">Users and external systems</text></g>
+        <g class="g-tree-row" data-row="3"><text x="48" y="140">runtime/</text><text class="g-muted" x="190" y="140">Flows, failures, recovery</text></g>
+        <g class="g-tree-row" data-row="4"><text x="48" y="162">data.md</text><text class="g-muted" x="190" y="162">Ownership and lifecycle</text></g>
+        <g class="g-tree-row" data-row="5"><text x="48" y="184">decisions/ADR-*.md</text><text class="g-muted" x="190" y="184">Why, with alternatives</text></g>
+        <g class="g-tree-row" data-row="6"><text x="48" y="206">glossary.md</text><text class="g-muted" x="190" y="206">One term per concept</text></g>
+        <g class="g-tree-row" data-row="7"><text x="48" y="228">map.json</text><text class="g-muted" x="190" y="228">Which code each page covers</text></g>
+
+        <rect class="g-box" x="430" y="18" width="370" height="248"/>
+        <text class="g-head" x="444" y="42">Docs exist: setup adopt (default)</text>
+        <line class="g-ln thin" x1="444" y1="50" x2="786" y2="50"/>
+        <g class="g-tree-row" data-row="1"><rect x="444" y="64" width="212" height="30" fill="var(--synced-wash)" stroke="var(--synced)" stroke-width="1.4"/><text x="454" y="83">docs/architecture/map.json</text></g>
+        <g class="g-tree-row" data-row="2"><path class="g-ln" d="M460 94v34h128" marker-end="url(#vg1-arr)"/><text x="596" y="132">../ARCHITECTURE.md</text><text class="g-muted" x="470" y="122">Mapped in place</text></g>
+        <g class="g-tree-row" data-row="3"><path class="g-ln" d="M460 94v72h128" marker-end="url(#vg1-arr)"/><text x="596" y="170">../adr/*.md</text><text class="g-muted" x="470" y="160">Decision folder</text></g>
+        <g class="g-tree-row" data-row="4"><path class="g-ln dash" d="M460 94v110h128" marker-end="url(#vg1-arr)"/><text x="596" y="208">runtime/*.md</text><text class="g-muted" x="470" y="198">New gap pages</text></g>
+        <g class="g-tree-row" data-row="5"><text class="g-muted" x="444" y="242">Fixes contradicted statements; moves nothing.</text></g>
+
+        <path class="g-ln" d="M205 266v16h205v10" marker-end="url(#vg1-arr)"/>
+        <path class="g-ln" d="M615 266v16H410v10"/>
+        <g class="g-tree-row" data-row="8">
+          <rect x="210" y="294" width="400" height="38" fill="var(--paper)" stroke="var(--synced)" stroke-width="1.6"/>
+          <text class="g-head" x="410" y="317" text-anchor="middle">sync → .docanchor-state.json (baseline)</text>
+        </g>
+      </svg>
+      <figcaption>
+        <span class="fig-id">Fig. G-100.1</span>
+        <span>Setup writes a small handbook or maps existing docs in place, then records a baseline with <code>sync</code>.</span>
+        <button type="button" class="viz-replay" data-replay-for="vg1-fig" aria-label="Replay: First run file trees">Replay</button>
+      </figcaption>
+    </figure>
+
+    <p>Setup fixes statements the code contradicts with small edits. It does not move or restyle your documents. Setup ends with <code>sync</code>, which records a baseline for every page in <code>.docanchor-state.json</code>. Commit the handbook and that file.</p>
   </article>
 
   <article class="g" id="upgrade">
@@ -140,54 +173,223 @@
   <article class="g" id="commands">
     <h2>Commands</h2>
     <div class="table-scroll">
-      <table class="schedule schedule-compact">
+      <table class="schedule schedule-compact schedule-cards">
         <thead><tr><th scope="col">Command</th><th scope="col">Use it to</th><th scope="col">Edits</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><code>/docanchor:setup</code></th><td>Write a small handbook, or adopt the docs you have</td><td>Docs</td></tr>
-          <tr><th scope="row"><code>/docanchor:update</code></th><td>Fix stale pages, confirm review pages, then sync them</td><td>Docs</td></tr>
-          <tr><th scope="row"><code>/docanchor:check</code></th><td>Audit links, evidence, diagrams, and freshness</td><td>Nothing</td></tr>
-          <tr><th scope="row"><code>/docanchor:explain &lt;flow&gt;</code></th><td>Trace one flow with a diagram and a source-linked step table</td><td>Nothing</td></tr>
-          <tr><th scope="row"><code>/docanchor:decide &lt;choice&gt;</code></th><td>Draft a decision record with options and tradeoffs</td><td>Docs</td></tr>
-          <tr><th scope="row"><code>/docanchor:learn</code></th><td>Ask, tour, quiz, or review your branch</td><td>Nothing</td></tr>
+          <tr><th scope="row"><code>/docanchor:setup</code></th><td data-label="Use it to">Write a small handbook, or adopt the docs you have</td><td data-label="Edits">Docs</td></tr>
+          <tr><th scope="row"><code>/docanchor:update</code></th><td data-label="Use it to">Run <code>brief</code>, refresh stale pages in a background Sonnet task, confirm review pages, then <code>sync --expect</code></td><td data-label="Edits">Docs</td></tr>
+          <tr><th scope="row"><code>/docanchor:check</code></th><td data-label="Use it to">Audit links, evidence, diagrams, and freshness</td><td data-label="Edits">Nothing</td></tr>
+          <tr><th scope="row"><code>/docanchor:explain &lt;flow&gt;</code></th><td data-label="Use it to">Trace one flow with a diagram and a source-linked step table</td><td data-label="Edits">Nothing</td></tr>
+          <tr><th scope="row"><code>/docanchor:decide &lt;choice&gt;</code></th><td data-label="Use it to">Draft a decision record with options and tradeoffs</td><td data-label="Edits">Docs</td></tr>
+          <tr><th scope="row"><code>/docanchor:learn</code></th><td data-label="Use it to">Ask, tour, quiz, or review your branch</td><td data-label="Edits">Nothing</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="g-note"><b>Context</b> Five commands run in an isolated task, so exploration stays out of your conversation. <code>learn</code> runs inline so you can ask follow-ups. In other agents, ask for the same operation by name.</p>
+    <p class="g-note"><b>Context</b> Five commands run in an isolated task, so exploration stays out of your conversation. <code>update</code> runs on Sonnet in the background. <code>learn</code> runs inline so you can ask follow-ups. In other agents, ask for the same operation by name.</p>
   </article>
 
   <article class="g" id="states">
     <h2>Page states</h2>
+
+    <figure class="g-fig" id="vg2-fig" data-viz="states">
+      <svg class="g-svg" viewBox="0 0 820 260" role="img" aria-labelledby="vg2-t vg2-d">
+        <title id="vg2-t">Page freshness state machine</title>
+        <desc id="vg2-d">unsynced transitions via sync to fresh. fresh transitions to stale when cited code changes, is removed, renamed, or shifts lines. When fix-anchors rewrites moved line links, the page moves from stale to review (file hash changed). fresh transitions to review when trailing comments or uncited lines of a covered file change. Both stale and review return to fresh after verification and sync.</desc>
+        <defs>
+          <pattern id="g-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--hatch)" stroke-width="2"/></pattern>
+          <marker id="vg2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2l7 3-7 3z" fill="var(--ink)"/></marker>
+          <marker id="vg2-arr-stale" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2l7 3-7 3z" fill="var(--stale)"/></marker>
+          <marker id="vg2-arr-sync" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2l7 3-7 3z" fill="var(--synced)"/></marker>
+        </defs>
+
+        <g class="st-node st-unsynced" data-state="unsynced" tabindex="0">
+          <rect x="20" y="96" width="124" height="54" rx="2"/>
+          <text class="g-head" x="82" y="120" text-anchor="middle">unsynced</text>
+          <text class="g-muted" x="82" y="138" text-anchor="middle">no baseline</text>
+        </g>
+        <g class="st-node st-fresh" data-state="fresh" tabindex="0">
+          <rect x="242" y="96" width="136" height="54" rx="2"/>
+          <text class="g-head" x="310" y="120" text-anchor="middle">fresh</text>
+          <text class="g-muted" x="310" y="138" text-anchor="middle">matches sync</text>
+        </g>
+        <g class="st-node st-stale" data-state="stale" tabindex="0">
+          <rect x="572" y="28" width="218" height="58" rx="2"/>
+          <text class="g-head" x="681" y="54" text-anchor="middle">stale</text>
+          <text class="g-muted" x="681" y="72" text-anchor="middle">cited code changed / moved</text>
+        </g>
+        <g class="st-node st-review" data-state="review" tabindex="0">
+          <rect x="572" y="168" width="218" height="58" rx="2"/>
+          <text class="g-head" x="681" y="194" text-anchor="middle">review</text>
+          <text class="g-muted" x="681" y="212" text-anchor="middle">covered file modified</text>
+        </g>
+
+        <path class="g-ln" d="M144 123H234" marker-end="url(#vg2-arr-sync)"/>
+        <text class="g-muted" x="189" y="114" text-anchor="middle">sync</text>
+
+        <path class="g-ln dash" d="M681 86V160" marker-end="url(#vg2-arr)"/>
+        <text class="g-muted" x="681" y="129" text-anchor="middle">fix-anchors (moved links)</text>
+
+        <path class="g-ln" stroke="var(--stale)" d="M378 100L564 44" marker-end="url(#vg2-arr-stale)"/>
+        <text class="g-muted" transform="translate(471 72) rotate(-16.75)" y="-7" text-anchor="middle">cited code changed / moved</text>
+
+        <path class="g-ln" stroke="var(--synced)" d="M572 74L386 124" marker-end="url(#vg2-arr-sync)"/>
+        <text class="g-muted" transform="translate(479 99) rotate(-15.05)" y="-6" text-anchor="middle">edit page, then sync</text>
+
+        <path class="g-ln dash" d="M378 132L564 178" marker-end="url(#vg2-arr)"/>
+        <text class="g-muted" transform="translate(471 155) rotate(13.89)" y="-7" text-anchor="middle">uncited change</text>
+
+        <path class="g-ln" stroke="var(--synced)" d="M572 212L386 148" marker-end="url(#vg2-arr-sync)"/>
+        <text class="g-muted" transform="translate(479 180) rotate(18.98)" y="15" text-anchor="middle">quick look, then sync</text>
+
+        <circle class="g-token" id="vg2-token" cx="310" cy="123" r="4"/>
+      </svg>
+      <figcaption>
+        <span class="fig-id">Fig. G-200.1</span>
+        <span>Hover or click a state or table row to highlight its transitions.</span>
+        <button type="button" class="viz-replay" data-replay-for="vg2-fig" aria-label="Replay: Page freshness state machine">Replay</button>
+      </figcaption>
+    </figure>
+
     <div class="table-scroll">
-      <table class="schedule schedule-compact">
+      <table class="schedule schedule-compact schedule-cards" id="states-table">
         <thead><tr><th scope="col">State</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><code>fresh</code></th><td>Nothing the page covers changed since its last sync</td><td>Nothing</td></tr>
-          <tr><th scope="row"><code>stale</code></th><td>Code the page cites changed, or was removed or renamed</td><td>Check the page, edit it if needed, then sync it</td></tr>
-          <tr><th scope="row"><code>review</code></th><td>Only other covered files changed</td><td>A quick look; the page is probably right</td></tr>
-          <tr><th scope="row"><code>unsynced</code></th><td>The page has no baseline yet</td><td>Verify it, then sync it</td></tr>
+          <tr data-state="fresh"><th scope="row"><code>fresh</code></th><td data-label="Meaning">Nothing the page covers changed since its last sync</td><td data-label="What to do">Nothing</td></tr>
+          <tr data-state="stale"><th scope="row"><code>stale</code></th><td data-label="Meaning">Code the page cites changed, moved lines, or was removed or renamed</td><td data-label="What to do">Check the page, edit it (or let hooks rewrite moved links), then sync</td></tr>
+          <tr data-state="review"><th scope="row"><code>review</code></th><td data-label="Meaning">Only uncited lines, trailing comments, or moved links changed</td><td data-label="What to do">A quick look; the page is probably right</td></tr>
+          <tr data-state="unsynced"><th scope="row"><code>unsynced</code></th><td data-label="Meaning">The page has no baseline yet</td><td data-label="What to do">Verify it, then sync it</td></tr>
         </tbody>
       </table>
     </div>
-    <p>A comment, a blank line, or code that only moved never makes a page stale. Moved links are rewritten for you.</p>
+    <p>Comments and blank lines ignore the citation fingerprint, and moved line links are rewritten automatically at turn end or commit (<code>fix-anchors</code>). Because the covered file still changed on disk, those pages sit in <code>review</code> until the next <code>sync</code>.</p>
     <p class="g-note"><b>Remember</b> A stale flag means "check this page". It does not prove the prose is wrong.</p>
+  </article>
+
+  <article class="g" id="change-rules">
+    <h2>What counts as a change</h2>
+    <p>When an edit touches a file a page covers, <code>check_anchor</code> and <code>page_changes</code> in <code>docanchor.py</code> walk these checks in order. Pick an edit below to trace its exact path.</p>
+
+    <figure class="g-fig" id="vg3-fig" data-viz="decision">
+      <div class="g-controls" role="group" aria-label="Trace an edit through change detection">
+        <button type="button" class="chip" data-df="comment" aria-pressed="false">Comment</button>
+        <button type="button" class="chip" data-df="trailing" aria-pressed="false">Trailing comment</button>
+        <button type="button" class="chip" data-df="move" aria-pressed="false">Move</button>
+        <button type="button" class="chip" data-df="change" aria-pressed="true">Change rule</button>
+        <button type="button" class="chip" data-df="rename" aria-pressed="false">Rename</button>
+        <button type="button" class="chip" data-df="whole" aria-pressed="false">Whole-file link</button>
+        <button type="button" class="viz-replay" data-replay-for="vg3-fig" aria-label="Replay: What counts as a change decision flow">Replay</button>
+      </div>
+      <svg class="g-svg" id="vg3-svg" viewBox="0 0 840 432" role="img" aria-labelledby="vg3-t vg3-d">
+        <title id="vg3-t">What counts as a change decision flow</title>
+        <desc id="vg3-d">Checks run in order when an edit touches a covered file: 1. Cited by this page? No goes to REVIEW. Whole-file link to code? Goes stale on removed/renamed declarations (or without outlines), or REVIEW if declared names stay intact. For #L range citations: 2. File still exists? No goes to STALE evidence-removed. 3. Symbol still exists? No goes to STALE symbol-removed with a rename hint. 4. Fingerprint diff? Comments and blank lines are ignored; Yes goes to STALE evidence-changed. 5. Moved lines? Yes gives STALE evidence-moved (#L20-L38 to #L23-L41), then fix-anchors rewrites the link leaving REVIEW; No on an edited file triggers REVIEW.</desc>
+
+        <!-- edges -->
+        <path class="df-edge" id="df-e-in-1" d="M150 43H184"/>
+        <path class="df-edge" id="df-e-1-rev" d="M274 70V106"/>
+        <path class="df-edge" id="df-e-1-wf" d="M364 43H420"/>
+        <path class="df-edge" id="df-e-wf-outl" d="M602 43H642"/>
+        <path class="df-edge" id="df-e-wf-2" d="M511 70V104"/>
+        <path class="df-edge" id="df-e-2-rem" d="M602 130H642"/>
+        <path class="df-edge" id="df-e-2-3" d="M511 156V186"/>
+        <path class="df-edge" id="df-e-3-ren" d="M602 213H642"/>
+        <path class="df-edge" id="df-e-3-4" d="M511 240V270"/>
+        <path class="df-edge" id="df-e-4-chg" d="M602 296H642"/>
+        <path class="df-edge" id="df-e-4-5" d="M511 322V354"/>
+        <path class="df-edge" id="df-e-5-mov" d="M602 382H642"/>
+        <path class="df-edge" id="df-e-5-fr" d="M420 382H308"/>
+
+        <!-- nodes -->
+        <g class="df-node" id="df-n-in"><rect x="14" y="16" width="136" height="54"/><text class="g-head" x="82" y="39" text-anchor="middle">Edit touches</text><text class="g-muted" x="82" y="56" text-anchor="middle">covered file</text></g>
+        <g class="df-node" id="df-n-1"><rect x="184" y="16" width="180" height="54"/><text class="g-head" x="274" y="39" text-anchor="middle">1. Cited by page?</text><text class="g-muted" x="274" y="56" text-anchor="middle">page_changes</text></g>
+        <g class="df-node" id="df-n-rev"><rect x="184" y="106" width="180" height="52" stroke-dasharray="4 3"/><text class="g-head" x="274" y="128" text-anchor="middle">REVIEW</text><text class="g-muted" x="274" y="145" text-anchor="middle">uncited covered file</text></g>
+
+        <g class="df-node" id="df-n-wf"><rect x="420" y="16" width="182" height="54"/><text class="g-head" x="511" y="39" text-anchor="middle">Whole-file code link?</text><text class="g-muted" x="511" y="56" text-anchor="middle">no #L range (ADR-001)</text></g>
+        <g class="df-node" id="df-n-outl"><rect x="642" y="12" width="184" height="66"/><text class="g-head" x="734" y="31" text-anchor="middle">OUTLINE CHECK</text><text class="g-muted" x="734" y="48" text-anchor="middle">Gone / no outline: STALE</text><text class="g-muted" x="734" y="64" text-anchor="middle">Names intact: REVIEW</text></g>
+
+        <g class="df-node" id="df-n-2"><rect x="420" y="104" width="182" height="52"/><text class="g-head" x="511" y="126" text-anchor="middle">2. File exists?</text><text class="g-muted" x="511" y="143" text-anchor="middle">check_anchor</text></g>
+        <g class="df-node" id="df-n-rem"><rect x="642" y="104" width="184" height="52"/><text class="g-head" x="734" y="126" text-anchor="middle">STALE</text><text class="g-muted" x="734" y="143" text-anchor="middle">evidence-removed</text></g>
+
+        <g class="df-node" id="df-n-3"><rect x="420" y="186" width="182" height="54"/><text class="g-head" x="511" y="209" text-anchor="middle">3. Symbol exists?</text><text class="g-muted" x="511" y="226" text-anchor="middle">AST / brace reader</text></g>
+        <g class="df-node" id="df-n-ren"><rect x="642" y="184" width="184" height="58"/><text class="g-head" x="734" y="203" text-anchor="middle">STALE</text><text class="g-muted" x="734" y="219" text-anchor="middle">symbol-removed</text><text class="g-muted" x="734" y="234" text-anchor="middle">("now X?")</text></g>
+
+        <g class="df-node" id="df-n-4"><rect x="420" y="270" width="182" height="52"/><text class="g-head" x="511" y="292" text-anchor="middle">4. Fingerprint diff?</text><text class="g-muted" x="511" y="309" text-anchor="middle">ignores comments/blanks</text></g>
+        <g class="df-node" id="df-n-chg"><rect x="642" y="270" width="184" height="52"/><text class="g-head" x="734" y="292" text-anchor="middle">STALE</text><text class="g-muted" x="734" y="309" text-anchor="middle">evidence-changed</text></g>
+
+        <g class="df-node" id="df-n-5"><rect x="420" y="354" width="182" height="56"/><text class="g-head" x="511" y="378" text-anchor="middle">5. Moved lines?</text><text class="g-muted" x="511" y="395" text-anchor="middle">same code elsewhere</text></g>
+        <g class="df-node" id="df-n-mov"><rect x="642" y="348" width="184" height="68" stroke-dasharray="4 3"/><text class="g-head" x="734" y="367" text-anchor="middle">STALE → REVIEW</text><text class="g-muted" x="734" y="384" text-anchor="middle">evidence-moved, then</text><text class="g-muted" x="734" y="400" text-anchor="middle">rewritten #L23-L41</text></g>
+        <g class="df-node" id="df-n-fr"><rect x="46" y="354" width="262" height="56" stroke-dasharray="4 3"/><text class="g-head" x="177" y="378" text-anchor="middle">NO CITATION CHANGE</text><text class="g-muted" x="177" y="395" text-anchor="middle">REVIEW (covered file modified)</text></g>
+
+        <!-- branch labels -->
+        <text class="g-muted" x="392" y="34" text-anchor="middle">Yes</text>
+        <text class="g-muted" x="285" y="92">No</text>
+        <text class="g-muted" x="622" y="34" text-anchor="middle">Yes</text>
+        <text class="g-muted" x="522" y="90">#L</text>
+        <text class="g-muted" x="622" y="121" text-anchor="middle">No</text>
+        <text class="g-muted" x="522" y="174">Yes</text>
+        <text class="g-muted" x="622" y="204" text-anchor="middle">No</text>
+        <text class="g-muted" x="522" y="258">Yes</text>
+        <text class="g-muted" x="622" y="287" text-anchor="middle">Yes</text>
+        <text class="g-muted" x="522" y="341">No</text>
+        <text class="g-muted" x="622" y="373" text-anchor="middle">Yes</text>
+        <text class="g-muted" x="364" y="373" text-anchor="middle">No (same)</text>
+      </svg>
+      <p class="g-live" id="vg3-live" aria-live="polite" data-state="stale">Path: Edit → 1. Cited (Yes) → 2. File exists (Yes) → 3. Symbol exists (Yes) → 4. Fingerprint changed (Yes) → STALE evidence-changed.</p>
+      <figcaption>
+        <span class="fig-id">Fig. G-200.2</span>
+        <span>Decision rules from <code>check_anchor</code> and <code>page_changes</code> in <code>docanchor.py</code>.</span>
+      </figcaption>
+    </figure>
   </article>
 
   <article class="g" id="query">
     <h2>Query</h2>
     <p>Read one section, not a whole page. Every result has a line range to open.</p>
     <div class="table-scroll">
-      <table class="schedule schedule-compact">
+      <table class="schedule schedule-compact schedule-cards">
         <thead><tr><th scope="col">Form</th><th scope="col">Returns</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><code>query &lt;words&gt;</code></th><td>Sections ranked by word match</td></tr>
-          <tr><th scope="row"><code>query --file &lt;path&gt;</code></th><td>Sections that cite the file, with the cited line ranges</td></tr>
-          <tr><th scope="row"><code>query --page &lt;page&gt;</code></th><td>The page outline: sections, sizes, diagram types</td></tr>
-          <tr><th scope="row"><code>query --page &lt;page&gt; --diagram</code></th><td>One diagram as Mermaid source, with its text equivalent</td></tr>
-          <tr><th scope="row"><code>query --page &lt;page&gt; --step 7</code></th><td>The step-table row for message 7 of a sequence diagram</td></tr>
-          <tr><th scope="row"><code>query --page &lt;page&gt; --row &lt;text&gt;</code></th><td>Table rows whose first cell contains the text</td></tr>
+          <tr><th scope="row"><code>query &lt;words&gt;</code></th><td data-label="Returns">Sections ranked by word match</td></tr>
+          <tr><th scope="row"><code>query --file &lt;path&gt;</code></th><td data-label="Returns">Sections that cite the file, with the cited line ranges</td></tr>
+          <tr><th scope="row"><code>query --page &lt;page&gt;</code></th><td data-label="Returns">The page outline: sections, sizes, diagram types</td></tr>
+          <tr><th scope="row"><code>query --page &lt;page&gt; --diagram</code></th><td data-label="Returns">One diagram as Mermaid source, with its text equivalent</td></tr>
+          <tr><th scope="row"><code>query --page &lt;page&gt; --step 7</code></th><td data-label="Returns">The step-table row for message 7 of a sequence diagram</td></tr>
+          <tr><th scope="row"><code>query --page &lt;page&gt; --row &lt;text&gt;</code></th><td data-label="Returns">Table rows whose first cell contains the text</td></tr>
         </tbody>
       </table>
     </div>
+
+    <figure class="g-fig" id="vg6-fig" data-viz="qzoom">
+      <svg class="g-svg" viewBox="0 0 820 212" role="img" aria-labelledby="vg6-t vg6-d">
+        <title id="vg6-t">Query byte zoom comparison</title>
+        <desc id="vg6-d">Bytes loaded for the Docanchor 7-page handbook (22,854 B total at 0.6.0): whole page README.md is 3,762 B, query --file plugins/docanchor/hooks/hooks.json section is 1,853 B, query why json map (2 ADR-002 sections) is 896 B, and query --page ARCH-DIST diagram section is 654 B.</desc>
+
+        <text class="g-muted" x="20" y="34">Whole handbook (7 pages)</text>
+        <rect class="qz-bar" x="248" y="20" width="440" height="18" fill="url(#g-hatch)" stroke="var(--ink-4)" stroke-width="1"/>
+        <text class="g-head" x="700" y="34">22,854 B</text>
+
+        <text class="g-muted" x="20" y="72">Whole page (README.md)</text>
+        <rect class="qz-bar" x="248" y="58" width="73" height="18" fill="var(--ink-4)"/>
+        <text class="g-head" x="333" y="72">3,762 B</text>
+
+        <text class="g-muted" x="20" y="110">query --file .../hooks.json</text>
+        <rect class="qz-bar" x="248" y="96" width="36" height="18" fill="var(--synced)"/>
+        <text class="g-head" x="296" y="110">1,853 B</text>
+
+        <text class="g-muted" x="20" y="148">query why json map (2 ADR-002)</text>
+        <rect class="qz-bar" x="248" y="134" width="17" height="18" fill="var(--synced)"/>
+        <text class="g-head" x="277" y="148">896 B</text>
+
+        <text class="g-muted" x="20" y="186">query --page ARCH-DIST (diagram)</text>
+        <rect class="qz-bar" x="248" y="172" width="13" height="18" fill="var(--synced)"/>
+        <text class="g-head" x="273" y="186">654 B</text>
+      </svg>
+      <figcaption>
+        <span class="fig-id">Fig. G-200.3</span>
+        <span>Zooming from the full handbook (22,854 B in Docanchor's repo at 0.6.0) down to one diagram or section.</span>
+        <button type="button" class="viz-replay" data-replay-for="vg6-fig" aria-label="Replay: Query byte zoom">Replay</button>
+      </figcaption>
+    </figure>
+
     <p>Read the diagram first. It is the shortest complete view of a flow. Then ask for one step or one unit.</p>
   </article>
 
@@ -209,34 +411,79 @@
   <header class="guide-head">
     <p class="sheet-id"><span class="sheet-no">G-300</span><span class="sheet-name">Automate</span></p>
     <h2 class="guide-title" id="h-automate">Detection is free. Choose when prose is rewritten.</h2>
-    <p class="lede">A local script finds drift with no model. An agent rewrites only the pages it flags.</p>
+    <p class="lede">A local script finds drift with no model. A background Sonnet task rewrites only the pages it flags, starting from <code>brief</code>.</p>
   </header>
 
   <article class="g" id="hooks">
     <h2>Hooks in Claude Code</h2>
     <p>The plugin's hooks work after installation. Set <code>autoUpdate</code> in <code>.docanchor.json</code> to choose when stale pages are refreshed.</p>
+
+    <figure class="g-fig" id="vg4-fig" data-viz="swimlane">
+      <div class="g-controls" role="group" aria-label="Highlight autoUpdate mode">
+        <button type="button" class="chip" data-mode="off" aria-pressed="false">off</button>
+        <button type="button" class="chip" data-mode="remind" aria-pressed="false">remind</button>
+        <button type="button" class="chip" data-mode="commit" aria-pressed="true">commit (default)</button>
+        <button type="button" class="chip" data-mode="auto" aria-pressed="false">auto</button>
+        <button type="button" class="viz-replay" data-replay-for="vg4-fig" aria-label="Replay: Hooks swimlane">Replay</button>
+      </div>
+      <svg class="g-svg" id="vg4-svg" viewBox="0 0 820 218" role="img" aria-labelledby="vg4-t vg4-d">
+        <title id="vg4-t">Claude Code plugin hooks swimlane</title>
+        <desc id="vg4-d">Five hook events across a session with measured times from the 22-page handbook: Session start loads page map at most 3,000 B (100 ms), Read/Edit names the page and section once (34 ms), Turn end Stop hook rewrites moved links and reports new stale pages (103 ms), git commit PreToolUse holds once if pages would stay stale (103 ms), and other Bash calls exit immediately (14 ms).</desc>
+        <defs><marker id="vg4-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2l7 3-7 3z" fill="var(--ink)"/></marker></defs>
+
+        <line class="g-ln" x1="20" y1="32" x2="796" y2="32" marker-end="url(#vg4-arr)"/>
+        <text class="g-muted" x="20" y="22">Claude Code session timeline (benchmarks.md 0.5.0 medians)</text>
+
+        <g id="sw-start"><rect class="sw-cell is-lit" x="20" y="48" width="144" height="146"/><text class="g-head" x="30" y="70">SessionStart</text><text class="g-muted" x="30" y="92">Page map</text><text class="g-muted" x="30" y="108">≤ 3,000 B</text><text class="g-head" x="30" y="176">100 ms</text></g>
+        <g id="sw-read"><rect class="sw-cell is-lit" x="176" y="48" width="144" height="146"/><text class="g-head" x="186" y="70">Read / Edit</text><text class="g-muted" x="186" y="92">Names page &amp;</text><text class="g-muted" x="186" y="108">section once</text><text class="g-head" x="186" y="176">34 ms</text></g>
+        <g id="sw-stop"><rect class="sw-cell is-lit" x="332" y="48" width="152" height="146"/><text class="g-head" x="342" y="70">Turn end (Stop)</text><text class="g-muted" x="342" y="92">off: silent; else</text><text class="g-muted" x="342" y="108">fixes moved links,</text><text class="g-muted" x="342" y="124">notes / auto-starts</text><text class="g-head" x="342" y="176">103 ms</text></g>
+        <g id="sw-commit"><rect class="sw-cell is-hold" x="496" y="48" width="160" height="146"/><text class="g-head" x="506" y="70">git commit</text><text class="g-muted" x="506" y="92">commit/auto hold</text><text class="g-muted" x="506" y="108">once (or locked);</text><text class="g-muted" x="506" y="124">remind/off pass</text><text class="g-head" x="506" y="176">103 ms</text></g>
+        <g id="sw-bash"><rect class="sw-cell" x="668" y="48" width="132" height="146"/><text class="g-head" x="678" y="70">Other Bash</text><text class="g-muted" x="678" y="92">hook.py exits</text><text class="g-muted" x="678" y="108">nothing to do</text><text class="g-head" x="678" y="176">14 ms</text></g>
+      </svg>
+      <figcaption>
+        <span class="fig-id">Fig. G-300.1</span>
+        <span>Hooks in <code>hooks.json</code> and their call times on the 22-page trial handbook (measured on 0.5.0).</span>
+      </figcaption>
+    </figure>
+
     <div class="table-scroll">
-      <table class="schedule schedule-compact">
+      <table class="schedule schedule-compact schedule-cards" id="autoupdate-table">
         <thead><tr><th scope="col"><code>autoUpdate</code></th><th scope="col">After each turn</th><th scope="col">When Claude commits</th><th scope="col">Model use</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><code>off</code></th><td>Nothing</td><td>Nothing</td><td>None</td></tr>
-          <tr><th scope="row"><code>remind</code></th><td>One message per new set of stale pages</td><td>Nothing</td><td>None</td></tr>
-          <tr class="row-key"><th scope="row"><code>commit</code> (default)</th><td>One message</td><td>Holds the commit once, updates the pages, commits code and docs together</td><td>One update per commit</td></tr>
-          <tr><th scope="row"><code>auto</code></th><td>Runs the update</td><td>Same as <code>commit</code></td><td>One update per turn</td></tr>
+          <tr data-mode="off"><th scope="row"><code>off</code></th><td data-label="After each turn">Stop hook silent (session map and file pointers still run)</td><td data-label="When Claude commits">Passes (never holds)</td><td data-label="Model use">None</td></tr>
+          <tr data-mode="remind"><th scope="row"><code>remind</code></th><td data-label="After each turn">Rewrites moved links; one note per new stale set</td><td data-label="When Claude commits">Passes (never holds)</td><td data-label="Model use">None</td></tr>
+          <tr data-mode="commit" class="row-key"><th scope="row"><code>commit</code> (default)</th><td data-label="After each turn">Rewrites moved links; one note per new stale set</td><td data-label="When Claude commits">Holds once per stale set (or while locked); auto-stages moved-link fixes when moved code is staged</td><td data-label="Model use">One background Sonnet update per commit</td></tr>
+          <tr data-mode="auto"><th scope="row"><code>auto</code></th><td data-label="After each turn">Rewrites moved links; blocks turn end to start background <code>/docanchor:update</code> (skips locked pages)</td><td data-label="When Claude commits">Holds once per stale set, like <code>commit</code>, and while a running update locks those pages; code and docs then commit together</td><td data-label="Model use">One background Sonnet update per stale turn</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="g-two">
-      <ul class="g-list">
-        <li><b>Session start</b> loads the page map, at most 3,000 bytes.</li>
-        <li><b>Read or Edit</b> of a documented file names its page and section, once.</li>
-      </ul>
-      <ul class="g-list">
-        <li><b>Turn end</b> rewrites moved links and reports new stale pages.</li>
-        <li><b>Commit</b> waits once while it would leave pages stale.</li>
-      </ul>
-    </div>
     <p class="g-note"><b>Other agents</b> Set <code>"contextFile": "AGENTS.md"</code> and run <code>context --write</code>. The agent then sees the page map in every session.</p>
+  </article>
+
+  <article class="g" id="brief-update">
+    <h2>Brief-first background update (0.6.0)</h2>
+    <p>When stale pages need prose edits, the <code>update</code> skill runs on Sonnet with medium effort in a background task and starts from <code>brief</code> instead of reading whole files and full diffs.</p>
+
+    <figure class="g-fig" id="vg-brief-fig" data-viz="brief-flow">
+      <svg class="g-svg" id="vg-brief-svg" viewBox="0 0 820 176" role="img" aria-labelledby="vgb-t vgb-d">
+        <title id="vgb-t">Brief-first background update flow</title>
+        <desc id="vgb-d">Four stages: 1. Hook triggers background Sonnet update skill. 2. docanchor.py brief outputs changed pages, citing sections, and only diff hunks inside cited ranges (at most 6,000 bytes/page), and writes a 15-minute docanchor-update.json lock in .git. 3. Update reads only cited sections and current source lines (spawning one Sonnet agent per page when over 3 pages). 4. sync --expect ID=HASH verifies files did not change since brief, records .docanchor-state.json, and clears the lock.</desc>
+        <defs><marker id="vgb-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2l7 3-7 3z" fill="var(--ink)"/></marker></defs>
+
+        <g class="df-node" id="bf-1"><rect x="16" y="34" width="166" height="96"/><text class="g-head" x="28" y="58">1. Trigger</text><text class="g-muted" x="28" y="80">commit gate or</text><text class="g-muted" x="28" y="96">auto turn-end</text><text class="g-muted" x="28" y="114">starts Sonnet bg</text></g>
+        <path class="df-edge" id="bf-e1" d="M182 82H214" marker-end="url(#vgb-arr)"/>
+        <g class="df-node" id="bf-2"><rect x="214" y="34" width="184" height="96"/><text class="g-head" x="226" y="58">2. brief</text><text class="g-muted" x="226" y="80">Cited sections +</text><text class="g-muted" x="226" y="96">cited diff hunks</text><text class="g-muted" x="226" y="114">writes 15m lock</text></g>
+        <path class="df-edge" id="bf-e2" d="M398 82H430" marker-end="url(#vgb-arr)"/>
+        <g class="df-node" id="bf-3"><rect x="430" y="34" width="176" height="96"/><text class="g-head" x="442" y="58">3. Edit prose</text><text class="g-muted" x="442" y="80">Read cited lines</text><text class="g-muted" x="442" y="96">&gt;3 pages: 1 agent</text><text class="g-muted" x="442" y="114">per page (Sonnet)</text></g>
+        <path class="df-edge" id="bf-e3" d="M606 82H638" marker-end="url(#vgb-arr)"/>
+        <g class="df-node" id="bf-4"><rect x="638" y="34" width="166" height="96"/><text class="g-head" x="650" y="58">4. sync --expect</text><text class="g-muted" x="650" y="80">Checks ID=HASH</text><text class="g-muted" x="650" y="96">clears lock; code</text><text class="g-muted" x="650" y="114">+ docs commit</text></g>
+      </svg>
+      <figcaption>
+        <span class="fig-id">Fig. G-300.2</span>
+        <span>While the lock is active, <code>commit-gate</code> waits for <code>sync</code> and <code>stop</code> avoids starting a second update.</span>
+        <button type="button" class="viz-replay" data-replay-for="vg-brief-fig" aria-label="Replay: Brief-first update flow">Replay</button>
+      </figcaption>
+    </figure>
   </article>
 
   <article class="g" id="commit-gate">
@@ -244,15 +491,36 @@
     <p>One pre-commit hook for any editor or agent. It needs no model.</p>
     <div class="code-block"><pre><code>repos:
   - repo: https://github.com/docanchor/docanchor
-    rev: v0.5.0
+    rev: v0.6.0
     hooks:
-      - id: docanchor</code></pre></div>
-    <ol class="g-steps">
-      <li><b>Moved code</b><span>Rewrites the links, and fails once so you stage the rewrite.</span></li>
-      <li><b>Structure</b><span>Fails on broken links, anchors, fences, and map errors.</span></li>
-      <li><b>Cited code changed</b><span>Fails when a staged file changes code that a page cites.</span></li>
-    </ol>
-    <p>Pages that were already stale do not block an unrelated commit. To report without failing, add <code>args: [--stale, warn]</code>.</p>
+      - id: docanchor   # one gate: moved links, structure, stale cites</code></pre></div>
+
+    <figure class="g-fig" id="vg5-fig" data-viz="pipeline">
+      <svg class="g-svg" id="vg5-svg" viewBox="0 0 820 170" role="img" aria-labelledby="vg5-t vg5-d">
+        <title id="vg5-t">Pre-commit gate pipeline</title>
+        <desc id="vg5-d">git commit passes through three deterministic stages: 1. Moved code rewrites line links and fails once so you stage them. 2. Structure checks links, anchors, Mermaid fences, and map schema. 3. Cited code changed fails unless --stale warn is configured. Already-stale pages do not block unrelated commits.</desc>
+        <defs><marker id="vg5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2l7 3-7 3z" fill="var(--ink)"/></marker></defs>
+
+        <rect class="g-box" x="16" y="48" width="96" height="58"/><text class="g-head" x="64" y="81" text-anchor="middle">git commit</text>
+        <path class="g-ln" d="M112 77H144" marker-end="url(#vg5-arr)"/>
+        <rect class="g-box" x="144" y="34" width="176" height="86"/><text class="g-head" x="156" y="58">1. Moved code</text><text class="g-muted" x="156" y="78">Rewrite links, fail</text><text class="g-muted" x="156" y="94">once, you stage</text>
+        <path class="g-ln" d="M320 77H352" marker-end="url(#vg5-arr)"/>
+        <rect class="g-box" x="352" y="34" width="176" height="86"/><text class="g-head" x="364" y="58">2. Structure</text><text class="g-muted" x="364" y="78">Links, anchors,</text><text class="g-muted" x="364" y="94">fences, map.json</text>
+        <path class="g-ln" d="M528 77H560" marker-end="url(#vg5-arr)"/>
+        <rect class="g-box" x="560" y="34" width="166" height="86" stroke="var(--stale)"/><text class="g-head" x="572" y="58">3. Cited changed</text><text class="g-muted" x="572" y="78">Fail, or warn with</text><text class="g-muted" x="572" y="94">--stale warn</text>
+        <path class="g-ln" d="M726 77H752" marker-end="url(#vg5-arr)"/>
+        <rect class="g-box" x="752" y="48" width="52" height="58" stroke="var(--synced)"/><text class="g-head" x="778" y="81" text-anchor="middle">pass</text>
+        <text class="g-muted" x="16" y="150">Already-stale pages don't block unrelated commits.</text>
+        <circle class="g-token" id="vg5-token" cx="64" cy="77" r="4"/>
+      </svg>
+      <figcaption>
+        <span class="fig-id">Fig. G-300.3</span>
+        <span>Pre-commit pipeline (<code>docanchor.py precommit</code>). Also available: <code>docanchor-check</code> and <code>docanchor-stale</code> (<code>pre-push</code>).</span>
+        <button type="button" class="viz-replay" data-replay-for="vg5-fig" aria-label="Replay: Pre-commit pipeline">Replay</button>
+      </figcaption>
+    </figure>
+
+    <p>Pages that were already stale do not block an unrelated commit. To report without failing, add <code>args: [--stale, warn]</code>. Add <code>args: [--style]</code> to gate the mechanical style pass rate. 0.5.0 and earlier shipped as Archlens; the old hook IDs (<code>archlens</code>, <code>archlens-check</code>, <code>archlens-stale</code>) still work.</p>
   </article>
 
   <article class="g" id="ci">
@@ -288,37 +556,40 @@ jobs:
 
   <article class="g" id="cli">
     <h2>CLI</h2>
-    <p>The checker is dependency-free Python. Everything is read-only except <code>sync</code>, <code>fix-anchors</code>, <code>precommit</code>, and <code>context --write</code>.</p>
-    <div class="code-block"><pre><code>docanchor.py status --root .                 # fresh, stale, review, unsynced
-docanchor.py check --root . --strict         # links, anchors, diagrams, references
-docanchor.py check --root . --style          # also gate the mechanical style rate
-docanchor.py query --root . retry limit      # sections with line ranges
-docanchor.py cite --root . src/orders.py submit_order
-docanchor.py fix-anchors --root .            # rewrite links to moved code
-docanchor.py sync --root . --page FLOW-001   # record a verified page
-docanchor.py precommit --root .              # the commit gate
-docanchor.py context --root . --write AGENTS.md
-docanchor.py impact --root . --base main     # pages a branch may affect</code></pre></div>
+    <p>The checker is dependency-free Python. Everything is read-only except <code>sync</code>, <code>fix-anchors</code>, <code>precommit</code>, <code>brief</code> (writes the transient update lock), and <code>context --write</code>. All commands except <code>hook</code> accept <code>--root</code> and <code>--json</code> or <code>--summary</code>.</p>
+    <div class="code-block"><pre><code>docanchor.py config --root . --json             # effective config and sources
+docanchor.py status --root . [--fail-on-stale|--fail-on-review]
+docanchor.py brief --root . [--page FLOW-001]   # changes, citing sections, hunks, --expect
+docanchor.py sync --root . --page FLOW-001 --expect FLOW-001=&lt;hash&gt;
+docanchor.py sync --root . --all [--fresh]      # record baseline (or upgrade fresh)
+docanchor.py check --root . [--strict] [--style] # links, anchors, diagrams, style floor
+docanchor.py query --root . retry limit         # sections + ranges (--file, --page, ...)
+docanchor.py cite --root . src/orders.py submit_order --from docs/architecture/runtime/submit.md
+docanchor.py fix-anchors --root . [--page FLOW-001] # rewrite moved links and renamed files
+docanchor.py context --root . [--write AGENTS.md] [--budget 3000]
+docanchor.py precommit --root . [--stale fail|warn|off] [--style]
+docanchor.py impact --root . [--base main] [--fail-on-impact]
+docanchor.py hook {session-start|stop|file-pointer|commit-gate}</code></pre></div>
     <p><a href="https://github.com/docanchor/docanchor/blob/main/docs/cli.md">Full CLI reference</a></p>
   </article>
 
   <article class="g" id="config">
     <h2>Configuration</h2>
-    <p>Defaults work. To change them, add <code>.docanchor.json</code> to the project, or <code>~/.config/docanchor/config.json</code> for every project.</p>
+    <p>Defaults work. To change them, add <code>.docanchor.json</code> to the project. User preferences load from <code>DOCANCHOR_CONFIG</code>, <code>CLAUDE_CONFIG_DIR/docanchor.json</code>, <code>~/.config/docanchor/config.json</code> (or <code>XDG_CONFIG_HOME</code>), or <code>~/.claude/docanchor.json</code> (Archlens config names are still read as fallbacks).</p>
     <div class="table-scroll">
-      <table class="schedule schedule-compact">
+      <table class="schedule schedule-compact schedule-cards">
         <thead><tr><th scope="col">Key</th><th scope="col">What it sets</th><th scope="col">Default</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><code>docsRoot</code></th><td>Where the handbook lives</td><td><code>docs/architecture</code></td></tr>
-          <tr><th scope="row"><code>autoUpdate</code></th><td>When Claude refreshes stale pages</td><td><code>commit</code></td></tr>
-          <tr><th scope="row"><code>contextBudget</code></th><td>Most bytes for the page map</td><td><code>3000</code></td></tr>
-          <tr><th scope="row"><code>contextFile</code></th><td>A file that also gets the map, such as <code>AGENTS.md</code></td><td><code>null</code></td></tr>
-          <tr><th scope="row"><code>sessionContext</code></th><td>Load the map at session start</td><td><code>true</code></td></tr>
-          <tr><th scope="row"><code>filePointers</code></th><td>Name the page for a file the agent opens</td><td><code>true</code></td></tr>
-          <tr><th scope="row"><code>fixAnchors</code></th><td>Rewrite links to code that only moved</td><td><code>true</code></td></tr>
-          <tr><th scope="row"><code>styleTarget</code></th><td>Pass rate that <code>check --style</code> requires</td><td><code>0.8</code></td></tr>
-          <tr><th scope="row"><code>maxDiagramNodes</code></th><td>Flowchart nodes before a density note</td><td><code>12</code></td></tr>
-          <tr><th scope="row"><code>maxSequenceParticipants</code></th><td>Sequence participants before a density note</td><td><code>7</code></td></tr>
+          <tr><th scope="row"><code>docsRoot</code></th><td data-label="What it sets">Where the handbook lives</td><td data-label="Default"><code>docs/architecture</code></td></tr>
+          <tr><th scope="row"><code>autoUpdate</code></th><td data-label="What it sets">When Claude refreshes stale pages (<code>off</code>, <code>remind</code>, <code>commit</code>, <code>auto</code>)</td><td data-label="Default"><code>commit</code></td></tr>
+          <tr><th scope="row"><code>contextBudget</code></th><td data-label="What it sets">Maximum bytes for the page map (600 to 20000)</td><td data-label="Default"><code>3000</code></td></tr>
+          <tr><th scope="row"><code>contextFile</code></th><td data-label="What it sets">A file that also gets the map, such as <code>AGENTS.md</code></td><td data-label="Default"><code>null</code></td></tr>
+          <tr><th scope="row"><code>sessionContext</code></th><td data-label="What it sets">Load the map at session start</td><td data-label="Default"><code>true</code></td></tr>
+          <tr><th scope="row"><code>filePointers</code></th><td data-label="What it sets">Name the page for a file the agent opens</td><td data-label="Default"><code>true</code></td></tr>
+          <tr><th scope="row"><code>fixAnchors</code></th><td data-label="What it sets">Rewrite links to code that only moved</td><td data-label="Default"><code>true</code></td></tr>
+          <tr><th scope="row"><code>styleTarget</code></th><td data-label="What it sets">Pass rate that <code>check --style</code> requires</td><td data-label="Default"><code>0.8</code></td></tr>
+          <tr><th scope="row"><code>maxDiagramNodes</code></th><td data-label="What it sets">Flowchart nodes before a density note</td><td data-label="Default"><code>12</code></td></tr>
+          <tr><th scope="row"><code>maxSequenceParticipants</code></th><td data-label="What it sets">Sequence participants before a density note</td><td data-label="Default"><code>7</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -327,13 +598,50 @@ docanchor.py impact --root . --base main     # pages a branch may affect</code><
 
   <article class="g" id="files">
     <h2>Files</h2>
+
+    <figure class="g-fig" id="vg7-fig">
+      <svg class="g-svg" viewBox="0 0 820 228" role="img" aria-labelledby="vg7-t vg7-d">
+        <title id="vg7-t">Docanchor files dataflow</title>
+        <desc id="vg7-d">setup writes map.json. sync writes .docanchor-state.json. you write .docanchor.json. status and check read all three files plus source code to output page states (fresh, stale, review, unsynced). brief writes a transient docanchor-update.json lock in .git that sync clears.</desc>
+        <defs><marker id="vg7-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2l7 3-7 3z" fill="var(--ink)"/></marker></defs>
+
+        <rect class="g-box" x="18" y="22" width="106" height="40"/><text class="g-head" x="71" y="46" text-anchor="middle">setup</text>
+        <path class="g-ln" d="M124 42H176" marker-end="url(#vg7-arr)"/>
+        <rect class="g-box" x="180" y="18" width="224" height="48"/><text class="g-head" x="292" y="40" text-anchor="middle">map.json</text><text class="g-muted" x="292" y="56" text-anchor="middle">pages, IDs, coverage</text>
+
+        <rect class="g-box" x="18" y="88" width="106" height="40"/><text class="g-head" x="71" y="112" text-anchor="middle">sync</text>
+        <path class="g-ln" d="M124 108H176" marker-end="url(#vg7-arr)"/>
+        <rect class="g-box" x="180" y="84" width="224" height="48"/><text class="g-head" x="292" y="106" text-anchor="middle">.docanchor-state.json</text><text class="g-muted" x="292" y="122" text-anchor="middle">content IDs + fingerprints</text>
+
+        <rect class="g-box" x="18" y="154" width="106" height="40"/><text class="g-head" x="71" y="178" text-anchor="middle">you</text>
+        <path class="g-ln" d="M124 174H176" marker-end="url(#vg7-arr)"/>
+        <rect class="g-box" x="180" y="150" width="224" height="48"/><text class="g-head" x="292" y="172" text-anchor="middle">.docanchor.json</text><text class="g-muted" x="292" y="188" text-anchor="middle">project settings</text>
+
+        <path class="g-ln" d="M404 42H460V100H490" marker-end="url(#vg7-arr)"/>
+        <path class="g-ln" d="M404 108H490"/>
+        <path class="g-ln" d="M404 174H460V116H490"/>
+
+        <rect class="g-box" x="494" y="66" width="142" height="84"/><text class="g-head" x="565" y="96" text-anchor="middle">status &amp;</text><text class="g-head" x="565" y="114" text-anchor="middle">check</text><text class="g-muted" x="565" y="136" text-anchor="middle">+ source files</text>
+        <path class="g-ln" d="M636 108H668" marker-end="url(#vg7-arr)"/>
+        <rect class="g-box" x="672" y="66" width="130" height="84" stroke="var(--synced)"/><text class="g-head" x="737" y="96" text-anchor="middle">page states</text><text class="g-muted" x="737" y="116" text-anchor="middle">fresh / stale /</text><text class="g-muted" x="737" y="132" text-anchor="middle">review / unsynced</text>
+
+        <text class="g-muted" x="648" y="182" text-anchor="middle">transient: .git/docanchor-update.json</text>
+        <text class="g-muted" x="648" y="198" text-anchor="middle">(written by brief, cleared by sync)</text>
+      </svg>
+      <figcaption>
+        <span class="fig-id">Fig. G-400.1</span>
+        <span>Committed handbook files vs project settings and transient update locks.</span>
+      </figcaption>
+    </figure>
+
     <div class="table-scroll">
-      <table class="schedule schedule-compact">
+      <table class="schedule schedule-compact schedule-cards">
         <thead><tr><th scope="col">File</th><th scope="col">Holds</th><th scope="col">Commit it?</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><code>map.json</code></th><td>Every page: its ID, kind, review state, and the code it covers</td><td>Yes</td></tr>
-          <tr><th scope="row"><code>.docanchor-state.json</code></th><td>The baseline that <code>sync</code> records: content IDs and citation fingerprints</td><td>Yes</td></tr>
-          <tr><th scope="row"><code>.docanchor.json</code></th><td>Project settings</td><td>Your choice</td></tr>
+          <tr><th scope="row"><code>map.json</code></th><td data-label="Holds">Every page: its ID, kind, review state, and the code it covers</td><td data-label="Commit it?">Yes</td></tr>
+          <tr><th scope="row"><code>.docanchor-state.json</code></th><td data-label="Holds">The baseline that <code>sync</code> records: content IDs and citation fingerprints</td><td data-label="Commit it?">Yes</td></tr>
+          <tr><th scope="row"><code>.docanchor.json</code></th><td data-label="Holds">Project settings</td><td data-label="Commit it?">Your choice</td></tr>
+          <tr><th scope="row"><code>docanchor-update.json</code></th><td data-label="Holds">In <code>.git/</code>: 15-minute lock of pages being updated from <code>brief</code></td><td data-label="Commit it?">No (transient)</td></tr>
         </tbody>
       </table>
     </div>
@@ -359,7 +667,7 @@ docanchor.py impact --root . --base main     # pages a branch may affect</code><
       </ul></section>
       <section class="hub-col"><ul>
         <li><a href="https://github.com/docanchor/docanchor/tree/main/examples/order-service"><b>Worked example</b><span>A complete small handbook</span></a></li>
-        <li><a href="https://github.com/docanchor/docanchor/blob/main/CHANGELOG.md"><b>Changelog</b><span>What changed in 0.5.0</span></a></li>
+        <li><a href="https://github.com/docanchor/docanchor/blob/main/CHANGELOG.md"><b>Changelog</b><span>What changed in 0.6.0</span></a></li>
       </ul></section>
     </div>
   </article>
@@ -373,9 +681,9 @@ docanchor.py impact --root . --base main     # pages a branch may affect</code><
   <div class="foot-block">
     <div class="fb-cell fb-name"><b>Project</b><p class="fb-word">Docanchor</p><p>Architecture docs that stay in sync with your code.</p></div>
     <div class="fb-cell"><b>Document</b><p>Guide</p></div>
-    <div class="fb-cell"><b>Revision</b><p>0.5.0 (2026-11-11)</p></div>
+    <div class="fb-cell"><b>Revision</b><p>0.6.0</p></div>
     <div class="fb-cell"><b>License</b><p><a href="https://github.com/docanchor/docanchor/blob/main/LICENSE">MIT</a></p></div>
-    <div class="fb-cell fb-legal"><b>Notes</b><p><a href="../">Back to the cover sheet</a>. Independent project; not affiliated with Anthropic or ASD. No analytics on this site.</p></div>
+    <div class="fb-cell fb-legal"><b>Notes</b><p>0.5.0 and earlier shipped as Archlens; the old hook IDs still work. <a href="../">Back to the cover sheet</a>. Independent project; not affiliated with Anthropic or ASD. No analytics on this site.</p></div>
   </div>
 </footer>
 </body>
