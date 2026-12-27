@@ -1,25 +1,20 @@
 # Docanchor
 
-> Docanchor is a Claude Code plugin and portable Agent Skill that keeps architecture documentation in sync with code. A local script detects documentation drift on the exact functions and line ranges each page cites, with no model tokens; a background Sonnet task starts from `brief` and updates only the stale pages, by default in the same commit as the code. It gives coding agents (Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode) a page map of the project in a few hundred tokens, through a session hook or AGENTS.md, and teaches developers the codebase with /docanchor:learn.
+> Docanchor ties each page of architecture documentation to the exact code that it describes. A local script repairs links when that code moves, and flags the page when the code changes. It makes no model calls and no network calls. It ships as a Claude Code plugin, a portable Agent Skill, a GitHub Action, and pre-commit hooks.
 
-This Docanchor is the open-source, MIT-licensed project at https://github.com/docanchor/docanchor. It was named Archlens until December 2026 (0.5.0 and earlier shipped as Archlens; the old hook IDs still work). The latest release is 0.6.0.
+Docanchor is open source (MIT) at https://github.com/docanchor/docanchor. It was named Archlens until December 2026. A flag means "check this page". Docanchor does not prove that a page is correct, and it has no valid measurement of agent cost or answer quality.
 
-## Install
+## Start
 
-- [Guide](https://docanchor.pages.dev/docs/): install, first run, commands, page states, change rules, query, hooks, brief-first updates, the commit gate, CI, CLI, and configuration on one page
-- [Installation guide](https://github.com/docanchor/docanchor/blob/main/docs/installation.md): Claude Code plugin, portable Agent Skill through skills.sh, adapters and caveats
-- [README and quick start](https://github.com/docanchor/docanchor/blob/main/README.md): what Docanchor does, measured results, and quick start
+- [Guide](https://docanchor.pages.dev/docs/): install, first run, commands, page states, CI, schema, diagrams, wiki, configuration, and limits
+- [Benchmarks](https://docanchor.pages.dev/benchmarks/): drift accuracy on 27 popular repositories and in 13 languages, speed, tests, and withdrawn results
+- [Full plain-text version](https://docanchor.pages.dev/llms-full.txt): the guide and the benchmarks as text
 
-## Docs
+## Reference
 
-- [Automation](https://github.com/docanchor/docanchor/blob/main/docs/automation.md): autoUpdate modes (off, remind, commit, auto), brief-first background updates, AGENTS.md for other agents, pre-commit hooks, and a CI check
-- [CLI reference](https://github.com/docanchor/docanchor/blob/main/docs/cli.md): docanchor.py commands config, check, impact, status, brief, sync, context, fix-anchors, cite, query, precommit, and hook
-- [Configuration](https://github.com/docanchor/docanchor/blob/main/docs/configuration.md): preference files, keys, and mapping existing documents in place
-- [Benchmarks](https://github.com/docanchor/docanchor/blob/main/docs/benchmarks.md): 72-session answer-quality benchmark, speed on synthetic repositories, and a survey of similar tools
-- [Changelog](https://github.com/docanchor/docanchor/blob/main/CHANGELOG.md): release notes for every version
-
-## Optional
-
-- [Full plain-text summary](llms-full.txt): install commands, commands, configuration keys, how drift detection works, and limits
-- [Order example](https://github.com/docanchor/docanchor/blob/main/examples/order-service/README.md): a six-page handbook for a small order library
-- [How Docanchor works](https://github.com/docanchor/docanchor/blob/main/docs/architecture/README.md): the project's own architecture handbook
+- [README](https://github.com/docanchor/docanchor/blob/main/README.md)
+- [CLI](https://github.com/docanchor/docanchor/blob/main/docs/cli.md)
+- [Configuration and schema](https://github.com/docanchor/docanchor/blob/main/docs/configuration.md)
+- [Automation](https://github.com/docanchor/docanchor/blob/main/docs/automation.md)
+- [Changelog](https://github.com/docanchor/docanchor/blob/main/CHANGELOG.md)
+- [Example handbook](https://github.com/docanchor/docanchor/blob/main/examples/order-service/README.md)

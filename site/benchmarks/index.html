@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docanchor benchmarks</title>
+<meta name="description" content="How accurately Docanchor detects documentation drift: a year of real commits in 27 popular repositories, controlled edits in 13 languages, speed, tests, and withdrawn results.">
+<meta name="theme-color" content="#f3e2a9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d2b2b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://docanchor.pages.dev/benchmarks/"><!-- site-url -->
+<meta property="og:url" content="https://docanchor.pages.dev/benchmarks/"><!-- site-url -->
+<meta property="og:image" content="https://docanchor.pages.dev/og.png"><!-- site-url -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Docanchor">
+<meta property="og:title" content="Docanchor benchmarks">
+<meta property="og:description" content="How accurately Docanchor detects documentation drift: a year of real commits in 27 popular repositories, controlled edits in 13 languages, speed, tests, and withdrawn results.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script src="../theme.js"></script>
+<script src="../app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><svg viewBox="8 5 48 52" aria-hidden="true"><circle cx="32" cy="14" r="5.5"/><path d="M32 20v33M22 27h20M13 38c1 10 9 15 19 15s18-5 19-15M9 43l4-6 6 4M55 43l-4-6-6 4"/></svg>Docanchor</a>
+  <nav aria-label="Main"><a class="opt" href="../#turn">How it works</a><a href="../benchmarks/" aria-current="page">Benchmarks</a><a href="../docs/">Guide</a><a href="https://github.com/docanchor/docanchor">GitHub</a></nav>
+  <button class="theme" type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap stack"><h1>Every claim, with its evidence</h1><p class="lead">The numbers on this site come from scripts and stored results in the public repository. The one exception is marked. This page also says what the tests do not show.</p></div></div>
+<div class="wrap guide">
+<nav class="toc" aria-label="On this page">
+  <a href="#history">A year of commits</a>
+  <a href="#languages">13 languages</a>
+  <a href="#speed">Speed</a>
+  <a href="#search">Section search</a>
+  <a href="#tests">Tests</a>
+  <a href="#withdrawn">Withdrawn</a>
+  <a href="#rerun">Run it yourself</a>
+</nav>
+<div class="prose wide">
+
+<section id="history" class="stack"><h2>A year of real commits</h2>
+<p>We took a commit from about December 2025 in each of 27 popular repositories, cited up to 4,000 functions as they stood, and asked Docanchor about a commit from about December 2026. People made these edits. We did not make them up.</p>
+<p>The expected answers come from <a href="https://tree-sitter.github.io/">tree-sitter</a> parsers, which share no code with Docanchor. A function counts as changed when its syntax tree changed, apart from comments and layout.</p>
+<div class="nums"><div><b data-n="placed">62,276 of 62,313</b><span>unchanged functions still cited at the right lines</span></div><div><b data-n="plainShare">53.4%</b><span>of plain line links to the same functions point at the wrong lines</span></div><div><b data-n="detected">14,394 of 14,403</b><span>changed functions flagged</span></div></div>
+<div class="table"><table><thead><tr><th>Repository</th><th>Language</th><th>Functions</th><th>Plain link wrong</th><th>Docanchor right</th><th>Changes flagged</th><th>Name gone: flagged or followed</th></tr></thead><tbody><!-- history -->
+<tr><td><a href="https://github.com/vercel/next.js/tree/3274eaaf893629062452d8b2ac2311235cabbbce">vercel/next.js</a></td><td>TypeScript</td><td>3,745</td><td>1,163 of 2,529</td><td>2,527 of 2,529</td><td>779 of 779</td><td>437 of 437</td></tr>
+<tr><td><a href="https://github.com/ggml-org/llama.cpp/tree/f81a5a79b057ddc4f09ca02718eaa037b16dc07b">ggml-org/llama.cpp</a></td><td>C++</td><td>1,497</td><td>658 of 759</td><td>759 of 759</td><td>403 of 403</td><td>335 of 335</td></tr>
+<tr><td><a href="https://github.com/golang/go/tree/203c30e5a71d9c7be4c271af79364a1120c6c541">golang/go</a></td><td>Go</td><td>4,011</td><td>1,181 of 3,589</td><td>3,589 of 3,589</td><td>293 of 293</td><td>129 of 129</td></tr>
+<tr><td><a href="https://github.com/nodejs/node/tree/ab69a4f23711d37b0afd7ceba6960deac1910fda">nodejs/node</a></td><td>JavaScript</td><td>2,357</td><td>1,080 of 1,540</td><td>1,533 of 1,540</td><td>555 of 555</td><td>262 of 262</td></tr>
+<tr><td><a href="https://github.com/home-assistant/core/tree/840c3e475f4d5e45888debe12966d94c469d2b16">home-assistant/core</a></td><td>Python</td><td>4,001</td><td>1,211 of 1,359</td><td>1,356 of 1,359</td><td>2,223 of 2,230</td><td>412 of 412</td></tr>
+<tr><td><a href="https://github.com/git/git/tree/5ee38162b53799059288bc672b6c525737654afb">git/git</a></td><td>C</td><td>4,001</td><td>1,574 of 3,167</td><td>3,167 of 3,167</td><td>722 of 722</td><td>112 of 112</td></tr>
+<tr><td><a href="https://github.com/discourse/discourse/tree/caa0adc8fb0db8c22c22dd734e8ba3c5aab7ea06">discourse/discourse</a></td><td>Ruby</td><td>4,005</td><td>924 of 2,973</td><td>2,971 of 2,973</td><td>704 of 704</td><td>328 of 328</td></tr>
+<tr><td><a href="https://github.com/square/okhttp/tree/eaf0ced0d2ee4b50ac3312bff1df82cfb3f6ed51">square/okhttp</a></td><td>Kotlin</td><td>1,199</td><td>422 of 1,069</td><td>1,069 of 1,069</td><td>88 of 88</td><td>42 of 42</td></tr>
+<tr><td><a href="https://github.com/apache/kafka/tree/6def8f0aa71bae54dee3412140d408818abcc8b1">apache/kafka</a></td><td>Java</td><td>4,002</td><td>1,544 of 3,533</td><td>3,533 of 3,533</td><td>281 of 281</td><td>188 of 188</td></tr>
+<tr><td><a href="https://github.com/tokio-rs/tokio/tree/664b1d866772c69aa8358a0fe9059919c70bbf22">tokio-rs/tokio</a></td><td>Rust</td><td>2,606</td><td>1,111 of 2,142</td><td>2,142 of 2,142</td><td>379 of 379</td><td>85 of 85</td></tr>
+<tr><td><a href="https://github.com/AvaloniaUI/Avalonia/tree/d07d5a0aa784adb6e7d095a551d62ee11d7d95ea">AvaloniaUI/Avalonia</a></td><td>C#</td><td>4,003</td><td>1,188 of 3,007</td><td>3,007 of 3,007</td><td>658 of 658</td><td>338 of 338</td></tr>
+<tr><td><a href="https://github.com/symfony/symfony/tree/6613575f71bfbe46738b583631651821501af298">symfony/symfony</a></td><td>PHP</td><td>4,000</td><td>736 of 3,462</td><td>3,459 of 3,462</td><td>519 of 519</td><td>19 of 19</td></tr>
+<tr><td><a href="https://github.com/vapor/vapor/tree/7bb6ad2c83fd7e9b2f68306c2255dd0e5e14f7f0">vapor/vapor</a></td><td>Swift</td><td>402</td><td>29 of 36</td><td>36 of 36</td><td>133 of 133</td><td>233 of 233</td></tr>
+<tr><td><a href="https://github.com/facebook/react/tree/b8346a23d1f3d2d9343c87efcae3bd9421cd3047">facebook/react</a></td><td>JavaScript</td><td>842</td><td>159 of 708</td><td>708 of 708</td><td>48 of 48</td><td>86 of 86</td></tr>
+<tr><td><a href="https://github.com/microsoft/vscode/tree/efda38e70c05a91a89e6d8261990aa2463b935bd">microsoft/vscode</a></td><td>TypeScript</td><td>4,001</td><td>1,432 of 3,059</td><td>3,059 of 3,059</td><td>630 of 630</td><td>312 of 312</td></tr>
+<tr><td><a href="https://github.com/kubernetes/kubernetes/tree/5a0d3e2fd9a437f38c0243f8f8c0dc8c726d3086">kubernetes/kubernetes</a></td><td>Go</td><td>4,002</td><td>1,490 of 3,010</td><td>3,010 of 3,010</td><td>808 of 808</td><td>184 of 184</td></tr>
+<tr><td><a href="https://github.com/fastapi/fastapi/tree/48f3584d8bf2326e26b5ccd4fc26156a49e6937b">fastapi/fastapi</a></td><td>Python</td><td>253</td><td>50 of 75</td><td>75 of 75</td><td>97 of 97</td><td>81 of 81</td></tr>
+<tr><td><a href="https://github.com/bitcoin/bitcoin/tree/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c">bitcoin/bitcoin</a></td><td>C++</td><td>3,516</td><td>1,553 of 2,582</td><td>2,582 of 2,582</td><td>766 of 766</td><td>168 of 168</td></tr>
+<tr><td><a href="https://github.com/django/django/tree/75c356457b9c742933124e6dc2eb7422135c5c30">django/django</a></td><td>Python</td><td>3,619</td><td>1,584 of 3,316</td><td>3,316 of 3,316</td><td>261 of 262</td><td>41 of 41</td></tr>
+<tr><td><a href="https://github.com/spring-projects/spring-boot/tree/3b8ef95bb4d1642988bd7f1a74bc31fd50d77479">spring-projects/spring-boot</a></td><td>Java</td><td>4,008</td><td>3,641 of 3,649</td><td>3,649 of 3,649</td><td>175 of 175</td><td>184 of 184</td></tr>
+<tr><td><a href="https://github.com/redis/redis/tree/41eb2cb372fb7b90b72004f4fe455a0195823f59">redis/redis</a></td><td>C</td><td>1,168</td><td>553 of 986</td><td>986 of 986</td><td>170 of 170</td><td>12 of 12</td></tr>
+<tr><td><a href="https://github.com/jellyfin/jellyfin/tree/6d6fd2e6cb1f90ee3c24b49db4846550d08a342d">jellyfin/jellyfin</a></td><td>C#</td><td>3,395</td><td>1,087 of 2,736</td><td>2,736 of 2,736</td><td>580 of 580</td><td>79 of 79</td></tr>
+<tr><td><a href="https://github.com/rails/rails/tree/1aa97e7f4933d1f85f5f95d48626505479c8b5f9">rails/rails</a></td><td>Ruby</td><td>4,003</td><td>2,236 of 3,168</td><td>3,154 of 3,168</td><td>648 of 648</td><td>187 of 187</td></tr>
+<tr><td><a href="https://github.com/astral-sh/ruff/tree/3945055f401c53bfb392732823518ce29e0aaba9">astral-sh/ruff</a></td><td>Rust</td><td>4,008</td><td>1,721 of 2,319</td><td>2,315 of 2,319</td><td>877 of 877</td><td>812 of 812</td></tr>
+<tr><td><a href="https://github.com/laravel/framework/tree/49be9fa4207424902560070094aad8e81493caef">laravel/framework</a></td><td>PHP</td><td>4,007</td><td>2,700 of 3,121</td><td>3,121 of 3,121</td><td>839 of 839</td><td>47 of 47</td></tr>
+<tr><td><a href="https://github.com/ktorio/ktor/tree/8e2dd499899f54b6010eca571308ff596c7822b9">ktorio/ktor</a></td><td>Kotlin</td><td>3,769</td><td>1,544 of 2,870</td><td>2,868 of 2,870</td><td>631 of 632</td><td>264 of 267</td></tr>
+<tr><td><a href="https://github.com/apple/swift-nio/tree/6323f1689970aba0c20c5b8c531e610e478c5a05">apple/swift-nio</a></td><td>Swift</td><td>1,727</td><td>752 of 1,549</td><td>1,549 of 1,549</td><td>127 of 127</td><td>51 of 51</td></tr>
+<!-- /history --></tbody></table></div>
+<p class="muted">"Plain link wrong" and "Docanchor right" count functions that did not change. Repository names link to the exact commit.</p>
+<h3 id="first">The first run on code it had not seen</h3>
+<p>We used 14 of the repositories to find and fix bugs. Then we added 13 more and ran them once before we changed anything: <b data-n="firstPlaced">29,053 of 29,165</b> unchanged functions were right (<span data-n="firstRate">99.6%</span>), and <b data-n="firstDetected">7,737 of 7,744</b> changed ones were flagged. That run found bugs in the TypeScript, C#, and Python readers. We fixed them, so the table above is not a blind test.</p>
+<h3>What it still gets wrong</h3>
+<p>We examined every disagreement. The <span data-n="missed">9</span> changed functions that were not flagged do the same as before: long strings split over lines, optional parentheses, and blank lines. The <span data-n="falseAlarms">37</span> false alarms are mostly Ruby methods whose neighbors all changed, functions whose outer function got another name, and code that only got a new layout.</p>
+<p>Limits: whole functions of 3 to 80 lines, up to 12 from one file. Tests, examples, documentation, generated code, and copied dependencies are left out. Citations of a few lines inside a function are harder, and are not in this table.</p></section>
+
+<section id="languages" class="stack"><h2>Controlled edits in 13 languages</h2>
+<p>Each edit has one known answer. Real edits change behavior. Harmless edits are comments, blank lines, wrapped arguments, and changes elsewhere in the file. The baseline compares the text at the cited lines.</p>
+<div class="table"><table><thead><tr><th>Language</th><th>Repository</th><th>Functions</th><th>Real edits detected</th><th>False alarms</th><th>False alarms, text at cited lines</th></tr></thead><tbody><!-- languages -->
+<tr><td>Python</td><td><a href="https://github.com/pallets/click/tree/fb0a8e1a6283e5267478120a6cc0a01909fff3b0">pallets/click</a></td><td>51</td><td>88 of 88</td><td>0 of 213</td><td>167 of 213</td></tr>
+<tr><td>TypeScript</td><td><a href="https://github.com/vuejs/core/tree/2f58b13776679d67f1de87f45e148d72ea73ef9e">vuejs/core</a></td><td>101</td><td>172 of 172</td><td>0 of 488</td><td>406 of 488</td></tr>
+<tr><td>JavaScript</td><td><a href="https://github.com/expressjs/express/tree/43fca52d28a422c8be48fd489cbd4f2d6152bab6">expressjs/express</a></td><td>19</td><td>32 of 32</td><td>0 of 94</td><td>77 of 94</td></tr>
+<tr><td>Go</td><td><a href="https://github.com/spf13/cobra/tree/7e347144575b042e329f09a3d14110197f6d293a">spf13/cobra</a></td><td>50</td><td>78 of 78</td><td>0 of 227</td><td>181 of 227</td></tr>
+<tr><td>Rust</td><td><a href="https://github.com/sharkdp/fd/tree/d5e53849ce96ee1dd8a9a8daa50942bc820d7811">sharkdp/fd</a></td><td>71</td><td>101 of 101</td><td>0 of 295</td><td>252 of 295</td></tr>
+<tr><td>Java</td><td><a href="https://github.com/apache/commons-lang/tree/9f8fbc028f3d2b85c851fd1f194331cbe2eb0bd2">apache/commons-lang</a></td><td>102</td><td>278 of 278</td><td>0 of 487</td><td>416 of 487</td></tr>
+<tr><td>Kotlin</td><td><a href="https://github.com/square/moshi/tree/fda59acd68a0fc884c16f659fcaa899d67d3e7ec">square/moshi</a></td><td>102</td><td>214 of 214</td><td>0 of 474</td><td>402 of 474</td></tr>
+<tr><td>C</td><td><a href="https://github.com/curl/curl/tree/8614f13ce32f25de58a7d523348060c6a9017d13">curl/curl</a></td><td>100</td><td>232 of 232</td><td>0 of 488</td><td>393 of 488</td></tr>
+<tr><td>C++</td><td><a href="https://github.com/fmtlib/fmt/tree/eef3f7c2ac652512f11a784cef7916486d68ba09">fmtlib/fmt</a></td><td>58</td><td>140 of 140</td><td>0 of 277</td><td>219 of 277</td></tr>
+<tr><td>C#</td><td><a href="https://github.com/JamesNK/Newtonsoft.Json/tree/52fa3aef1f2cadcd3a3f874251eddc98d3efbbaa">JamesNK/Newtonsoft.Json</a></td><td>100</td><td>167 of 167</td><td>0 of 450</td><td>383 of 450</td></tr>
+<tr><td>Swift</td><td><a href="https://github.com/Alamofire/Alamofire/tree/e2b7fd322870326a017e5612c99d66862e4256d2">Alamofire/Alamofire</a></td><td>100</td><td>159 of 159</td><td>0 of 471</td><td>393 of 471</td></tr>
+<tr><td>Ruby</td><td><a href="https://github.com/rack/rack/tree/9ea4721aa55ca62e02f2083ffa1e3a1a2cea730e">rack/rack</a></td><td>100</td><td>141 of 141</td><td>0 of 357</td><td>289 of 357</td></tr>
+<tr><td>PHP</td><td><a href="https://github.com/guzzle/guzzle/tree/69dc6662a952afe802faaf64798b6c3da5697fda">guzzle/guzzle</a></td><td>44</td><td>45 of 45</td><td>0 of 157</td><td>113 of 157</td></tr>
+<!-- /languages --></tbody></table></div>
+<p>The first run had 1 miss and 16 false alarms. <a href="https://github.com/docanchor/docanchor/blob/main/docs/benchmarks.md#4-drift-detection-accuracy">The report</a> explains each.</p></section>
+
+<section id="speed" class="stack"><h2>Speed</h2>
+<p>Synthetic Git repositories with 25 changed files. Median of three runs on an Apple Silicon laptop, inside one Python process.</p>
+<div class="table"><table><thead><tr><th>Files</th><th>Pages</th><th>Status</th><th>End of a turn</th><th>Sync</th><th>Structure check</th><th>Session map</th></tr></thead><tbody><!-- speed -->
+<tr><td>1,000</td><td>20</td><td>50 ms</td><td>98 ms</td><td>94 ms</td><td>11 ms</td><td>2,289 B</td></tr>
+<tr><td>10,000</td><td>100</td><td>80 ms</td><td>128 ms</td><td>118 ms</td><td>30 ms</td><td>2,995 B</td></tr>
+<tr><td>50,000</td><td>300</td><td>219 ms</td><td>322 ms</td><td>288 ms</td><td>78 ms</td><td>2,983 B</td></tr>
+<!-- /speed --></tbody></table></div>
+<p>Each hook is a process of its own. This one cannot be repeated by others: on a private project with 22 pages and 81 citations, version 0.5.0 took 100 ms at the start of a session, 34 ms when the agent opens a documented file, 103 ms at the end of a turn, and 14 ms for other calls.</p>
+<p>The map that the agent reads at the start of a session is <b data-n="mapBytes">1,613</b> bytes for Docanchor's own handbook of <b data-n="bookBytes">24,090</b> bytes. The limit is 3,000 bytes by default.</p></section>
+
+<section id="search" class="stack"><h2>Finding the right section without a model</h2>
+<p><code>query</code> finds sections of the handbook by words. We asked it eight questions about this project, and measured how many key terms of a written answer the loaded text holds.</p>
+<div class="table"><table><thead><tr><th>Loaded text</th><th>Bytes</th><th>Key terms found</th></tr></thead><tbody><!-- query -->
+<tr><td>The whole handbook</td><td>21,371</td><td>89%</td></tr>
+<tr><td>Whole pages of the first 3 sections</td><td>8,989</td><td>82%</td></tr>
+<tr><td>The first 3 sections</td><td>6,589</td><td>71%</td></tr>
+<tr><td>The first 5 sections</td><td>10,109</td><td>78%</td></tr>
+<!-- /query --></tbody></table></div>
+<p>On a handbook this small, reading whole pages is the better choice, so the session map suggests <code>query</code> only from eight pages up. Eight questions on one repository are a small sample. The test does not show answer quality.</p></section>
+
+<section id="tests" class="stack"><h2>Tests on every change</h2>
+<ul class="plain">
+<li><b><span data-n="tests">236</span> unit tests</b> run on Linux, macOS, and Windows with Python 3.9 and 3.13. Edits in each language are test cases, and each fixed bug adds one that fails without the fix.</li>
+<li><b>Static checks:</b> CodeQL, Ruff, zizmor for workflows, and Gitleaks for secrets.</li>
+<li><b>Its own handbook:</b> the build fails when Docanchor's own architecture pages are stale.</li>
+<li><b>Wiki export:</b> built by hand with the versions of MkDocs, Zensical, and Sphinx that <a href="https://github.com/docanchor/docanchor/blob/main/docs/wiki.md">its guide</a> lists. CI does not run this.</li>
+</ul></section>
+
+<section id="withdrawn" class="stack"><h2>Results that we withdrew</h2>
+<p>This site once said that agents used 31% fewer input tokens with Docanchor. In December 2026 we audited the stored answers and found that the test workspaces contained the answer key. Four of the 72 answers in the final run cite that file. The comparison is not valid, so we withdrew all of its numbers.</p>
+<p>The test tool no longer copies the key. We have not repeated the run, and until we do, we make no claim about agent cost, answer quality, or coding tasks. <a href="https://github.com/docanchor/docanchor/blob/main/docs/benchmarks.md#3-answer-quality-and-cost-withdrawn">The old tables stay in the report</a>, so that the correction is visible.</p></section>
+
+<section id="rerun" class="stack"><h2>Run it yourself</h2>
+<p>Each script fetches pinned commits and calls no model. Repository code is read, never run.</p>
+<div class="block can"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/docanchor/docanchor &amp;&amp; cd docanchor
+python tools/language_benchmark.py
+python tools/history_benchmark.py   # needs the tree-sitter packages that its first lines name
+python tools/benchmark.py
+python tools/query_benchmark.py</pre></div>
+<p>The raw results are in <a href="https://github.com/docanchor/docanchor/tree/main/benchmarks/results">benchmarks/results</a>. If a number looks wrong, <a href="https://github.com/docanchor/docanchor/issues">open an issue</a>.</p></section>
+
+</div>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="../">Docanchor</a><a href="../docs/">Guide</a><a href="../benchmarks/">Benchmarks</a><a href="https://github.com/docanchor/docanchor">Source</a><a href="https://github.com/docanchor/docanchor/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/docanchor/docanchor/security/policy">Security</a>
+  <p>MIT license. An independent project, not affiliated with Anthropic. This site has no analytics. Docanchor was named Archlens until December 2026.</p>
+</div></footer>
+</body>
+</html>

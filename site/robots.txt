@@ -1,4 +1,4 @@
-# site-url: change the Sitemap line if the site moves (see docs/website.md).
+# site-url: change the Sitemap line if the site moves (see README.md).
 
 # Everyone, including AI search and agent crawlers, may read the whole site.
 User-agent: *

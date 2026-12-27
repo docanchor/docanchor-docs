@@ -4,13 +4,25 @@ The website for [Docanchor](https://github.com/docanchor/docanchor), served at
 **https://docanchor.pages.dev/**. Docanchor itself, its docs, and its issues live in the
 [main repository](https://github.com/docanchor/docanchor).
 
-The website is the static `site/` folder: HTML, CSS, and dependency-free JavaScript.
-`index.html` is the landing page and `docs/index.html` is the guide. `main.js` holds the shared
-behavior, and `lab.js` holds the interactive examples and the in-view illustrations.
-There is no build step, and nothing is read from the main repository. The examples replay
-recorded output of `docanchor.py`. When its output changes, record it again from a clone of the
-main repository: the verdicts in `lab.js` come from `status` on `examples/order-service`, and the
-query results come from `query` on the main repository. Keep facts in step with its `README.md`.
+The website is the static `site/` folder: HTML, CSS, and JavaScript without dependencies or a build step.
+
+| File | What it is |
+|---|---|
+| `index.html` | Landing page |
+| `benchmarks/index.html` | Every benchmark, its limits, and the results that we withdrew |
+| `docs/index.html` | Guide |
+| `app.js` | The animated and interactive parts. They respect reduced motion |
+| `recorded.js`, `llms-full.txt` | Written by `tools/record.py`. Do not edit |
+
+`tools/record.py` runs the real checker on the examples of the page, and copies the benchmark results of the main
+repository into the pages: the values marked with `data-n` and the tables between comments. Run it after each release:
+
+```text
+python3 tools/record.py ../docanchor   # a clone of docanchor/docanchor
+```
+
+Do not type a benchmark number into a page. The prose must agree with the `README.md` of the main repository.
+To look at the site, run `python3 -m http.server --directory site`.
 The site is served from Cloudflare Pages (project `docanchor`). GitHub Pages is not used.
 
 ## How it deploys
@@ -53,8 +65,8 @@ of them if the site moves, for example to a custom domain:
 
 - `site/index.html`: lines marked `site-url` (canonical, `og:url`, `og:image`, `twitter:image`)
   and the `url` in the `SoftwareApplication` JSON-LD.
-- `site/docs/index.html`: the lines marked `site-url`.
-- `site/sitemap.xml` (`<loc>`) and `site/robots.txt` (`Sitemap:`).
+- `site/docs/index.html` and `site/benchmarks/index.html`: the lines marked `site-url`.
+- `site/llms.txt`, `site/sitemap.xml` (`<loc>`) and `site/robots.txt` (`Sitemap:`).
 - The main repository's `README.md` (Website link), and the website field of both repositories
   (`gh repo edit --homepage <url>`).
 
@@ -64,7 +76,7 @@ A custom domain can be added later in **Workers & Pages → docanchor → Custom
 
 - `robots.txt` allows every crawler, including AI search and agent crawlers, and lists the sitemap.
 - `llms.txt` and `llms-full.txt` give agents a short and a full plain-text summary.
-- The page has `SoftwareApplication` and `FAQPage` structured data.
+- The page has `SoftwareApplication` structured data.
 - **IndexNow** (Bing, Yandex, Seznam, Naver, and others): the key file is
   `site/af83e24b5969ec49b7603348dc2605b2.txt`. After a deployment that changes content, notify them:
 
@@ -92,9 +104,9 @@ npx wrangler@4.159.0 pages deploy redirect --project-name archlens-docs --branch
 
 ## Checks before publishing
 
-- `node --check site/main.js` and `node --check site/lab.js`
+- `node --check site/app.js`
 - Serve `site/` locally (`python3 -m http.server` inside it) and check both themes at desktop and
   360 px width, with and without reduced motion.
 - Every `href="#..."` target exists, and every local asset returns 200.
-- Click every example: the five edits, the three queries, the quiz, and the 0.4.0 and 0.5.0 switch.
+- Click every example: the five edits in each language, both kinds of link, the six steps, and the diagram.
 - With JavaScript off, the page still shows the static content and no dead controls.
