@@ -8,7 +8,7 @@ From the first install to a published wiki. The repository has the complete refe
 
 ## Install
 
-You need Python 3.9 or later as python3. On Windows, check that python3 --version prints a version. The python.org installer adds only python and py, and then the hooks do not run.
+You need Git, and Python 3.9 or later as python3. On Windows, check that python3 --version prints a version. The python.org installer adds only python and py, and then the hooks do not run.
 
 ## Claude Code
 
@@ -19,6 +19,8 @@ You need Python 3.9 or later as python3. On Windows, check that python3 --versio
 Choose user scope to have it in every project. Nothing happens in a project until you run setup there.
 
 ## Other agents
+
+This way needs Node.js 22.20 or later.
 
 npx skills@1.9.1 add docanchor/docanchor --skill docanchor --agent codex --copy --yes
 
@@ -64,7 +66,7 @@ When cited code only moved, the line numbers in the page are repaired and the pa
 Set autoUpdate to choose what happens when a page becomes stale in Claude Code:
 
 Value | What happens
-commit (default) | The agent's commit waits once. A background task updates the pages, and code and docs go into one commit
+commit (default) | The agent's commit waits once, and at most three times while an update is still running. A background task updates the pages, and code and docs go into one commit
 remind | One message, and no tokens
 auto | A background update at the end of each turn
 off | Nothing
@@ -74,7 +76,7 @@ off | Nothing
 ## GitHub Action
 
 - uses: actions/checkout@v7
-- uses: docanchor/docanchor@v0.7.0
+- uses: docanchor/docanchor@v0.8.0
   with:
     fail-on: stale   # or review, or none
 
@@ -84,7 +86,7 @@ It marks the changed lines that a page cites. For a handbook in a subfolder, set
 
 repos:
   - repo: https://github.com/docanchor/docanchor
-    rev: v0.7.0
+    rev: v0.8.0
     hooks:
       - id: docanchor
 
@@ -338,7 +340,7 @@ On a handbook this small, reading whole pages is the better choice, so the sessi
 
 - Its own handbook: the build fails when Docanchor's own architecture pages are stale.
 
-- Wiki export: built with MkDocs, Zensical, and Sphinx, with warnings as errors, before a release. This check is run by hand.
+- Wiki export: built by hand with the versions of MkDocs, Zensical, and Sphinx that its guide lists. CI does not run this.
 
 ## Results that we withdrew
 

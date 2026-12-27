@@ -6,7 +6,9 @@
   function $$(s, c) { return Array.from((c || doc).querySelectorAll(s)); }
   function fmt(n) { return n.toLocaleString("en-US"); }
   function el(tag, text, cls) { var e = doc.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)"), calm = false;
+  try { calm = localStorage.getItem("docanchor-motion") === "off"; } catch (e) { /* Storage can be off. */ }
+  var still = { get matches() { return calm || reduce.matches; } };
   var colors = {};
   function readColors() {
     var css = getComputedStyle(root);
@@ -43,7 +45,7 @@
     function loop(t) { id = 0; if (!on) return; frame(t); if (!still.matches) id = requestAnimationFrame(loop); }
     function wake() { if (!id) id = requestAnimationFrame(loop); }
     new IntersectionObserver(function (e) { on = e[e.length - 1].isIntersecting; if (on) wake(); }, { rootMargin: "80px" }).observe(target);
-    still.addEventListener("change", wake);
+    reduce.addEventListener("change", wake);
     redraw.push(wake);
     window.addEventListener("resize", wake);
     return wake;
@@ -56,11 +58,26 @@
     return { g: g, w: r.width, h: r.height, left: r.left, top: r.top };
   }
 
+  /* One button stops everything that moves by itself. */
+  var motion = $("#motion");
+  function showMotion() {
+    root.classList.toggle("calm", calm);
+    motion.setAttribute("aria-pressed", String(calm));
+  }
+  motion.hidden = reduce.matches;
+  motion.addEventListener("click", function () {
+    calm = !calm; touched = true;
+    try { localStorage.setItem("docanchor-motion", calm ? "off" : "on"); } catch (e) { /* Storage can be off. */ }
+    showMotion(); setPlaying(!calm); redraw.forEach(function (f) { f(); });
+  });
+  showMotion();
+
   /* ---------- hero: a page chained to code ---------- */
   var hero = $("#hero"), code = $("#code"), grip = $("#grip"), langs = D.languages, lang = "TypeScript", edit = "";
   var select = $("#lang"); select.textContent = "";
   Object.keys(langs).forEach(function (name) { var o = el("option", name); o.selected = name === lang; select.append(o); });
   var rows = [], lineH = 24;
+  $$(".ln", code).forEach(function (n) { n.remove(); });
   function range(link) { return link.match(/\d+/g).map(Number); }
   function same(a, b) {  /* longest common lines, so that kept lines can glide to their new place */
     var n = a.length, m = b.length, t = [], i, j;
@@ -99,7 +116,7 @@
     comment: ["Link repaired", "is-moved", "Only a comment was added.", "The rule is the same, so the page is not flagged. The link now covers the extra line."],
     neighbor: ["Quick look", "is-review", "Another function changed, not the one that the page describes.", "The page is not stale. It is only marked for a quick look."],
     rule: ["Stale", "is-stale", "The page still says five times. The code now says ten.", "Docanchor flags the page. Your agent can fix it before the commit."],
-    rename: ["Stale", "is-stale", "The function that the page cites is gone.", "Docanchor flags the page, and suggests the new name."]
+    rename: ["Stale", "is-stale", "The function that the page cites is gone.", "Docanchor flags the page."]
   };
   function setHero(next, quiet) {
     edit = next;
@@ -117,16 +134,19 @@
     var v = $("#verdict"), p = el("p");
     v.textContent = "";
     if (E) {
-      p.append(el("b", W[2]), " " + W[3]); v.append(p);
+      var suggests = E.status.join(" ").indexOf("now `") >= 0;
+      p.append(el("b", W[2]), " " + (suggests ? W[3].replace(/\.$/, ", and suggests the new name.") : W[3])); v.append(p);
       var out = E.repair.concat(E.status).filter(function (x) { return /^(FIXED|STALE|REVIEW) /.test(x); })[0];
       v.append(el("code", out));
     } else { p.append(el("b", "The page matches the code."), " The chain holds the page to lines " + range(link).join(" to ") + ". Pick an edit."); v.append(p); }
     wakeSea();
   }
-  $$("#edits button").forEach(function (b) { b.addEventListener("click", function () { touched = true; setHero(edit === b.dataset.edit ? "" : b.dataset.edit); }); });
-  select.addEventListener("change", function () { touched = true; lang = select.value; rows.forEach(function (r) { r.node.remove(); }); rows = []; setHero(edit); });
+  $$("#edits button").forEach(function (b) { b.addEventListener("click", function () { touch(); setHero(edit === b.dataset.edit ? "" : b.dataset.edit); }); });
+  select.addEventListener("change", function () { touch(); lang = select.value; rows.forEach(function (r) { r.node.remove(); }); rows = []; setHero(edit); });
 
   var sea = $("#sea"), page = $("#float"), water = $(".water"), chain = null, last = 0, touched = false;
+  /* The first two edits run by themselves, and a screen reader does not announce them. */
+  function touch() { touched = true; $("#verdict").setAttribute("aria-live", "polite"); }
   function wave(x, t, k) { return Math.sin(x * .011 + t * .0011 + k) * 5 + Math.sin(x * .023 - t * .0008 + k * 2) * 3; }
   function drawSea(t) {
     if (still.matches) t = 900;
@@ -187,7 +207,7 @@
   setHero("", true);
   if (doc.fonts) doc.fonts.ready.then(function () { setHero(edit, true); });
   /* Shows two edits by itself, until the visitor picks one. */
-  if (!still.matches) [["move", 2600], ["rule", 7200]].forEach(function (s) { setTimeout(function () { if (!touched) setHero(s[0]); }, s[1]); });
+  if (!still.matches) [["move", 2600], ["rule", 7200]].forEach(function (s) { setTimeout(function () { if (!touched && !calm) setHero(s[0]); }, s[1]); });
 
   /* ---------- proof: a year passes ---------- */
   var H = D.history, all = Object.assign({ repository: "All 27 repositories", language: "" }, H.total), repo = all, mode = "plain", began = null;
@@ -292,7 +312,7 @@
     { legs: [["agent-hooks", 1], ["hooks-git", 1], ["hooks-git", -1], ["agent-hooks", -1]], stop: ["hooks-git"], on: ["agent", "hooks"], warn: ["docs"], from: "The agent reads", text: S.commit },
     { legs: [["agent-update", 1], ["update-docs", 1], ["update-state", 1], ["docs-git", 1]], on: ["agent", "update", "docs", "state", "git"], from: "The background task reads", text: S.brief }
   ];
-  var step = 0, stepAt = null, playing = !still.matches, LEN = 7000, tabs = $$("#steps button");
+  var step = 0, stepAt = null, playing = !still.matches, frozen = false, LEN = 7000, tabs = $$("#steps button");
   function setStep(i, focus) {
     step = i; stepAt = null;
     var s = STEPS[i];
@@ -300,13 +320,15 @@
     if (focus) tabs[i].focus();
     Object.keys(nodes).forEach(function (k) { nodes[k].classList.toggle("on", s.on.indexOf(k) >= 0); nodes[k].classList.toggle("warn", (s.warn || []).indexOf(k) >= 0); });
     Object.keys(edges).forEach(function (k) { var used = s.legs.some(function (l) { return l[0] === k; }); edges[k].setAttribute("class", "edge" + (used ? " on" : "") + ((s.stop || []).indexOf(k) >= 0 ? " stop" : "")); });
+    $("#says-panel").setAttribute("aria-labelledby", tabs[i].id);
     $("#says-from").textContent = s.from + " (recorded output, order example)";
     var box = $("#says"); box.textContent = s.text; box.scrollTop = 0;
     wakeMap();
   }
   function drawMap(t) {
     if (stepAt === null) stepAt = t;
-    var s = STEPS[step], passed = t - stepAt, leg = Math.min(850, 5200 / s.legs.length), k = passed % (leg * s.legs.length + 900) / leg, i = Math.floor(k);
+    if (frozen) { packet.style.display = "none"; return; }
+    var s = STEPS[step], passed = t - stepAt, leg = Math.min(850, 5200 / s.legs.length), k = (playing ? passed % (leg * s.legs.length + 900) : passed) / leg, i = Math.floor(k);
     packet.style.display = still.matches || i >= s.legs.length ? "none" : "";
     if (i < s.legs.length && !still.matches) {
       var path = edges[s.legs[i][0]], f = k - i, long = path.getTotalLength();
@@ -316,17 +338,18 @@
     if (playing) { tabs[step].style.setProperty("--k", Math.min(1, passed / LEN)); if (passed > LEN) setStep((step + 1) % STEPS.length); }
   }
   var wakeMap = animate(map, drawMap), play = $("#play");
-  function setPlaying(v) { playing = v; play.textContent = v ? "Pause" : "Play"; tabs[step].style.setProperty("--k", v ? 0 : 1); stepAt = null; }
+  function setPlaying(v) { playing = v; frozen = !v; play.textContent = v ? "Pause" : "Play"; tabs[step].style.setProperty("--k", v ? 0 : 1); stepAt = null; }
   play.addEventListener("click", function () { setPlaying(!playing); });
   tabs.forEach(function (b, i) {
-    b.addEventListener("click", function () { setPlaying(false); setStep(i); });
+    b.addEventListener("click", function () { setPlaying(false); frozen = false; setStep(i); });
+    b.addEventListener("focus", function () { if (playing && b.matches(":focus-visible")) setPlaying(false); });
     b.addEventListener("keydown", function (e) {
       var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (d) { e.preventDefault(); setPlaying(false); setStep((i + d + tabs.length) % tabs.length, true); }
+      if (d) { e.preventDefault(); setPlaying(false); frozen = false; setStep((i + d + tabs.length) % tabs.length, true); }
     });
   });
   setPlaying(playing); setStep(0);
-  if (still.matches) play.hidden = true;
+  if (reduce.matches) play.hidden = true;
 
   /* ---------- diagram evidence ---------- */
   $$("#tie button").forEach(function (b) {

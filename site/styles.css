@@ -225,3 +225,13 @@ details p{padding-bottom:20px}
 .block.can{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:8px;padding-right:8px}
 .block.can pre{flex:1;min-width:0}.block.can .copy{position:static;flex:none;margin-top:8px}
 .prose .nums b{font-size:clamp(26px,2.4vw,34px)}
+#motion .off,.calm #motion .on{display:none}.calm #motion .off{display:inline}
+#motion{margin-right:-22px}
+.ln.hot i{color:#eef4ec}
+/* Without JavaScript the text, the example code, and all steps stay. Controls and empty boxes do not. */
+html:not(.js) :is(.theme,.pick,.copy,.seabed select,.verdict,.year,#play,.map,.says,.hero canvas,#tie-says){display:none}
+html:not(.js) .steps button span{display:block}
+html:not(.js) .voyage{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){.code{min-height:325px}.verdict{min-height:9.5em}#motion{margin-right:-14px}}
+@media(max-width:380px){.top .wrap{gap:6px}.top nav{gap:10px}.top nav a{font-size:14px}.top .brand{font-size:16px}}
+html:not(.js) .deck{display:none}

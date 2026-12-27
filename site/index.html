@@ -36,6 +36,7 @@
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><svg viewBox="8 5 48 52" aria-hidden="true"><circle cx="32" cy="14" r="5.5"/><path d="M32 20v33M22 27h20M13 38c1 10 9 15 19 15s18-5 19-15M9 43l4-6 6 4M55 43l-4-6-6 4"/></svg>Docanchor</a>
   <nav aria-label="Main"><a class="opt" href="#turn">How it works</a><a href="benchmarks/">Benchmarks</a><a href="docs/">Guide</a><a href="https://github.com/docanchor/docanchor">GitHub</a></nav>
+  <button class="theme" type="button" id="motion" aria-pressed="false" aria-label="Pause all motion"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="on" d="M6 4h3v12H6zM11 4h3v12h-3z" fill="currentColor"/><path class="off" d="M6 3.5 16 10 6 16.5z" fill="currentColor"/></svg></button>
   <button class="theme" type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
 </div></header>
 
@@ -66,11 +67,11 @@
           <button type="button" data-edit="rule">Change the rule</button>
           <button type="button" data-edit="rename">Rename the function</button>
         </div>
-        <div class="verdict" id="verdict" aria-live="polite"><p><b>The page matches the code.</b> The chain holds the page to lines 1 to 7. Pick an edit.</p></div>
+        <div class="verdict" id="verdict" aria-live="off"><p><b>The page matches the code.</b> The chain holds the page to lines 1 to 7. Pick an edit.</p></div>
       </div>
       <div class="seabed">
         <header><span id="file">limits.ts</span><label><span class="skip">Language</span><select id="lang" aria-label="Language"><option>TypeScript</option></select></label></header>
-        <div class="code" id="code" tabindex="0" aria-label="Example source code"><div class="grip" id="grip"></div></div>
+        <div class="code" id="code" tabindex="0" role="region" aria-label="Example source code"><div class="grip" id="grip"></div><div class="ln"><i>1</i><span>export function limit(plan: string): number {</span></div><div class="ln"><i>2</i><span>  const base = 100;</span></div><div class="ln"><i>3</i><span>  if (plan === "team") {</span></div><div class="ln"><i>4</i><span>    return base * 5;</span></div><div class="ln"><i>5</i><span>  }</span></div><div class="ln"><i>6</i><span>  return base;</span></div><div class="ln"><i>7</i><span>}</span></div><div class="ln"><i>8</i><span> </span></div><div class="ln"><i>9</i><span>export const label = (plan: string) =&gt; plan.trim();</span></div></div>
       </div>
     </div>
   </div>
@@ -90,7 +91,7 @@
     </div>
     <div>
       <p class="muted">Magenta: links to unchanged code that point at the wrong lines after a year, without Docanchor.</p>
-      <div class="repos" id="repos" tabindex="0" aria-label="Repositories"></div>
+      <div class="repos" id="repos" tabindex="0" role="group" aria-label="Repositories"></div>
     </div>
   </div>
   <div class="nums">
@@ -109,18 +110,18 @@
   <div class="voyage">
     <div>
       <ol class="steps" id="steps" role="tablist" aria-label="Steps of a session" aria-orientation="vertical">
-        <li role="presentation"><button type="button" role="tab" aria-selected="true"><b>The session starts</b><span>The agent gets a map of the handbook, at most 3,000 bytes, so it knows where to look.</span></button></li>
-        <li role="presentation"><button type="button" role="tab"><b>The agent opens a file</b><span>Once per file, it learns which pages describe that code, and on which lines.</span></button></li>
-        <li role="presentation"><button type="button" role="tab"><b>Code only moved</b><span>At the end of the turn, the checker compares fingerprints and rewrites the line links itself.</span></button></li>
-        <li role="presentation"><button type="button" role="tab"><b>Code changed</b><span>It names the pages that cite the changed code. Other pages are left alone.</span></button></li>
-        <li role="presentation"><button type="button" role="tab"><b>The agent commits</b><span>The commit waits once, so that code and docs can ship together. You can tell the agent to go ahead without docs.</span></button></li>
-        <li role="presentation"><button type="button" role="tab"><b>The pages are updated</b><span>A background task reads a short brief, not the whole project. It fixes the prose, and records the new baseline.</span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="step-1" aria-controls="says-panel" aria-selected="true"><b>The session starts</b><span>The agent gets a map of the handbook, at most 3,000 bytes, so it knows where to look.</span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="step-2" aria-controls="says-panel"><b>The agent opens a file</b><span>Once per file, it learns which pages describe that code, and on which lines.</span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="step-3" aria-controls="says-panel"><b>Code only moved</b><span>At the end of the turn, the checker compares fingerprints and rewrites the line links itself.</span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="step-4" aria-controls="says-panel"><b>Code changed</b><span>It names the pages that cite the changed code. Other pages are left alone.</span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="step-5" aria-controls="says-panel"><b>The agent commits</b><span>The commit waits once, so that code and docs can ship together. While an update is still running, it can wait again, at most three times. You can tell the agent to go ahead without docs.</span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="step-6" aria-controls="says-panel"><b>The pages are updated</b><span>A background task reads a short brief, not the whole project. It fixes the prose, and records the new baseline.</span></button></li>
       </ol>
       <div class="row" style="margin-top:18px"><button class="btn" type="button" id="play">Pause</button></div>
     </div>
     <div>
       <div class="map"><svg id="map" viewBox="0 0 860 440" role="img" aria-label="How the agent, hooks, checker, handbook, state file, code, and Git work together"></svg></div>
-      <div class="says"><small id="says-from">What the agent reads (recorded output, order example)</small><pre id="says" tabindex="0"></pre></div>
+      <div class="says" id="says-panel" role="tabpanel" aria-labelledby="step-1"><small id="says-from">What the agent reads (recorded output, order example)</small><pre id="says" tabindex="0"></pre></div>
     </div>
   </div>
 </div></section>
@@ -132,7 +133,7 @@
   </div>
   <div class="tie">
     <div class="src"><pre id="mer">flowchart LR
-  C["Python caller"] --> L["Order library"]
+  C["Python caller"] --&gt;|"order"| L["Order library"]
   L -->|"SQL"| D[("SQLite orders")]
   L -->|"ID or exception"| C
 <span class="ev" data-id="L">  %% [L](../../order_service.py#L20-L38)</span><span class="ev" data-id="D">  %% [D](../../order_service.py#L10-L17)</span></pre></div>
@@ -183,12 +184,12 @@
 }</pre></div></div>
     <div class="stack"><h3>Check every pull request</h3><p>The GitHub Action marks the changed lines that a page cites. It needs no token, no model, and no network. The same check runs as a pre-commit hook for any editor.</p>
       <div class="block can"><button class="copy" type="button">Copy</button><pre>- uses: actions/checkout@v7
-- uses: docanchor/docanchor@v0.7.0
+- uses: docanchor/docanchor@<span data-n="release">v0.8.0</span>
   with:
     fail-on: stale   # or review, or none</pre></div>
       <div class="block can"><button class="copy" type="button">Copy</button><pre>repos:
   - repo: https://github.com/docanchor/docanchor
-    rev: v0.7.0
+    rev: <span data-n="release">v0.8.0</span>
     hooks:
       - id: docanchor</pre></div></div>
   </div>
@@ -208,13 +209,13 @@
     <details><summary>Which languages work?</summary><p>Python, JavaScript, TypeScript, Go, Rust, Java, Kotlin, C, C++, C#, Swift, Ruby, and PHP are measured. In other files, the text of the cited lines is the fingerprint.</p></details>
     <details><summary>Which agents work?</summary><p>Claude Code gets the full plugin with hooks. Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, and others use the portable skill and a page map in <code>AGENTS.md</code>.</p></details>
     <details><summary>I already have docs. Do I start again?</summary><p>No. Setup can adopt the documents where they are. It maps them, fixes statements that the code contradicts, and tracks them from then on.</p></details>
-    <details><summary>Will it block my commits?</summary><p>It holds an agent's commit once when a page would become stale. Commits that you make in a terminal are not held, unless you install the Git hook. Set <code>"autoUpdate"</code> to <code>"remind"</code> or <code>"off"</code> to change this.</p></details>
+    <details><summary>Will it block my commits?</summary><p>It holds an agent's commit once when a page would become stale, and up to three times while the update is still running. Commits that you make in a terminal are not held, unless you install the Git hook. Set <code>"autoUpdate"</code> to <code>"remind"</code> or <code>"off"</code> to change this.</p></details>
     <details><summary>How does it compare with other tools?</summary><p>We reviewed OpenWiki, repowise, Fiberplane drift, DeepWiki, and others from their own documentation. <a href="https://github.com/docanchor/docanchor/blob/main/docs/benchmarks.md#1-how-docanchor-compares">Read the comparison</a>, which also says where they are stronger.</p></details>
     </div></div>
 </div></section>
 
 <section class="start band" id="start"><div class="wrap">
-  <div class="head"><h2>Drop anchor</h2><p class="lead">You need Python 3.9 or later as <code>python3</code>. There is no server, no account, and no API key.</p></div>
+  <div class="head"><h2>Drop anchor</h2><p class="lead">You need Git, and Python 3.9 or later as <code>python3</code>. The second way also needs Node.js 22.20 or later. There is no server, no account, and no API key.</p></div>
   <div class="two">
     <div class="stack"><h3>Claude Code</h3>
       <div class="block can"><button class="copy" type="button">Copy</button><pre>/plugin marketplace add docanchor/docanchor

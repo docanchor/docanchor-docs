@@ -50,13 +50,14 @@
 <div class="prose">
 
 <section id="install" class="stack"><h2>Install</h2>
-<p>You need Python 3.9 or later as <code>python3</code>. On Windows, check that <code>python3 --version</code> prints a version. The python.org installer adds only <code>python</code> and <code>py</code>, and then the hooks do not run.</p>
+<p>You need Git, and Python 3.9 or later as <code>python3</code>. On Windows, check that <code>python3 --version</code> prints a version. The python.org installer adds only <code>python</code> and <code>py</code>, and then the hooks do not run.</p>
 <h3>Claude Code</h3>
 <div class="block can"><button class="copy" type="button">Copy</button><pre>/plugin marketplace add docanchor/docanchor
 /plugin install docanchor@docanchor
 /docanchor:setup</pre></div>
 <p>Choose user scope to have it in every project. Nothing happens in a project until you run setup there.</p>
 <h3>Other agents</h3>
+<p>This way needs Node.js 22.20 or later.</p>
 <div class="block can"><button class="copy" type="button">Copy</button><pre>npx skills@1.9.1 add docanchor/docanchor --skill docanchor --agent codex --copy --yes</pre></div>
 <p>Replace <code>codex</code> with <code>cursor</code>, <code>github-copilot</code>, <code>gemini-cli</code>, <code>opencode</code>, <code>roo</code>, or <code>devin</code>. Then ask: "Use the Docanchor skill to set up architecture documentation for this project." These agents have no Docanchor hooks. Setup can write the page map into <code>AGENTS.md</code>, and the Git and CI checks below work with every editor.</p></section>
 
@@ -75,19 +76,19 @@
 
 <section id="hooks" class="stack"><h2>When it acts by itself</h2>
 <p>Set <code>autoUpdate</code> to choose what happens when a page becomes stale in Claude Code:</p>
-<div class="table"><table><thead><tr><th>Value</th><th>What happens</th></tr></thead><tbody><tr><td><code>commit</code> (default)</td><td>The agent's commit waits once. A background task updates the pages, and code and docs go into one commit</td></tr><tr><td><code>remind</code></td><td>One message, and no tokens</td></tr><tr><td><code>auto</code></td><td>A background update at the end of each turn</td></tr><tr><td><code>off</code></td><td>Nothing</td></tr></tbody></table></div></section>
+<div class="table"><table><thead><tr><th>Value</th><th>What happens</th></tr></thead><tbody><tr><td><code>commit</code> (default)</td><td>The agent's commit waits once, and at most three times while an update is still running. A background task updates the pages, and code and docs go into one commit</td></tr><tr><td><code>remind</code></td><td>One message, and no tokens</td></tr><tr><td><code>auto</code></td><td>A background update at the end of each turn</td></tr><tr><td><code>off</code></td><td>Nothing</td></tr></tbody></table></div></section>
 
 <section id="ci" class="stack"><h2>Git and CI</h2>
 <h3>GitHub Action</h3>
 <div class="block can"><button class="copy" type="button">Copy</button><pre>- uses: actions/checkout@v7
-- uses: docanchor/docanchor@v0.7.0
+- uses: docanchor/docanchor@<span data-n="release">v0.8.0</span>
   with:
     fail-on: stale   # or review, or none</pre></div>
 <p>It marks the changed lines that a page cites. For a handbook in a subfolder, set <code>root</code>.</p>
 <h3>pre-commit</h3>
 <div class="block can"><button class="copy" type="button">Copy</button><pre>repos:
   - repo: https://github.com/docanchor/docanchor
-    rev: v0.7.0
+    rev: <span data-n="release">v0.8.0</span>
     hooks:
       - id: docanchor</pre></div></section>
 

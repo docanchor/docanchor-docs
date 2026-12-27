@@ -305,7 +305,7 @@ def fill_pages(repo: Path, version: str) -> None:
     own = speed["footprint"]["sessionMaps"]["this repository"]
     tests = sum(len(re.findall(r"^    def test_", path.read_text(encoding="utf-8"), re.M)) for path in (repo / "tests").glob("test_*.py"))
     values = {
-        "version": version, "placed": of(total["placed"], total["unchanged"]), "detected": of(total["detected"], total["changed"]),
+        "version": version, "release": "v" + version.partition("-")[0], "placed": of(total["placed"], total["unchanged"]), "detected": of(total["detected"], total["changed"]),
         "plainRight": f"{total['unchanged'] - total['unchangedLinkWrong']:,}", "plainShare": percent(total["unchangedLinkWrong"], total["unchanged"]),
         "missed": str(total["changed"] - total["detected"]), "falseAlarms": str(total["unchanged"] - total["placed"]),
         "firstRate": percent(first["placed"], first["unchanged"]), "firstPlaced": of(first["placed"], first["unchanged"]),
@@ -331,7 +331,7 @@ def fill_pages(repo: Path, version: str) -> None:
         "query": [loaded("The whole handbook", words["handbook"]), loaded("Whole pages of the first 3 sections", words["top3"]["wholePages"]),
                   loaded("The first 3 sections", words["top3"]["sections"]), loaded("The first 5 sections", words["top5"]["sections"])],
     }
-    for page in ("index.html", "benchmarks/index.html"):
+    for page in ("index.html", "benchmarks/index.html", "docs/index.html"):
         text = (SITE / page).read_text(encoding="utf-8")
         text = re.sub(r'(data-n="(\w+)"[^>]*>)[^<]*', lambda m: m[1] + values[m[2]], text)
         text = re.sub(r"(<!-- (\w+) -->).*?(<!-- /\2 -->)", lambda m: m[1] + "\n" + table(tables[m[2]]) + m[3], text, flags=re.S)
