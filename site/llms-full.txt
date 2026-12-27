@@ -22,7 +22,7 @@ Choose user scope to have it in every project. Nothing happens in a project unti
 
 This way needs Node.js 22.20 or later.
 
-npx skills@1.9.1 add docanchor/docanchor --skill docanchor --agent codex --copy --yes
+npx skills@1.11.0 add docanchor/docanchor --skill docanchor --agent codex --copy --yes
 
 Replace codex with cursor, github-copilot, gemini-cli, opencode, roo, or devin. Then ask: "Use the Docanchor skill to set up architecture documentation for this project." These agents have no Docanchor hooks. Setup can write the page map into AGENTS.md, and the Git and CI checks below work with every editor.
 
