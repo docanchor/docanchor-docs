@@ -1,158 +1,359 @@
-DOCANCHOR: LIVING ARCHITECTURE DOCS FOR CLAUDE CODE AND AI CODING AGENTS
+DOCANCHOR: THE GUIDE AND THE BENCHMARKS AS PLAIN TEXT
 
-Source: https://github.com/docanchor/docanchor (MIT license). Latest release: 0.6.0.
-0.5.0 and earlier shipped as Archlens; the old hook IDs, config names, and state files still work.
-
-
-WHAT IT DOES
-
-- Keeps a small architecture handbook in step with the code, or adopts the docs a project
-  already has where they live.
-- Every claim links to source, tests, or decisions. Unknowns stay unknown.
-- Detects documentation drift with a local Python script. It uses no model tokens.
-- Updates only the stale pages in a background Sonnet task starting from brief. By default
-  this happens once per commit, and the docs land in the same commit as the code.
-- Gives the coding agent a page map of the project at session start (Claude Code) or in
-  AGENTS.md (other agents). Default budget: 3,000 bytes.
-- Teaches the developer the codebase: /docanchor:learn answers questions, gives a tour,
-  quizzes, and explains the current branch.
-- No server, no telemetry, no network calls. Python 3.9+ enables the hooks and checks.
+Source: https://github.com/docanchor/docanchor (MIT license).
 
 
-INSTALL
+## Guide
+From the first install to a published wiki. The repository has the complete reference.
 
-Claude Code (run inside Claude Code; choose user scope when asked):
-  /plugin marketplace add docanchor/docanchor
-  /plugin install docanchor@docanchor
-  /docanchor:setup
+## Install
 
-From a terminal, the install equivalent is:
-  claude plugin marketplace add docanchor/docanchor
-  claude plugin install docanchor@docanchor --scope user
+You need Python 3.9 or later as python3. On Windows, check that python3 --version prints a version. The python.org installer adds only python and py, and then the hooks do not run.
 
-Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Roo, Devin (portable Agent Skill;
-Node.js 22.20+ and Git, in the project directory):
-  npx skills@1.9.1 add docanchor/docanchor --skill docanchor --agent codex --copy --yes
-Replace codex with cursor, github-copilot, gemini-cli, opencode, roo, or devin, or add
---global. Then ask the agent: "Use the Docanchor skill to set up architecture documentation
-for this project." The skills CLI has its own telemetry; set DISABLE_TELEMETRY=1 to opt out.
+## Claude Code
 
-Page map in AGENTS.md: set { "contextFile": "AGENTS.md" } in .docanchor.json, then run
-  python <skill-dir>/scripts/docanchor.py context --root . --write
+/plugin marketplace add docanchor/docanchor
+/plugin install docanchor@docanchor
+/docanchor:setup
 
-Git hooks (any editor or agent), in .pre-commit-config.yaml:
-  repos:
-    - repo: https://github.com/docanchor/docanchor
-      rev: v0.6.0
-      hooks:
-        - id: docanchor   # one gate: fix moved links, check structure, stop when cited code changed
-  pre-commit install --hook-type pre-commit --hook-type pre-push
+Choose user scope to have it in every project. Nothing happens in a project until you run setup there.
 
-CI check on pull requests (copy docanchor.py into the repository first):
-  python tools/docanchor.py check --root . --summary
-  python tools/docanchor.py status --root . --fail-on-stale
+## Other agents
+
+npx skills@1.9.1 add docanchor/docanchor --skill docanchor --agent codex --copy --yes
+
+Replace codex with cursor, github-copilot, gemini-cli, opencode, roo, or devin. Then ask: "Use the Docanchor skill to set up architecture documentation for this project." These agents have no Docanchor hooks. Setup can write the page map into AGENTS.md, and the Git and CI checks below work with every editor.
+
+## The first run
+
+Setup reads your code, writes a small handbook under docs/architecture/, and records a baseline. If you already have architecture documents, it adopts them where they are. Use /docanchor:setup new for a separate handbook.
+
+Read the pages before you commit them. Docanchor checks that a page and its code stay together. It cannot check that the first version is right.
+
+File | What it holds
+README.md | Reading path, coverage, and known gaps
+context.md, runtime/, data.md | Boundaries, important flows, and data ownership
+decisions/ | Why the design is this way. A decision stays "proposed" until a person accepts it
+map.json | Which code each page covers
+.docanchor-state.json | The baseline. Commit it, and do not edit it
+
+## Commands
+
+In Claude Code | What it does
+/docanchor:setup | Writes a handbook, or adopts your documents
+/docanchor:update | Fixes stale pages, then records the new baseline
+/docanchor:check | Audits links, citations, diagrams, and freshness
+/docanchor:explain <scenario> | Traces one flow, with a diagram and links to code
+/docanchor:decide <choice> | Drafts a decision record with options and tradeoffs
+/docanchor:learn | Answers questions, gives a tour, or quizzes you on the code
+
+In other agents, ask for the same operations by name.
+
+## What the states mean
+
+State | Meaning | What to do
+fresh | The cited code did not change since the last check | Nothing
+review | Another part of a covered file changed, or the schema did | Look, and sync if the page is still right
+stale | Cited code changed or is gone | Fix the page, then sync
+unsynced | The page has no baseline yet | Read it, then sync
+
+When cited code only moved, the line numbers in the page are repaired and the page stays fresh. Comments and layout do not count as changes. Fresh does not mean that a page is correct.
+
+## When it acts by itself
+
+Set autoUpdate to choose what happens when a page becomes stale in Claude Code:
+
+Value | What happens
+commit (default) | The agent's commit waits once. A background task updates the pages, and code and docs go into one commit
+remind | One message, and no tokens
+auto | A background update at the end of each turn
+off | Nothing
+
+## Git and CI
+
+## GitHub Action
+
+- uses: actions/checkout@v7
+- uses: docanchor/docanchor@v0.7.0
+  with:
+    fail-on: stale   # or review, or none
+
+It marks the changed lines that a page cites. For a handbook in a subfolder, set root.
+
+## pre-commit
+
+repos:
+  - repo: https://github.com/docanchor/docanchor
+    rev: v0.7.0
+    hooks:
+      - id: docanchor
+
+## Your own schema
+
+Describe your kinds of page in docs/architecture/schema.json. schema --init writes a first version from the sections that your pages already share.
+
+{
+  "version": 1,
+  "extends": "default",
+  "kinds": {
+    "runbook": {
+      "path": "runbooks/*.md",
+      "sections": ["Symptoms", "Steps", "Escalation"],
+      "guidance": "One action per step. Link the alert.",
+      "required": true
+    }
+  }
+}
+
+Setup writes new pages to the schema, and check reports pages that differ. When you change the schema, only the pages that it affects are marked for review. All fields
+
+## Diagrams tied to code
+
+Add a comment to a Mermaid diagram. The name is a node, an arrow, or a message number in a sequence diagram.
+
+flowchart LR
+    Api["Order API"] -->|"SQL"| Db[("Orders")]
+    %% [Api](../../src/api.py#L10-L40)
+    %% [Api -> Db](../../src/store.py#L22-L31)
+
+When that code changes, status names the part of the picture. It cannot tell that an arrow is missing.
+
+## Publish a wiki
+
+python3 docanchor.py export --root . --to mkdocs
+cd handbook-site
+pip install mkdocs-material && mkdocs serve
+
+Use --to sphinx for Sphinx, or --to markdown for other tools. Zensical builds the MkDocs folder. Your configuration file and the extra/ folder are never overwritten. Each page says whether its code changed since the last check, and links open the exported commit. Wiki export
+
+## Command line
+
+The checker is one Python file with no dependencies: plugins/docanchor/scripts/docanchor.py in the repository, or scripts/docanchor.py in the portable skill.
+
+Command | What it does
+status | Lists fresh, stale, and review pages. --fail-on-stale for scripts
+check --strict | Checks links, citations, diagrams, and your schema
+fix-anchors | Repairs links to code that moved
+brief --page ID | Shows what an update needs: the change inside the cited lines
+sync --page ID | Records that a page was checked
+cite FILE | Prints line links for functions
+query WORDS | Finds sections of the handbook
+impact | Lists the pages that a change can affect
+precommit | One gate for Git hooks
+export | Writes the wiki
+
+Full reference
+
+## Configuration
+
+The defaults work. To change them, add .docanchor.json to the project, or ~/.config/docanchor/config.json for all projects.
+
+Key | Default | What it sets
+docsRoot | docs/architecture | Folder of the handbook
+autoUpdate | commit | See above
+contextBudget | 3000 | Largest size of the session map, in bytes
+contextFile | null | File for other agents, such as AGENTS.md
+sessionContext | true | Load the map when a session starts
+filePointers | true | Name the page for a file that the agent opens
+fixAnchors | true | Repair moved links at the end of a turn
+
+All settings
+
+## Limits
+
+- A flag is a question, not a verdict. The page can still be right.
+
+- One handbook for each start folder. Hooks use the handbook at the Git root. For one in a subfolder, start the agent there.
+
+- Copies are ambiguous. If someone pastes a copy directly beside the code and edits the original in the same change, the link can follow the copy.
+
+- Newer Python syntax: a file that your local Python cannot read is compared as text, so new layout in it counts as a change.
+
+- Macros: code that only a compiler can read is tracked over a wider range, or as text.
+
+The full list
+
+## From Archlens
+
+Docanchor was named Archlens until December 2026. Your handbook keeps working. Reinstall the plugin under the new name. The next sync renames the state file.
+
+/plugin uninstall archlens@archlens
+/plugin marketplace remove archlens
+/plugin marketplace add docanchor/docanchor
+/plugin install docanchor@docanchor
 
 
-COMMANDS
+## Every claim, with its evidence
+The numbers on this site come from scripts and stored results in the public repository. The one exception is marked. This page also says what the tests do not show.
 
-/docanchor:setup    Adopts existing docs in place (adopt, the default when docs exist)
-                    or writes a small handbook (new), then records the freshness baseline.
-/docanchor:update   Runs brief, refreshes stale pages in a background Sonnet task,
-                    confirms review pages, then runs sync --expect.
-/docanchor:check    Audits evidence, links, anchors, diagrams, stale references, and freshness.
-/docanchor:explain  Traces one flow with a diagram and a source-linked step table.
-/docanchor:decide   Drafts a decision record with options, tradeoffs, and a review trigger.
-/docanchor:learn    Tutors you: questions, tour, quiz, or changes. Runs inline.
+## A year of real commits
 
-Five commands run in an isolated task; learn runs inline so you can ask follow-ups.
+We took a commit from about December 2025 in each of 27 popular repositories, cited up to 4,000 functions as they stood, and asked Docanchor about a commit from about December 2026. People made these edits. We did not make them up.
 
-docanchor.py (Python 3.9+, read the CLI reference for flags):
-  config, check, impact, status, brief, sync, context, fix-anchors, cite, query, precommit, hook
-  Example: docanchor.py cite --root . src/orders.py submit_order --from docs/architecture/runtime/submit.md
-  prints [submit_order](../../../src/orders.py#L20-L38)
+The expected answers come from tree-sitter parsers, which share no code with Docanchor. A function counts as changed when its syntax tree changed, apart from comments and layout.
 
+62,276 of 62,313unchanged functions still cited at the right lines
+53.4%of plain line links to the same functions point at the wrong lines
+14,394 of 14,403changed functions flagged
 
-CONFIGURATION KEYS (.docanchor.json or the user preference file)
+Repository | Language | Functions | Plain link wrong | Docanchor right | Changes flagged | Name gone: flagged or followed
 
-docsRoot                 docs/architecture  Handbook directory inside the project
-styleTarget              0.8                Target for a declared style audit
-maxDiagramNodes          12                 Soft limit for a flowchart
-maxSequenceParticipants  7                  Soft limit for a sequence diagram
-contextBudget            3000               Maximum bytes of the page map (600 to 20000)
-contextFile              null               Agent instruction file, such as AGENTS.md
-sessionContext           true               Claude plugin: load the map at session start
-fixAnchors               true               Claude plugin: rewrite links whose code only moved
-filePointers             true               Claude plugin: name a file's page once per session
-autoUpdate               commit             Claude plugin: off, remind, commit, or auto
+vercel/next.js | TypeScript | 3,745 | 1,163 of 2,529 | 2,527 of 2,529 | 779 of 779 | 437 of 437
 
-autoUpdate modes (default: commit):
-  off     Nothing.
-  remind  One message per new set of stale pages. No model tokens.
-  commit  One message after a turn. Before Claude runs git commit, a PreToolUse hook holds
-          the commit once while it would leave pages stale; the background update starts from
-          brief, writes the 15-minute docanchor-update.json lock, edits stale pages, and runs
-          sync --expect, then code and docs commit together.
-  auto    Starts the background update at the end of every turn that leaves pages stale;
-          commit-gate waits while an update lock is active.
-If the only doc change is rewritten line links and the moved code is staged, commit-gate
-stages the pages and state file automatically. Commits made by hand in a terminal are not held;
-the turn-end message and the docanchor-stale pre-push hook catch them.
+ggml-org/llama.cpp | C++ | 1,497 | 658 of 759 | 759 of 759 | 403 of 403 | 335 of 335
 
+golang/go | Go | 4,011 | 1,181 of 3,589 | 3,589 of 3,589 | 293 of 293 | 129 of 129
 
-HOW DRIFT DETECTION WORKS
+nodejs/node | JavaScript | 2,357 | 1,080 of 1,540 | 1,533 of 1,540 | 555 of 555 | 262 of 262
 
-- Pages cite evidence, often a line range such as order_service.py#L20-L38.
-- sync records a baseline: content IDs of covered and linked files, and a fingerprint of
-  the function or class around each cited range. Python uses its syntax tree. C-family
-  languages (JavaScript, TypeScript, Go, Rust, Java, C#, C/C++, Swift, PHP, Dart, and
-  others) use a comment- and string-aware brace reader, a heuristic, not a parser.
-- status reports each page as fresh, stale, review, or unsynced, including changes that
-  were already committed.
-- stale: evidence the page cites changed. review: only other covered files changed.
-- A range inside a larger function tracks only its own lines.
-- A whole-file link to code goes stale only when a declared name is removed or renamed; body
-  edits or added names mark it review. Editing a linked Markdown document, configuration/CI
-  file (.yml/.yaml/.toml/.ini/.cfg), or README marks review; deleting a linked file marks stale.
-  Comment-only edits never make a page stale.
-- Code that only moved, and files Git reports as renamed, get their links rewritten
-  with no model. When a cited function disappears, status suggests a likely rename.
-- A stale flag means "check this page". It does not prove the prose is wrong.
+home-assistant/core | Python | 4,001 | 1,211 of 1,359 | 1,356 of 1,359 | 2,223 of 2,230 | 412 of 412
 
+git/git | C | 4,001 | 1,574 of 3,167 | 3,167 of 3,167 | 722 of 722 | 112 of 112
 
-MEASURED
+discourse/discourse | Ruby | 4,005 | 924 of 2,973 | 2,971 of 2,973 | 704 of 704 | 328 of 328
 
-- 72 Claude Code sessions (Sonnet; eight architecture questions about the Docanchor
-  repository, three times each, three conditions; blind model grading): key-fact recall
-  89% with Docanchor, 86% with no handbook, 84% with a handbook alone. Docanchor used 31%
-  fewer input tokens (17,253 vs 24,952), 26% fewer turns (3.1 vs 4.2), 32% lower cost
-  ($0.015 vs $0.022), and 27% less time per answer (7.0 s vs 9.6 s).
-  The intervals overlap; differences below about 8 points are noise.
-- Drift check speed: status on 50,000 synthetic files and 300 pages in 0.2 s (194 ms).
-- Drift accuracy on the 22-page, 81-citation trial monorepo handbook:
-  0.5.0 flagged 0 of 420 harmless edits and caught 226 of 226 real changes;
-  0.4.0 flagged 52 of 420 harmless edits and caught 213 of 217 real changes.
-- Hook latency on that 22-page handbook: 14 ms on a non-commit Bash call (down from 36 ms),
-  34 ms on Read/Edit (down from 55 ms), 100 ms on Session start (down from 213 ms),
-  103 ms on Turn end and Commit gate (down from 218-219 ms).
-- Page map for the Docanchor repository: 1,618 bytes, about 405 tokens (measured in benchmarks.md).
+square/okhttp | Kotlin | 1,199 | 422 of 1,069 | 1,069 of 1,069 | 88 of 88 | 42 of 42
 
+apache/kafka | Java | 4,002 | 1,544 of 3,533 | 3,533 of 3,533 | 281 of 281 | 188 of 188
 
-LIMITS
+tokio-rs/tokio | Rust | 2,606 | 1,111 of 2,142 | 2,142 of 2,142 | 379 of 379 | 85 of 85
 
-- The benchmark covers one small repository; coding-task results are not measured.
-- The C-family brace reader is a heuristic, not a parser. Other files use normalized text.
-- Code shows what happens, not why a person chose it. Decisions stay proposed until a
-  human accepts them.
-- sync trusts the caller. Sync only pages someone checked against current source.
-- Portable hosts do not necessarily provide Claude's isolated, manual-only behavior.
-- The writing style is STE-inspired, not certified ASD-STE100.
+AvaloniaUI/Avalonia | C# | 4,003 | 1,188 of 3,007 | 3,007 of 3,007 | 658 of 658 | 338 of 338
 
+symfony/symfony | PHP | 4,000 | 736 of 3,462 | 3,459 of 3,462 | 519 of 519 | 19 of 19
 
-LINKS
+vapor/vapor | Swift | 402 | 29 of 36 | 36 of 36 | 133 of 133 | 233 of 233
 
-Installation  https://github.com/docanchor/docanchor/blob/main/docs/installation.md
-Automation    https://github.com/docanchor/docanchor/blob/main/docs/automation.md
-CLI           https://github.com/docanchor/docanchor/blob/main/docs/cli.md
-Configuration https://github.com/docanchor/docanchor/blob/main/docs/configuration.md
-Benchmarks    https://github.com/docanchor/docanchor/blob/main/docs/benchmarks.md
-Changelog     https://github.com/docanchor/docanchor/blob/main/CHANGELOG.md
+facebook/react | JavaScript | 842 | 159 of 708 | 708 of 708 | 48 of 48 | 86 of 86
+
+microsoft/vscode | TypeScript | 4,001 | 1,432 of 3,059 | 3,059 of 3,059 | 630 of 630 | 312 of 312
+
+kubernetes/kubernetes | Go | 4,002 | 1,490 of 3,010 | 3,010 of 3,010 | 808 of 808 | 184 of 184
+
+fastapi/fastapi | Python | 253 | 50 of 75 | 75 of 75 | 97 of 97 | 81 of 81
+
+bitcoin/bitcoin | C++ | 3,516 | 1,553 of 2,582 | 2,582 of 2,582 | 766 of 766 | 168 of 168
+
+django/django | Python | 3,619 | 1,584 of 3,316 | 3,316 of 3,316 | 261 of 262 | 41 of 41
+
+spring-projects/spring-boot | Java | 4,008 | 3,641 of 3,649 | 3,649 of 3,649 | 175 of 175 | 184 of 184
+
+redis/redis | C | 1,168 | 553 of 986 | 986 of 986 | 170 of 170 | 12 of 12
+
+jellyfin/jellyfin | C# | 3,395 | 1,087 of 2,736 | 2,736 of 2,736 | 580 of 580 | 79 of 79
+
+rails/rails | Ruby | 4,003 | 2,236 of 3,168 | 3,154 of 3,168 | 648 of 648 | 187 of 187
+
+astral-sh/ruff | Rust | 4,008 | 1,721 of 2,319 | 2,315 of 2,319 | 877 of 877 | 812 of 812
+
+laravel/framework | PHP | 4,007 | 2,700 of 3,121 | 3,121 of 3,121 | 839 of 839 | 47 of 47
+
+ktorio/ktor | Kotlin | 3,769 | 1,544 of 2,870 | 2,868 of 2,870 | 631 of 632 | 264 of 267
+
+apple/swift-nio | Swift | 1,727 | 752 of 1,549 | 1,549 of 1,549 | 127 of 127 | 51 of 51
+
+"Plain link wrong" and "Docanchor right" count functions that did not change. Repository names link to the exact commit.
+
+## The first run on code it had not seen
+
+We used 14 of the repositories to find and fix bugs. Then we added 13 more and ran them once before we changed anything: 29,053 of 29,165 unchanged functions were right (99.6%), and 7,737 of 7,744 changed ones were flagged. That run found bugs in the TypeScript, C#, and Python readers. We fixed them, so the table above is not a blind test.
+
+## What it still gets wrong
+
+We examined every disagreement. The 9 changed functions that were not flagged do the same as before: long strings split over lines, optional parentheses, and blank lines. The 37 false alarms are mostly Ruby methods whose neighbors all changed, functions whose outer function got another name, and code that only got a new layout.
+
+Limits: whole functions of 3 to 80 lines, up to 12 from one file. Tests, examples, documentation, generated code, and copied dependencies are left out. Citations of a few lines inside a function are harder, and are not in this table.
+
+## Controlled edits in 13 languages
+
+Each edit has one known answer. Real edits change behavior. Harmless edits are comments, blank lines, wrapped arguments, and changes elsewhere in the file. The baseline compares the text at the cited lines.
+
+Language | Repository | Functions | Real edits detected | False alarms | False alarms, text at cited lines
+
+Python | pallets/click | 51 | 88 of 88 | 0 of 213 | 167 of 213
+
+TypeScript | vuejs/core | 101 | 172 of 172 | 0 of 488 | 406 of 488
+
+JavaScript | expressjs/express | 19 | 32 of 32 | 0 of 94 | 77 of 94
+
+Go | spf13/cobra | 50 | 78 of 78 | 0 of 227 | 181 of 227
+
+Rust | sharkdp/fd | 71 | 101 of 101 | 0 of 295 | 252 of 295
+
+Java | apache/commons-lang | 102 | 278 of 278 | 0 of 487 | 416 of 487
+
+Kotlin | square/moshi | 102 | 214 of 214 | 0 of 474 | 402 of 474
+
+C | curl/curl | 100 | 232 of 232 | 0 of 488 | 393 of 488
+
+C++ | fmtlib/fmt | 58 | 140 of 140 | 0 of 277 | 219 of 277
+
+C# | JamesNK/Newtonsoft.Json | 100 | 167 of 167 | 0 of 450 | 383 of 450
+
+Swift | Alamofire/Alamofire | 100 | 159 of 159 | 0 of 471 | 393 of 471
+
+Ruby | rack/rack | 100 | 141 of 141 | 0 of 357 | 289 of 357
+
+PHP | guzzle/guzzle | 44 | 45 of 45 | 0 of 157 | 113 of 157
+
+The first run had 1 miss and 16 false alarms. The report explains each.
+
+## Speed
+
+Synthetic Git repositories with 25 changed files. Median of three runs on an Apple Silicon laptop, inside one Python process.
+
+Files | Pages | Status | End of a turn | Sync | Structure check | Session map
+
+1,000 | 20 | 50 ms | 98 ms | 94 ms | 11 ms | 2,289 B
+
+10,000 | 100 | 80 ms | 128 ms | 118 ms | 30 ms | 2,995 B
+
+50,000 | 300 | 219 ms | 322 ms | 288 ms | 78 ms | 2,983 B
+
+Each hook is a process of its own. This one cannot be repeated by others: on a private project with 22 pages and 81 citations, version 0.5.0 took 100 ms at the start of a session, 34 ms when the agent opens a documented file, 103 ms at the end of a turn, and 14 ms for other calls.
+
+The map that the agent reads at the start of a session is 1,613 bytes for Docanchor's own handbook of 24,090 bytes. The limit is 3,000 bytes by default.
+
+## Finding the right section without a model
+
+query finds sections of the handbook by words. We asked it eight questions about this project, and measured how many key terms of a written answer the loaded text holds.
+
+Loaded text | Bytes | Key terms found
+
+The whole handbook | 21,371 | 89%
+
+Whole pages of the first 3 sections | 8,989 | 82%
+
+The first 3 sections | 6,589 | 71%
+
+The first 5 sections | 10,109 | 78%
+
+On a handbook this small, reading whole pages is the better choice, so the session map suggests query only from eight pages up. Eight questions on one repository are a small sample. The test does not show answer quality.
+
+## Tests on every change
+
+- 236 unit tests run on Linux, macOS, and Windows with Python 3.9 and 3.13. Edits in each language are test cases, and each fixed bug adds one that fails without the fix.
+
+- Static checks: CodeQL, Ruff, zizmor for workflows, and Gitleaks for secrets.
+
+- Its own handbook: the build fails when Docanchor's own architecture pages are stale.
+
+- Wiki export: built with MkDocs, Zensical, and Sphinx, with warnings as errors, before a release. This check is run by hand.
+
+## Results that we withdrew
+
+This site once said that agents used 31% fewer input tokens with Docanchor. In December 2026 we audited the stored answers and found that the test workspaces contained the answer key. Four of the 72 answers in the final run cite that file. The comparison is not valid, so we withdrew all of its numbers.
+
+The test tool no longer copies the key. We have not repeated the run, and until we do, we make no claim about agent cost, answer quality, or coding tasks. The old tables stay in the report, so that the correction is visible.
+
+## Run it yourself
+
+Each script fetches pinned commits and calls no model. Repository code is read, never run.
+
+git clone https://github.com/docanchor/docanchor && cd docanchor
+python tools/language_benchmark.py
+python tools/history_benchmark.py   # needs the tree-sitter packages that its first lines name
+python tools/benchmark.py
+python tools/query_benchmark.py
+
+The raw results are in benchmarks/results. If a number looks wrong, open an issue.
