@@ -234,4 +234,5 @@ html:not(.js) .steps button span{display:block}
 html:not(.js) .voyage{grid-template-columns:minmax(0,1fr)}
 @media(max-width:640px){.code{min-height:325px}.verdict{min-height:9.5em}#motion{margin-right:-14px}}
 @media(max-width:380px){.top .wrap{gap:6px}.top nav{gap:10px}.top nav a{font-size:14px}.top .brand{font-size:16px}}
-html:not(.js) .deck{display:none}
+html:not(.js) :is(.deck,.js-only){display:none}
+[hidden]{display:none!important}

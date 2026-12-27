@@ -63,6 +63,7 @@
   function showMotion() {
     root.classList.toggle("calm", calm);
     motion.setAttribute("aria-pressed", String(calm));
+    $("#play").hidden = calm || reduce.matches;
   }
   motion.hidden = reduce.matches;
   motion.addEventListener("click", function () {
@@ -349,7 +350,6 @@
     });
   });
   setPlaying(playing); setStep(0);
-  if (reduce.matches) play.hidden = true;
 
   /* ---------- diagram evidence ---------- */
   $$("#tie button").forEach(function (b) {
